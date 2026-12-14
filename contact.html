@@ -59,7 +59,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" media="print" data-async-font>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap"></noscript>
 
-  <link rel="stylesheet" href="assets/css/style.min.css?v=20260420">
+  <link rel="stylesheet" href="assets/css/style.min.css?v=20260421">
 </head>
 <body>
   <div class="scroll-progress-bar" aria-hidden="true"></div>
@@ -215,7 +215,7 @@
             <span class="mono-sm" style="color: var(--accent);">Location</span>
             <p style="font-size: 0.9375rem; color: var(--ink-2); line-height: 1.6; margin-top: 4px;">
               Jos, Plateau State, Nigeria (<span class="lagos-clock">WAT</span>)<br>
-              NAPS Nigeria &middot; GDG Jos &middot; Microsoft Developers Group Jos
+              Available for local and remote projects worldwide.
             </p>
           </div>
         </div>
@@ -281,7 +281,7 @@
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- INTERACTIVE FAQ ACCORDION -->
     <section class="section hairline-t" aria-label="Frequently Asked Questions">
       <div class="container">
         <div style="max-width: 680px;">
@@ -291,33 +291,45 @@
           </h2>
         </div>
 
-        <div class="faq-grid" data-reveal-group>
-          <div class="faq-card" data-reveal>
-            <h3 class="faq-question">How long does a typical build take?</h3>
-            <p class="faq-answer">
+        <div class="faq-accordion-list">
+          <div class="faq-accordion-item is-open">
+            <button type="button" class="faq-accordion-trigger" aria-expanded="true">
+              <span>How long does a typical build take?</span>
+              <span class="faq-accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-accordion-body">
               Marketing sites and copy overhauls usually ship in one to two weeks. Custom Laravel applications and multi-vendor platforms take three to six weeks depending on scope.
-            </p>
+            </div>
           </div>
 
-          <div class="faq-card" data-reveal>
-            <h3 class="faq-question">How are payments structured?</h3>
-            <p class="faq-answer">
+          <div class="faq-accordion-item">
+            <button type="button" class="faq-accordion-trigger" aria-expanded="false">
+              <span>How are payments structured?</span>
+              <span class="faq-accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-accordion-body">
               Standard projects run 50% upfront to start and 50% on final sign-off before launch. Monthly care plans and retainers are billed at the start of each month.
-            </p>
+            </div>
           </div>
 
-          <div class="faq-card" data-reveal>
-            <h3 class="faq-question">Can you work on an existing website or codebase?</h3>
-            <p class="faq-answer">
+          <div class="faq-accordion-item">
+            <button type="button" class="faq-accordion-trigger" aria-expanded="false">
+              <span>Can you work on an existing website or codebase?</span>
+              <span class="faq-accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-accordion-body">
               Yes. I audit your current repository, database, and pages first so we fix the real bottlenecks before adding new features.
-            </p>
+            </div>
           </div>
 
-          <div class="faq-card" data-reveal>
-            <h3 class="faq-question">Do you write the copy as well as the code?</h3>
-            <p class="faq-answer">
+          <div class="faq-accordion-item">
+            <button type="button" class="faq-accordion-trigger" aria-expanded="false">
+              <span>Do you write the copy as well as the code?</span>
+              <span class="faq-accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-accordion-body">
               Yes. Planning the copy and layout together keeps every page focused on one clear action for your visitors.
-            </p>
+            </div>
           </div>
         </div>
       </div>
@@ -422,6 +434,6 @@
 
   <!-- Motion.dev + Client Engine -->
   <script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js" defer></script>
-  <script src="assets/js/main.min.js?v=20260420" defer></script>
+  <script src="assets/js/main.min.js?v=20260421" defer></script>
 </body>
 </html>

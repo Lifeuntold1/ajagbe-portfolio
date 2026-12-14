@@ -22,7 +22,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     1. THEME TOGGLE (Night / Paper with zero-smear transition suppression)
+     1. THEME TOGGLE (Circular View Transition + zero-smear fallback)
      -------------------------------------------------------------------------- */
   function initTheme() {
     const raw = localStorage.getItem("eo_theme") || localStorage.getItem("theme");
@@ -33,28 +33,48 @@
       root.setAttribute("data-theme", savedTheme);
     }
 
+    function applyTheme(next) {
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("eo_theme", next);
+      document.querySelectorAll(".theme-toggle-btn").forEach((b) => {
+        b.setAttribute("aria-label", `Switch to ${next === "night" ? "light" : "dark"} mode`);
+      });
+    }
+
     document.querySelectorAll(".theme-toggle-btn").forEach((btn) => {
       btn.setAttribute("aria-label", `Switch to ${savedTheme === "night" ? "light" : "dark"} mode`);
       btn.addEventListener("click", () => {
         const current = root.getAttribute("data-theme") || "night";
         const next = current === "night" ? "paper" : "night";
 
-        root.classList.add("theme-switching");
-        root.setAttribute("data-theme", next);
-        localStorage.setItem("eo_theme", next);
-        btn.setAttribute("aria-label", `Switch to ${next === "night" ? "light" : "dark"} mode`);
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            root.classList.remove("theme-switching");
+        if (!prefersReduced && typeof document.startViewTransition === "function") {
+          const rect = btn.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+          const maxR = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y)
+          );
+          const transition = document.startViewTransition(() => applyTheme(next));
+          transition.ready.then(() => {
+            document.documentElement.animate(
+              { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR}px at ${x}px ${y}px)`] },
+              { duration: 480, easing: "cubic-bezier(0.16, 1, 0.3, 1)", pseudoElement: "::view-transition-new(root)" }
+            );
           });
-        });
+        } else {
+          root.classList.add("theme-switching");
+          applyTheme(next);
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => root.classList.remove("theme-switching"));
+          });
+        }
       });
     });
   }
 
   /* --------------------------------------------------------------------------
-     2. MOTION.DEV CHOREOGRAPHY (Scroll progress, reveals, staged entrances)
+     2. MOTION.DEV ENGINE (Scroll progress, scroll-lit text, reveals, tilt)
      -------------------------------------------------------------------------- */
   function initMotionEngine() {
     if (prefersReduced || !window.Motion) return;
@@ -66,46 +86,70 @@
       scroll(animate(progressBar, { scaleX: [0, 1] }, { ease: "linear" }));
     }
 
-    // 2b. Subtle hero badge/portrait polish (never hides already-painted LCP text)
-    const heroStage = document.querySelector(".hero-portrait-stage");
-    if (heroStage && typeof animate === "function") {
-      animate(
-        heroStage,
-        { y: [8, 0] },
-        { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
-      );
-    }
+    // 2b. Scroll-Lit Statement (handled natively on DOMContentLoaded for instant readiness)
 
-    // 2c. Scroll-triggered section & card reveals (once per group)
+    // 2c. Scroll-triggered section & card reveals (visible 22px rise + crisp ease-out)
     if (typeof inView === "function") {
       document.querySelectorAll("[data-reveal-group]").forEach((group) => {
         inView(
           group,
           () => {
-            const targets = group.querySelectorAll("[data-reveal]");
+            const targets = group.querySelectorAll("[data-reveal]:not(.is-hidden)");
             if (!targets.length) return;
             animate(
               targets,
-              { opacity: [0.01, 1], y: [16, 0] },
-              { duration: 0.45, delay: stagger(0.06), ease: [0.16, 1, 0.3, 1] }
+              { opacity: [0.01, 1], y: [22, 0] },
+              { duration: 0.48, delay: stagger(0.07), ease: [0.16, 1, 0.3, 1] }
             );
           },
-          { amount: 0.12 }
+          { amount: 0.1 }
+        );
+      });
+
+      // 2d. Clip-path curtain reveals on below-the-fold project media
+      document.querySelectorAll("[data-media-reveal]").forEach((media) => {
+        inView(
+          media,
+          () => {
+            animate(
+              media,
+              { clipPath: ["inset(14% 0% 0% 0%)", "inset(0% 0% 0% 0%)"], scale: [1.04, 1] },
+              { duration: 0.65, ease: [0.16, 1, 0.3, 1] }
+            );
+          },
+          { amount: 0.2 }
         );
       });
     }
 
-    // 2d. Subtle magnetic hover pull on primary CTAs (desktop pointer only)
+    // 2e. Subtle magnetic pull on primary CTAs (desktop pointer only)
     if (finePointer && typeof animate === "function") {
       document.querySelectorAll(".btn-primary[data-magnetic]").forEach((btn) => {
         btn.addEventListener("pointermove", (e) => {
           const rect = btn.getBoundingClientRect();
-          const dx = Math.max(-6, Math.min(6, (e.clientX - (rect.left + rect.width / 2)) * 0.14));
-          const dy = Math.max(-4, Math.min(4, (e.clientY - (rect.top + rect.height / 2)) * 0.14));
+          const dx = Math.max(-7, Math.min(7, (e.clientX - (rect.left + rect.width / 2)) * 0.16));
+          const dy = Math.max(-5, Math.min(5, (e.clientY - (rect.top + rect.height / 2)) * 0.16));
           animate(btn, { x: dx, y: dy }, { duration: 0.18, ease: [0.16, 1, 0.3, 1] });
         });
         btn.addEventListener("pointerleave", () => {
-          animate(btn, { x: 0, y: 0 }, { duration: 0.28, ease: [0.16, 1, 0.3, 1] });
+          animate(btn, { x: 0, y: 0 }, { type: "spring", duration: 0.35, bounce: 0 });
+        });
+      });
+
+      // 2f. Tactile card micro-tilt on desktop pointer hover
+      document.querySelectorAll(".bento-card, .offer-card, .stack-tool-card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          animate(
+            card,
+            { rotateX: -py * 4, rotateY: px * 4, y: -3 },
+            { duration: 0.2, ease: [0.16, 1, 0.3, 1] }
+          );
+        });
+        card.addEventListener("pointerleave", () => {
+          animate(card, { rotateX: 0, rotateY: 0, y: 0 }, { type: "spring", duration: 0.38, bounce: 0 });
         });
       });
     }
@@ -149,7 +193,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     4. ROLE ROTATOR (Pure CSS visibility + transform — zero layout thrash)
+     4. ROLE ROTATOR
      -------------------------------------------------------------------------- */
   function initRoleRotator() {
     if (prefersReduced) return;
@@ -182,7 +226,121 @@
   }
 
   /* --------------------------------------------------------------------------
-     5. SELECTED WORKS CAROUSEL (Zero Forced Reflow via ResizeObserver)
+     5. INTERACTIVE STACK & TOOLKIT EXPLORER (index.html)
+     -------------------------------------------------------------------------- */
+  function initStackExplorer() {
+    const tabWrap = document.querySelector(".stack-tabs-wrap");
+    if (!tabWrap) return;
+
+    const tabs = tabWrap.querySelectorAll(".stack-tab-btn");
+    const cards = document.querySelectorAll(".stack-tool-card[data-stack-group]");
+    if (!tabs.length || !cards.length) return;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const group = tab.getAttribute("data-stack-tab");
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        const visible = [];
+        cards.forEach((card) => {
+          const match = card.getAttribute("data-stack-group") === group;
+          card.classList.toggle("is-hidden", !match);
+          if (match) visible.push(card);
+        });
+
+        if (!prefersReduced && window.Motion && visible.length) {
+          window.Motion.animate(
+            visible,
+            { opacity: [0.3, 1], y: [10, 0] },
+            { duration: 0.24, delay: window.Motion.stagger(0.04), ease: [0.16, 1, 0.3, 1] }
+          );
+        }
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     6. INTERACTIVE PROCESS STEPPER (services.html)
+     -------------------------------------------------------------------------- */
+  function initProcessStepper() {
+    const stepper = document.querySelector(".process-stepper");
+    if (!stepper) return;
+
+    const btns = stepper.querySelectorAll(".process-step-btn");
+    const detailPanel = document.getElementById("process-step-detail");
+    const titleEl = document.getElementById("process-detail-title");
+    const descEl = document.getElementById("process-detail-desc");
+    const outputEl = document.getElementById("process-detail-output");
+    const phaseEl = document.getElementById("process-detail-phase");
+    const fillEl = document.getElementById("process-progress-fill");
+    if (!btns.length || !detailPanel) return;
+
+    btns.forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        if (phaseEl) phaseEl.textContent = btn.getAttribute("data-step-phase") || "";
+        if (titleEl) titleEl.textContent = btn.getAttribute("data-step-title") || "";
+        if (descEl) descEl.textContent = btn.getAttribute("data-step-desc") || "";
+        if (outputEl) outputEl.textContent = btn.getAttribute("data-step-output") || "";
+        if (fillEl) fillEl.style.width = `${((idx + 1) / btns.length) * 100}%`;
+
+        if (!prefersReduced && window.Motion) {
+          window.Motion.animate(
+            detailPanel,
+            { opacity: [0.35, 1], y: [8, 0] },
+            { duration: 0.28, ease: [0.16, 1, 0.3, 1] }
+          );
+        }
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     7. INTERACTIVE FAQ ACCORDION (contact.html)
+     -------------------------------------------------------------------------- */
+  function initFaqAccordion() {
+    const items = document.querySelectorAll(".faq-accordion-item");
+    if (!items.length) return;
+
+    items.forEach((item) => {
+      const trigger = item.querySelector(".faq-accordion-trigger");
+      const body = item.querySelector(".faq-accordion-body");
+      if (!trigger || !body) return;
+
+      trigger.addEventListener("click", () => {
+        const isOpen = item.classList.contains("is-open");
+        items.forEach((other) => {
+          other.classList.remove("is-open");
+          const t = other.querySelector(".faq-accordion-trigger");
+          if (t) t.setAttribute("aria-expanded", "false");
+        });
+
+        if (!isOpen) {
+          item.classList.add("is-open");
+          trigger.setAttribute("aria-expanded", "true");
+          if (!prefersReduced && window.Motion) {
+            window.Motion.animate(
+              body,
+              { opacity: [0, 1], y: [-6, 0] },
+              { duration: 0.24, ease: [0.16, 1, 0.3, 1] }
+            );
+          }
+        }
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     8. SELECTED WORKS CAROUSEL (Zero Forced Reflow via ResizeObserver)
      -------------------------------------------------------------------------- */
   function initWorksCarousel() {
     const track = document.querySelector(".works-carousel-track");
@@ -245,7 +403,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     6. INTERACTIVE PROJECT CATEGORY FILTERS (projects.html)
+     9. INTERACTIVE PROJECT CATEGORY FILTERS (projects.html)
      -------------------------------------------------------------------------- */
   function initProjectFilters() {
     const filterBar = document.querySelector(".projects-filter-bar");
@@ -280,8 +438,8 @@
         if (!prefersReduced && window.Motion && visibleCards.length) {
           window.Motion.animate(
             visibleCards,
-            { opacity: [0.01, 1], y: [10, 0] },
-            { duration: 0.3, delay: window.Motion.stagger(0.04), ease: [0.16, 1, 0.3, 1] }
+            { opacity: [0.01, 1], y: [14, 0] },
+            { duration: 0.32, delay: window.Motion.stagger(0.04), ease: [0.16, 1, 0.3, 1] }
           );
         }
       });
@@ -289,7 +447,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     7. CLICK-TO-COPY EMAIL
+     10. CLICK-TO-COPY EMAIL
      -------------------------------------------------------------------------- */
   function initCopyEmail() {
     document.querySelectorAll(".copy-email-btn").forEach((btn) => {
@@ -313,7 +471,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     8. INTERACTIVE CONTACT FORM (Pre-selection via ?service= + AJAX Formspree)
+     11. INTERACTIVE CONTACT FORM (Pre-selection via ?service= + AJAX Formspree)
      -------------------------------------------------------------------------- */
   function initContactForm() {
     const form = document.getElementById("contact-form");
@@ -376,7 +534,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     9. MOBILE MENU DRAWER (Accessible focus management & Escape close)
+     12. MOBILE MENU DRAWER (Accessible focus management & Escape close)
      -------------------------------------------------------------------------- */
   function initMobileDrawer() {
     const menuBtn = document.querySelector(".menu-toggle-btn");
@@ -414,13 +572,57 @@
   }
 
   /* --------------------------------------------------------------------------
-     10. DYNAMIC FOOTER YEAR
+     13. DYNAMIC FOOTER YEAR
      -------------------------------------------------------------------------- */
   function initFooterYear() {
     const year = String(new Date().getFullYear());
     document.querySelectorAll("#footer-year, .current-year").forEach((el) => {
       if (el.textContent !== year) el.textContent = year;
     });
+  }
+
+  /* --------------------------------------------------------------------------
+     5B. SCROLL-LIT STATEMENT (Immediate DOMContentLoaded, Passive Scroll rAF)
+     -------------------------------------------------------------------------- */
+  function initScrollLitStatement() {
+    const litTarget = document.querySelector("[data-scroll-lit]");
+    if (!litTarget || prefersReduced) return;
+
+    const rawText = (litTarget.textContent || "").trim();
+    if (!rawText) return;
+
+    litTarget.setAttribute("aria-label", rawText);
+    const words = rawText.split(/\s+/);
+    litTarget.innerHTML = words
+      .map((w) => `<span class="scroll-lit-word" aria-hidden="true">${w}</span>`)
+      .join(" ");
+    const wordEls = litTarget.querySelectorAll(".scroll-lit-word");
+
+    let rafId = 0;
+    function updateLit() {
+      rafId = 0;
+      const rect = litTarget.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const startY = vh * 0.88;
+      const endY = vh * 0.35;
+      const progress = Math.max(0, Math.min(1, (startY - rect.top) / (startY - endY + rect.height * 0.45)));
+      const total = wordEls.length;
+      for (let i = 0; i < total; i++) {
+        const s = i / total;
+        const e = Math.min(1, (i + 2.4) / total);
+        const t = Math.max(0, Math.min(1, (progress - s) / (e - s || 0.01)));
+        wordEls[i].style.opacity = String((0.22 + t * 0.78).toFixed(2));
+      }
+    }
+
+    updateLit();
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!rafId) rafId = requestAnimationFrame(updateLit);
+      },
+      { passive: true }
+    );
   }
 
   /* --------------------------------------------------------------------------
@@ -431,6 +633,10 @@
     initTheme();
     initLagosClock();
     initRoleRotator();
+    initScrollLitStatement();
+    initStackExplorer();
+    initProcessStepper();
+    initFaqAccordion();
     initWorksCarousel();
     initProjectFilters();
     initCopyEmail();
@@ -440,7 +646,7 @@
   });
 
   window.addEventListener("load", () => {
-    const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 80));
+    const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 60));
     schedule(() => initMotionEngine());
   });
 })();

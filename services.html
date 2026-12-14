@@ -53,7 +53,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" media="print" data-async-font>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap"></noscript>
 
-  <link rel="stylesheet" href="assets/css/style.min.css?v=20260420">
+  <link rel="stylesheet" href="assets/css/style.min.css?v=20260421">
 </head>
 <body>
   <div class="scroll-progress-bar" aria-hidden="true"></div>
@@ -282,7 +282,7 @@
       </div>
     </section>
 
-    <!-- 4-STEP PROCESS -->
+    <!-- INTERACTIVE 4-STEP PROCESS -->
     <section class="section hairline-t" aria-label="How We Work">
       <div class="container">
         <div style="max-width: 680px;">
@@ -291,46 +291,74 @@
             Four clear steps from call to launch.
           </h2>
           <p style="color: var(--ink-2); font-size: var(--text-lead);">
-            No mystery phases. You see progress on a private staging link before anything goes live.
+            Click any stage to inspect what happens and what you receive before we move forward.
           </p>
         </div>
 
-        <div class="process-grid" data-reveal-group>
-          <article class="process-card" data-reveal>
-            <span class="mono-sm" style="color: var(--muted);">Step 1</span>
-            <h3 class="process-card-title">Listen</h3>
-            <p class="process-card-desc">
-              We talk for 30 to 45 minutes. I ask what the site must do for your business, who uses it, and what fails today.
-            </p>
-            <div class="process-card-output">You get: a one-page brief</div>
-          </article>
+        <div class="process-stepper">
+          <div class="process-step-tabs" role="tablist" aria-label="Project delivery steps">
+            <button type="button" class="process-step-btn is-active" role="tab" aria-selected="true"
+              data-step-phase="Stage 1 of 4 · Discovery"
+              data-step-title="Listen"
+              data-step-desc="We talk for 30 to 45 minutes. I ask what the site must do for your business, who uses it, and what currently slows down leads or sales."
+              data-step-output="Deliverable: One-page project brief and fixed scope">
+              <div>
+                <span class="mono-sm" style="color: var(--accent); display: block;">Stage 1</span>
+                <strong style="font-family: var(--font-display); font-size: 1.15rem;">Listen</strong>
+              </div>
+              <span class="mono-sm" style="color: var(--muted);">&rarr;</span>
+            </button>
 
-          <article class="process-card" data-reveal>
-            <span class="mono-sm" style="color: var(--muted);">Step 2</span>
-            <h3 class="process-card-title">Plan</h3>
-            <p class="process-card-desc">
-              I map the pages, the database structure, and the core copy before writing production code.
-            </p>
-            <div class="process-card-output">You get: sitemap and draft copy</div>
-          </article>
+            <button type="button" class="process-step-btn" role="tab" aria-selected="false"
+              data-step-phase="Stage 2 of 4 · Architecture"
+              data-step-title="Plan"
+              data-step-desc="I map the pages, database tables, user flows, and core website copy before opening a code editor so there are no mid-build surprises."
+              data-step-output="Deliverable: Sitemap, schema outline, and draft page copy">
+              <div>
+                <span class="mono-sm" style="color: var(--accent); display: block;">Stage 2</span>
+                <strong style="font-family: var(--font-display); font-size: 1.15rem;">Plan</strong>
+              </div>
+              <span class="mono-sm" style="color: var(--muted);">&rarr;</span>
+            </button>
 
-          <article class="process-card" data-reveal>
-            <span class="mono-sm" style="color: var(--muted);">Step 3</span>
-            <h3 class="process-card-title">Build</h3>
-            <p class="process-card-desc">
-              I build in Laravel, React, or WordPress and place the final copy directly into the pages.
-            </p>
-            <div class="process-card-output">You get: a private staging link</div>
-          </article>
+            <button type="button" class="process-step-btn" role="tab" aria-selected="false"
+              data-step-phase="Stage 3 of 4 · Engineering"
+              data-step-title="Build"
+              data-step-desc="I build in Laravel, React, or WordPress and write the final copy directly into the layout. You review live progress on a private staging link."
+              data-step-output="Deliverable: Working staging site tested on mobile and desktop">
+              <div>
+                <span class="mono-sm" style="color: var(--accent); display: block;">Stage 3</span>
+                <strong style="font-family: var(--font-display); font-size: 1.15rem;">Build</strong>
+              </div>
+              <span class="mono-sm" style="color: var(--muted);">&rarr;</span>
+            </button>
 
-          <article class="process-card" data-reveal>
-            <span class="mono-sm" style="color: var(--muted);">Step 4</span>
-            <h3 class="process-card-title">Launch</h3>
-            <p class="process-card-desc">
-              I test on real phones, connect search and analytics, deploy live, and hand over clear notes.
+            <button type="button" class="process-step-btn" role="tab" aria-selected="false"
+              data-step-phase="Stage 4 of 4 · Deployment"
+              data-step-title="Launch"
+              data-step-desc="I run real-device speed and accessibility checks, connect search console and analytics, deploy live, and hand over clear documentation."
+              data-step-output="Deliverable: Production deployment and handover guide">
+              <div>
+                <span class="mono-sm" style="color: var(--accent); display: block;">Stage 4</span>
+                <strong style="font-family: var(--font-display); font-size: 1.15rem;">Launch</strong>
+              </div>
+              <span class="mono-sm" style="color: var(--muted);">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="process-step-detail" id="process-step-detail" role="tabpanel">
+            <div class="process-progress-track" aria-hidden="true">
+              <div class="process-progress-fill" id="process-progress-fill"></div>
+            </div>
+            <span class="mono-sm" id="process-detail-phase" style="color: var(--accent);">Stage 1 of 4 &middot; Discovery</span>
+            <h3 id="process-detail-title" style="font-family: var(--font-display); font-size: clamp(1.6rem, 2.8vw, 2.25rem); line-height: 1.15;">Listen</h3>
+            <p id="process-detail-desc" style="font-size: var(--text-lead); color: var(--ink-2); line-height: 1.65;">
+              We talk for 30 to 45 minutes. I ask what the site must do for your business, who uses it, and what currently slows down leads or sales.
             </p>
-            <div class="process-card-output">You get: live site and handover guide</div>
-          </article>
+            <div id="process-detail-output" class="mono-sm" style="padding-top: var(--space-4); border-top: 1px solid var(--line); color: var(--ink);">
+              Deliverable: One-page project brief and fixed scope
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -455,6 +483,6 @@
 
   <!-- Motion.dev + Client Engine -->
   <script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js" defer></script>
-  <script src="assets/js/main.min.js?v=20260420" defer></script>
+  <script src="assets/js/main.min.js?v=20260421" defer></script>
 </body>
 </html>

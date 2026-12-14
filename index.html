@@ -68,7 +68,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" media="print" data-async-font>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap"></noscript>
 
-  <link rel="stylesheet" href="assets/css/home.min.css?v=20260420">
+  <link rel="stylesheet" href="assets/css/home.min.css?v=20260421">
 </head>
 <body>
   <div class="scroll-progress-bar" aria-hidden="true"></div>
@@ -335,6 +335,190 @@
       </div>
     </section>
 
+    <!-- INTERACTIVE ENGINEERING TOOLKIT -->
+    <section class="section hairline-t" id="toolkit" aria-label="Tools and Stack">
+      <div class="container">
+        <div style="max-width: 680px;">
+          <span class="section-eyebrow">Engineering Toolkit</span>
+          <h2 style="font-size: var(--text-h2); line-height: 1.15; margin-bottom: var(--space-3);">
+            The tools behind every build.
+          </h2>
+          <p style="color: var(--ink-2); font-size: var(--text-lead);">
+            Select a layer below to see the exact stack I ship with and where it runs in real work.
+          </p>
+        </div>
+
+        <div class="stack-tabs-wrap" role="tablist" aria-label="Filter toolkit by category">
+          <button type="button" class="stack-tab-btn is-active" role="tab" aria-selected="true" data-stack-tab="backend">Backend &amp; Data</button>
+          <button type="button" class="stack-tab-btn" role="tab" aria-selected="false" data-stack-tab="frontend">Frontend &amp; UI</button>
+          <button type="button" class="stack-tab-btn" role="tab" aria-selected="false" data-stack-tab="cms">CMS &amp; Stores</button>
+          <button type="button" class="stack-tab-btn" role="tab" aria-selected="false" data-stack-tab="copy">Copy &amp; Physics</button>
+        </div>
+
+        <div class="stack-panels-grid">
+          <!-- Backend & Data -->
+          <article class="stack-tool-card" data-stack-group="backend">
+            <div>
+              <div class="stack-tool-header">
+                <h3 class="stack-tool-name">PHP &amp; Laravel</h3>
+                <span class="stack-tool-role">Core Backend</span>
+              </div>
+              <p class="stack-tool-desc" style="margin-top: var(--space-3);">
+                Multi-vendor marketplaces, role-based dashboards, REST APIs, and clean server-side validation.
+              </p>
+            </div>
+            <a href="projects.html#nexus" class="stack-tool-proof">Proof: Nexus Market &rarr;</a>
+          </article>
+
+          <article class="stack-tool-card" data-stack-group="backend">
+            <div>
+              <div class="stack-tool-header">
+                <h3 class="stack-tool-name">MySQL</h3>
+                <span class="stack-tool-role">Database</span>
+              </div>
+              <p class="stack-tool-desc" style="margin-top: var(--space-3);">
+                Normalized schemas, indexed queries, and reliable transaction records for orders, users, and catalogs.
+              </p>
+            </div>
+            <a href="projects.html#nexus" class="stack-tool-proof">Proof: Nexus Market &rarr;</a>
+          </article>
+
+          <article class="stack-tool-card" data-stack-group="backend">
+            <div>
+              <div class="stack-tool-header">
+                <h3 class="stack-tool-name">Paystack &amp; Webhooks</h3>
+                <span class="stack-tool-role">Payments</span>
+              </div>
+              <p class="stack-tool-desc" style="margin-top: var(--space-3);">
+                Checkout flows, instant payment verification, automated receipts, and WhatsApp/email order alerts.
+              </p>
+            </div>
+            <a href="services.html#care" class="stack-tool-proof">See Automation Offer &rarr;</a>
+          </article>
+
+          <!-- Frontend & UI -->
+          <article class="stack-tool-card is-hidden" data-stack-group="frontend">
+            <div>
+              <div class="stack-tool-header">
+                <h3 class="stack-tool-name">React &amp; JavaScript</h3>
+                <span class="stack-tool-role">Interfaces</span>
+              </div>
+              <p class="stack-tool-desc" style="margin-top: var(--space-3);">
+                Interactive dashboards, booking interfaces, live calculators, and stateful client apps without bloat.
+              </p>
+            </div>
+            <a href="projects.html#taskflow" class="stack-tool-proof">Proof: TaskFlow App &rarr;</a>
+          </article>
+
+          <article class="stack-tool-card is-hidden" data-stack-group="frontend">
+            <div>
+              <div class="stack-tool-header">
+                <h3 class="stack-tool-name">HTML5 &amp; Modern CSS</h3>
+                <span class="stack-tool-role">Layout &amp; Speed</span>
+              </div>
+              <p class="stack-tool-desc" style="margin-top: var(--space-3);">
+                Accessible semantic markup, fluid typography, mobile-first grids, and 100/100 Lighthouse structure.
+              </p>
+            </div>
+            <a href="projects.html#jaoos" class="stack-tool-proof">Proof: Jaoos Estates &rarr;</a>
+          </article>
+
+          <article class="stack-tool-card is-hidden" data-stack-group="frontend">
+            <div>
+              <div class="stack-tool-header">
+                <h3 class="stack-tool-name">Canvas &amp; Motion</h3>
+                <span class="stack-tool-role">Interactive Visuals</span>
+              </div>
+              <p class="stack-tool-desc" style="margin-top: var(--space-3);">
+                Real-time browser simulations, scroll-linked choreography, and compositor-only UI transitions.
+              </p>
+            </div>
+            <a href="projects.html#physlab" class="stack-tool-proof">Proof: PhysLab Visualizer &rarr;</a>
+          </article>
+
+          <!-- CMS & Stores -->
+          <article class="stack-tool-card is-hidden" data-stack-group="cms">
+            <div>
+              <div class="stack-tool-header">
+                <h3 class="stack-tool-name">Custom WordPress</h3>
+                <span class="stack-tool-role">CMS</span>
+              </div>
+              <p class="stack-tool-desc" style="margin-top: var(--space-3);">
+                Lightweight custom themes coded without slow page builders so your team can edit content safely.
+              </p>
+            </div>
+            <a href="services.html#wordpress" class="stack-tool-proof">See WordPress Offer &rarr;</a>
+          </article>
+
+          <article class="stack-tool-card is-hidden" data-stack-group="cms">
+            <div>
+              <div class="stack-tool-header">
+                <h3 class="stack-tool-name">WooCommerce</h3>
+                <span class="stack-tool-role">Online Stores</span>
+              </div>
+              <p class="stack-tool-desc" style="margin-top: var(--space-3);">
+                Fast mobile storefronts with local Nigerian payment gateways, inventory controls, and clean checkout.
+              </p>
+            </div>
+            <a href="services.html#wordpress" class="stack-tool-proof">See Store Deliverables &rarr;</a>
+          </article>
+
+          <article class="stack-tool-card is-hidden" data-stack-group="cms">
+            <div>
+              <div class="stack-tool-header">
+                <h3 class="stack-tool-name">Site Care &amp; Backups</h3>
+                <span class="stack-tool-role">Reliability</span>
+              </div>
+              <p class="stack-tool-desc" style="margin-top: var(--space-3);">
+                Scheduled database backups, security patches, uptime monitoring, and monthly speed audits.
+              </p>
+            </div>
+            <a href="services.html#care" class="stack-tool-proof">See Care Plans &rarr;</a>
+          </article>
+
+          <!-- Copy & Physics -->
+          <article class="stack-tool-card is-hidden" data-stack-group="copy">
+            <div>
+              <div class="stack-tool-header">
+                <h3 class="stack-tool-name">Conversion Copy</h3>
+                <span class="stack-tool-role">Messaging</span>
+              </div>
+              <p class="stack-tool-desc" style="margin-top: var(--space-3);">
+                Direct headlines, service breakdowns, and landing pages written to earn one clear client action.
+              </p>
+            </div>
+            <a href="projects.html#life-untold" class="stack-tool-proof">Proof: Life Untold &rarr;</a>
+          </article>
+
+          <article class="stack-tool-card is-hidden" data-stack-group="copy">
+            <div>
+              <div class="stack-tool-header">
+                <h3 class="stack-tool-name">Technical SEO</h3>
+                <span class="stack-tool-role">Search</span>
+              </div>
+              <p class="stack-tool-desc" style="margin-top: var(--space-3);">
+                JSON-LD structured data, clean canonicals, Open Graph tags, sitemaps, and Core Web Vitals tuning.
+              </p>
+            </div>
+            <a href="services.html#copy" class="stack-tool-proof">See Copy &amp; SEO Offer &rarr;</a>
+          </article>
+
+          <article class="stack-tool-card is-hidden" data-stack-group="copy">
+            <div>
+              <div class="stack-tool-header">
+                <h3 class="stack-tool-name">Python &amp; Modeling</h3>
+                <span class="stack-tool-role">Physics</span>
+              </div>
+              <p class="stack-tool-desc" style="margin-top: var(--space-3);">
+                Numerical methods, scientific scripts, and data tooling grounded in a BSc Physics degree from UniJos.
+              </p>
+            </div>
+            <a href="projects.html#p4p" class="stack-tool-proof">Proof: Python 4 Physics &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- SELECTED WORK CAROUSEL -->
     <section class="section hairline-t" id="work" aria-label="Selected Work">
       <div class="container">
@@ -526,19 +710,13 @@
       </div>
     </section>
 
-    <!-- HOW I THINK (PHYSICS TO WEB) -->
+    <!-- HOW I THINK (PHYSICS TO WEB — SCROLL-LIT STATEMENT) -->
     <section class="section hairline-t" aria-label="Engineering Approach">
-      <div class="container" data-reveal-group>
-        <div style="max-width: 760px;" data-reveal>
+      <div class="container">
+        <div style="max-width: 860px;">
           <span class="section-eyebrow">How I Work</span>
-          <h2 style="font-size: var(--text-h2); line-height: 1.15; margin-bottom: var(--space-4);">
-            Measure first. Fix the one variable that slows you down.
-          </h2>
-          <p style="font-size: var(--text-lead); color: var(--ink-2); margin-bottom: var(--space-4); line-height: 1.65;">
-            Physics taught me one habit. When something fails, you measure before you guess. On the web, that variable is usually a slow database query, an unclear headline, or a checkout form with too many fields.
-          </p>
-          <p style="color: var(--muted); margin-bottom: var(--space-6); line-height: 1.65;">
-            I find the bottleneck, fix it cleanly, and ship without bloated libraries or filler copy.
+          <p class="scroll-lit-text" data-scroll-lit style="margin-top: var(--space-2); margin-bottom: var(--space-6);">
+            Physics taught me one habit. When something fails, measure before you guess. On the web that variable is usually a slow database query, a vague headline, or a form with too many fields. I find it, fix it, and ship cleanly.
           </p>
           <a href="about.html" class="btn btn-secondary">
             Read the Full Story &rarr;
@@ -743,6 +921,6 @@
 
   <!-- Motion.dev + Client Engine -->
   <script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js" defer></script>
-  <script src="assets/js/main.min.js?v=20260420" defer></script>
+  <script src="assets/js/main.min.js?v=20260421" defer></script>
 </body>
 </html>
