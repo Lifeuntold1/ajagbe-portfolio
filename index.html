@@ -2,7 +2,7 @@
 <html lang="en" data-theme="night">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
   <title>Ajagbe Emmanuel Oluwatobi | Full-Stack Web Engineer &amp; Physics Graduate</title>
@@ -16,7 +16,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ajagbe Emmanuel Oluwatobi | Full-Stack Web Engineer">
-  <meta property="og:description" content="Engineering high-performance web applications, scalable eCommerce platforms, and clear conversion copy from first principles.">
+  <meta property="og:description" content="Full-stack web applications, e-commerce platforms, and direct conversion copy built from first principles.">
   <meta property="og:url" content="https://eoajagbe.name.ng/">
   <meta property="og:image" content="https://eoajagbe.name.ng/assets/images/og-cover.svg">
   <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ajagbe Emmanuel Oluwatobi | Full-Stack Web Engineer">
-  <meta name="twitter:description" content="Engineering high-performance web applications, scalable eCommerce platforms, and clear conversion copy.">
+  <meta name="twitter:description" content="Full-stack web applications, e-commerce platforms, and direct conversion copy.">
   <meta name="twitter:image" content="https://eoajagbe.name.ng/assets/images/og-cover.svg">
 
   <!-- JSON-LD Structured Data -->
@@ -71,6 +71,7 @@
   <link rel="stylesheet" href="assets/css/home.min.css">
 </head>
 <body>
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
 
   <!-- Accessible Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -87,7 +88,7 @@
           <span>Ajagbe Emmanuel</span>
         </a>
         <span class="nav-status-badge">
-          <span class="status-dot" aria-hidden="true"></span> Available
+          <span class="status-dot" aria-hidden="true"></span> Taking Projects
         </span>
       </div>
 
@@ -104,7 +105,7 @@
       <div class="nav-actions">
         <span class="mono lagos-clock">WAT</span>
         <button class="theme-toggle-btn" aria-label="Toggle Night/Paper Theme" title="Toggle theme">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -117,7 +118,7 @@
           </svg>
         </button>
         <button class="menu-toggle-btn" aria-label="Open Mobile Menu" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -148,59 +149,47 @@
   </div>
 
   <main id="main-content">
-    <!-- SECTION 1: HERO -->
+    <!-- HERO -->
     <section class="section hero-section" id="hero">
       <div class="container">
         <div class="hero-grid">
           <div>
-            <div class="hero-eyebrow">
-              <span class="status-beacon"></span> Available for Q1/Q2 Projects &middot; Jos, Nigeria &amp; Remote
+            <div class="hero-eyebrow" data-hero-stagger>
+              <span class="status-beacon" aria-hidden="true"></span> Jos, Nigeria &middot; Working with clients worldwide
             </div>
 
-            <!-- Crisp, Mobile-First Hero Headline (No Char Breaking Bug) -->
-            <h1 class="hero-title">
-              I engineer scalable
-                <span class="rotator-cell">
-                  <span class="rotator-word is-active">web platforms</span>
-                  <span class="rotator-word" aria-hidden="true">e-commerce systems</span>
-                  <span class="rotator-word" aria-hidden="true">client portals</span>
-                  <span class="rotator-word" aria-hidden="true">digital brands</span>
-                </span>
-              and craft the copy that drives conversion.
+            <h1 class="hero-title" data-hero-stagger>
+              I build fast
+              <span class="rotator-cell">
+                <span class="rotator-word is-active">web platforms</span>
+                <span class="rotator-word" aria-hidden="true">online stores</span>
+                <span class="rotator-word" aria-hidden="true">client portals</span>
+                <span class="rotator-word" aria-hidden="true">custom systems</span>
+              </span>
+              and write the <span class="font-accent">words</span> that convert.
             </h1>
 
-            <p class="hero-lead">
-              BSc Physics graduate from the University of Jos, full-stack engineer, and founder of Life Untold. I build complete digital systems from database architecture to conversion copy, engineered for speed, mathematical clarity, and real business growth.
+            <p class="hero-lead" data-hero-stagger>
+              Full-stack web developer and BSc Physics graduate from the University of Jos. I build in Laravel, React, and WordPress, and write plain, direct page copy so you work with one person from first call to launch day.
             </p>
 
-            <div class="hero-cta-group">
-              <a href="#work" class="btn btn-primary">
-                Explore Selected Work
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <polyline points="19 12 12 19 5 12"></polyline>
-                </svg>
+            <div class="hero-cta-group" data-hero-stagger>
+              <a href="contact.html" class="btn btn-primary" data-magnetic>
+                Start a Project &rarr;
               </a>
-              <a href="contact.html" class="btn btn-secondary">
-                Start a Project
-              </a>
-              <a href="https://wa.me/2347036316514" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" aria-label="Chat on WhatsApp">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                </svg>
-                WhatsApp
+              <a href="#work" class="btn btn-secondary">
+                See the Work
               </a>
             </div>
 
-            <div class="mono-sm" style="color: var(--muted); display: flex; gap: var(--space-4); flex-wrap: wrap;">
-              <span>&check; 5 Plus Years Experience</span>
-              <span>&check; Clean Hand-Crafted Code</span>
-              <span>&check; Direct Communication</span>
+            <div class="mono-sm" data-hero-stagger style="color: var(--muted); display: flex; gap: var(--space-4); flex-wrap: wrap;">
+              <span>5+ years shipping client web systems</span>
+              <span>&middot;</span>
+              <span>Reply within 12 hours</span>
             </div>
           </div>
 
-          <!-- Hero Portrait (Approved Studio Portrait) -->
-          <div>
+          <div data-hero-stagger>
             <div class="hero-portrait-stage">
               <picture>
                 <source type="image/webp" srcset="assets/images/emmanuel-portrait-420.webp 420w, assets/images/emmanuel-portrait-640.webp 640w, assets/images/emmanuel-portrait-840.webp 840w" sizes="(max-width: 767px) 340px, 420px">
@@ -208,7 +197,7 @@
               </picture>
               <div class="hero-status-pill">
                 <span style="display: flex; align-items: center; gap: 8px;">
-                  <span class="status-beacon"></span>
+                  <span class="status-beacon" aria-hidden="true"></span>
                   <strong>Ajagbe Emmanuel</strong>
                 </span>
                 <span class="mono" style="color: var(--accent);">Jos, NG</span>
@@ -219,226 +208,225 @@
       </div>
     </section>
 
-    <!-- SECTION 2: METRICS STRIP -->
-    <section class="metrics-strip" aria-label="Key Career Metrics">
-      <div class="container">
-        <div class="metrics-grid">
-          <div class="metric-item">
-            <span class="metric-number">5+</span>
-            <span class="metric-label">Years of Engineering</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-number">100%</span>
-            <span class="metric-label">Production Tested</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-number">+20%</span>
-            <span class="metric-label">Avg. Conversion Lift</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-number">BSc</span>
-            <span class="metric-label">Physics Graduate (UniJos)</span>
-          </div>
+    <!-- VERIFIED PROOF MARQUEE -->
+    <section class="proof-marquee" aria-label="Verified credentials and outcomes">
+      <div class="proof-marquee-track">
+        <div class="proof-marquee-group">
+          <span class="proof-item"><span class="proof-sep" aria-hidden="true"></span>Nexus Market live at nexusmkt.com.ng</span>
+          <span class="proof-item"><span class="proof-sep" aria-hidden="true"></span>5+ years building for clients</span>
+          <span class="proof-item"><span class="proof-sep" aria-hidden="true"></span>+20% average conversion lift across client projects</span>
+          <span class="proof-item"><span class="proof-sep" aria-hidden="true"></span>+35% brand visibility growth at Heroes Publishing House</span>
+          <span class="proof-item"><span class="proof-sep" aria-hidden="true"></span>Laravel, React, MySQL, WordPress, Python</span>
+          <span class="proof-item"><span class="proof-sep" aria-hidden="true"></span>BSc Physics, University of Jos</span>
+        </div>
+        <div class="proof-marquee-group" aria-hidden="true">
+          <span class="proof-item"><span class="proof-sep"></span>Nexus Market live at nexusmkt.com.ng</span>
+          <span class="proof-item"><span class="proof-sep"></span>5+ years building for clients</span>
+          <span class="proof-item"><span class="proof-sep"></span>+20% average conversion lift across client projects</span>
+          <span class="proof-item"><span class="proof-sep"></span>+35% brand visibility growth at Heroes Publishing House</span>
+          <span class="proof-item"><span class="proof-sep"></span>Laravel, React, MySQL, WordPress, Python</span>
+          <span class="proof-item"><span class="proof-sep"></span>BSc Physics, University of Jos</span>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: CORE CAPABILITIES (Bento Grid) -->
-    <section class="section" id="services" aria-label="Core Capabilities">
+    <!-- CORE CAPABILITIES -->
+    <section class="section" id="services" aria-label="What I Build">
       <div class="container">
         <div style="max-width: 680px;">
-          <span class="mono" style="color: var(--accent);">01 &middot; Capabilities</span>
-          <h2 style="font-size: var(--text-h2); line-height: 1.15; margin-top: var(--space-2); margin-bottom: var(--space-3);">
-            Engineering and copy under one roof.
+          <span class="section-eyebrow">What I Build</span>
+          <h2 style="font-size: var(--text-h2); line-height: 1.15; margin-bottom: var(--space-3);">
+            Code and copy planned <span class="font-accent">together</span>.
           </h2>
           <p style="color: var(--ink-2); font-size: var(--text-lead);">
-            You deal with one senior developer who understands both technical infrastructure and commercial conversion.
+            Most projects stall between a developer and a copywriter. You work directly with one engineer who builds the database, the interface, and the words on the page.
           </p>
         </div>
 
-        <div class="bento-grid">
-          <!-- Card 1 -->
-          <div class="bento-card">
+        <div class="bento-grid" data-reveal-group>
+          <div class="bento-card" data-reveal>
             <div>
-              <div class="bento-icon-wrapper">
+              <div class="bento-icon-wrapper" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="16 18 22 12 16 6"></polyline>
                   <polyline points="8 6 2 12 8 18"></polyline>
                 </svg>
               </div>
-              <h3 class="bento-title">Full-Stack Web Engineering</h3>
+              <h3 class="bento-title">Web Apps &amp; Marketplaces</h3>
               <p class="bento-desc">
-                Custom Laravel architectures, modern React interfaces, secure REST APIs, and normalized MySQL databases. Built from first principles for reliability and peak performance.
+                Custom builds in Laravel, React, and MySQL. Multi-vendor marketplaces, booking systems, client portals, and admin dashboards built for speed and clean maintenance.
               </p>
             </div>
             <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
               <span class="tag">Laravel</span>
               <span class="tag">React</span>
-              <span class="tag">TypeScript</span>
               <span class="tag">MySQL</span>
+              <span class="tag">Paystack</span>
             </div>
           </div>
 
-          <!-- Card 2 -->
-          <div class="bento-card">
+          <div class="bento-card" data-reveal>
             <div>
-              <div class="bento-icon-wrapper">
+              <div class="bento-icon-wrapper" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="9" cy="21" r="1"></circle>
                   <circle cx="20" cy="21" r="1"></circle>
                   <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                 </svg>
               </div>
-              <h3 class="bento-title">E-Commerce &amp; Multi-Vendor Systems</h3>
+              <h3 class="bento-title">WordPress &amp; Online Stores</h3>
               <p class="bento-desc">
-                Scalable marketplace platforms like Nexus Market with custom checkout flows, inventory management, automated vendor payouts, and Paystack/Flutterwave integrations.
+                Lightweight custom WordPress themes and WooCommerce stores without heavy page builders. Fast on mobile data and simple for your team to update.
               </p>
             </div>
             <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
-              <span class="tag">Nexus Market</span>
-              <span class="tag">Paystack</span>
-              <span class="tag">Multi-Vendor</span>
+              <span class="tag">WordPress</span>
+              <span class="tag">WooCommerce</span>
+              <span class="tag">Custom PHP</span>
             </div>
           </div>
 
-          <!-- Card 3 -->
-          <div class="bento-card">
+          <div class="bento-card" data-reveal>
             <div>
-              <div class="bento-icon-wrapper">
+              <div class="bento-icon-wrapper" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 20h9"></path>
                   <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
                 </svg>
               </div>
-              <h3 class="bento-title">Strategic Copy &amp; Brand Systems</h3>
+              <h3 class="bento-title">Conversion Copy &amp; Technical SEO</h3>
               <p class="bento-desc">
-                Technical writing, sales copy, and brand architectures that communicate value without filler. Rooted in 5 plus years directing Life Untold Enterprises and publishing documentation.
+                Headlines, landing pages, and technical SEO structure that explain what you offer in plain English and move readers to act.
               </p>
             </div>
             <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
-              <span class="tag">Conversion Copy</span>
+              <span class="tag">Page Copy</span>
+              <span class="tag">JSON-LD SEO</span>
               <span class="tag">Life Untold</span>
-              <span class="tag">Documentation</span>
             </div>
           </div>
 
-          <!-- Card 4 -->
-          <div class="bento-card">
+          <div class="bento-card" data-reveal>
             <div>
-              <div class="bento-icon-wrapper">
+              <div class="bento-icon-wrapper" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
                   <polyline points="2 17 12 22 22 17"></polyline>
                   <polyline points="2 12 12 17 22 12"></polyline>
                 </svg>
               </div>
-              <h3 class="bento-title">Scientific &amp; Simulation Software</h3>
+              <h3 class="bento-title">Care Plans &amp; Business Automation</h3>
               <p class="bento-desc">
-                Interactive computational modeling tools, numerical simulations, and academic research platforms. Translating advanced physics concepts into accessible web interfaces.
+                Monthly updates, backups, and security checks, plus practical automations like booking confirmations, payment webhooks, and WhatsApp alerts.
               </p>
             </div>
             <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
-              <span class="tag">Python</span>
-              <span class="tag">PhysLab</span>
-              <span class="tag">Numerical Physics</span>
+              <span class="tag">Backups</span>
+              <span class="tag">Webhooks</span>
+              <span class="tag">WhatsApp Alerts</span>
             </div>
           </div>
+        </div>
+
+        <div style="margin-top: var(--space-8);">
+          <a href="services.html" class="btn btn-secondary">
+            View Full Service Scope &rarr;
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: SELECTED WORKS (Interactive Carousel — Smooth Swipe, Zero Scroll-Trap) -->
-    <section class="section hairline-t" id="work" aria-label="Selected Production Works">
+    <!-- SELECTED WORK CAROUSEL -->
+    <section class="section hairline-t" id="work" aria-label="Selected Work">
       <div class="container">
         <div class="works-header-row">
           <div>
-            <span class="mono" style="color: var(--accent);">02 &middot; Selected Works</span>
-            <h2 style="font-size: var(--text-h2); line-height: 1.15; margin-top: var(--space-2);">
-              Production web applications.
+            <span class="section-eyebrow">Selected Work</span>
+            <h2 style="font-size: var(--text-h2); line-height: 1.15;">
+              Live platforms and interactive prototypes.
             </h2>
           </div>
 
           <div class="works-controls">
-            <span class="mono carousel-index-display" style="color: var(--muted); margin-right: var(--space-3);">01 / 05</span>
+            <span class="mono carousel-index-display" style="color: var(--muted); margin-right: var(--space-3);">1 / 5</span>
             <button class="carousel-arrow-btn carousel-prev-btn" aria-label="Previous project">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="15 18 9 12 15 6"></polyline>
               </svg>
             </button>
             <button class="carousel-arrow-btn carousel-next-btn" aria-label="Next project">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
             </button>
           </div>
         </div>
 
-        <!-- Carousel Track -->
-        <div class="works-carousel-track">
+        <div class="works-carousel-track" data-reveal-group>
           <!-- Card 1: Nexus Market -->
-          <article class="works-card">
+          <article class="works-card" data-reveal>
             <div class="works-card-media">
               <picture>
                 <source type="image/webp" srcset="assets/images/projects/nexus-market-480.webp 480w, assets/images/projects/nexus-market-640.webp 640w, assets/images/projects/nexus-market-960.webp 960w" sizes="(max-width: 767px) 340px, 480px">
-                <img src="assets/images/projects/nexus-market.png" alt="Nexus Market eCommerce Platform" width="480" height="300" loading="lazy" decoding="async">
+                <img src="assets/images/projects/nexus-market.png" alt="Nexus Market multi-vendor eCommerce platform" width="480" height="300" loading="lazy" decoding="async">
               </picture>
             </div>
             <div class="works-card-body">
               <div class="works-card-meta">
-                <span class="mono-sm" style="color: var(--accent);">01 &middot; Production</span>
+                <span class="status-badge status-badge--live"><span class="status-dot" aria-hidden="true"></span> Live Production</span>
                 <span class="mono-sm" style="color: var(--muted);">Laravel &middot; MySQL</span>
               </div>
               <h3 class="works-card-title">Nexus Market</h3>
               <p class="works-card-desc">
-                Multi-vendor marketplace platform featuring vendor onboarding, catalog management, automated payout disbursements, and secure payment processing via Paystack.
+                Multi-vendor marketplace with vendor dashboards, product inventory, affiliate tracking, and Paystack checkout live at nexusmkt.com.ng.
               </p>
               <div class="works-card-tags">
-                <span class="tag">E-Commerce</span>
+                <span class="tag">Laravel</span>
                 <span class="tag">Multi-Vendor</span>
                 <span class="tag">Paystack</span>
               </div>
               <div class="works-card-footer">
-                <a href="https://nexusmkt.com.ng" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.8125rem;">
+                <a href="https://nexusmkt.com.ng" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8125rem;">
                   Visit Live Site &rarr;
                 </a>
-                <span class="mono-sm" style="color: var(--accent);">Live Platform</span>
+                <span class="mono-sm" style="color: var(--muted);">nexusmkt.com.ng</span>
               </div>
             </div>
           </article>
 
           <!-- Card 2: Jaoos Luxury Estates -->
-          <article class="works-card">
+          <article class="works-card" data-reveal>
             <div class="works-card-media">
               <picture>
                 <source type="image/webp" srcset="assets/images/projects/jaoos-estates-480.webp 480w, assets/images/projects/jaoos-estates-640.webp 640w, assets/images/projects/jaoos-estates-960.webp 960w" sizes="(max-width: 767px) 340px, 480px">
-                <img src="assets/images/projects/jaoos-estates.png" alt="Jaoos Luxury Estates Portal" width="480" height="300" loading="lazy" decoding="async">
+                <img src="assets/images/projects/jaoos-estates.png" alt="Jaoos Luxury Estates interactive showcase" width="480" height="300" loading="lazy" decoding="async">
               </picture>
             </div>
             <div class="works-card-body">
               <div class="works-card-meta">
-                <span class="mono-sm" style="color: var(--accent);">02 &middot; Real Estate</span>
-                <span class="mono-sm" style="color: var(--muted);">WordPress &middot; Custom PHP</span>
+                <span class="status-badge status-badge--prototype">Interactive Prototype</span>
+                <span class="mono-sm" style="color: var(--muted);">HTML &middot; CSS &middot; JS</span>
               </div>
               <h3 class="works-card-title">Jaoos Luxury Estates</h3>
               <p class="works-card-desc">
-                Luxury real estate marketing portal with dynamic property filtering, high-resolution media presentations, direct agent routing, and lead-capture systems.
+                Property showcase prototype with interactive listing filters, a mortgage calculator, and direct inquiry routing.
               </p>
               <div class="works-card-tags">
                 <span class="tag">Real Estate</span>
-                <span class="tag">Custom Fields</span>
+                <span class="tag">Calculator</span>
                 <span class="tag">Lead Capture</span>
               </div>
               <div class="works-card-footer">
                 <a href="projects/jaoos/index.html" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.8125rem;">
-                  View Case Study &rarr;
+                  Open Prototype &rarr;
                 </a>
-                <span class="mono-sm" style="color: var(--muted);">Client Portal</span>
+                <span class="mono-sm" style="color: var(--muted);">Working Demo</span>
               </div>
             </div>
           </article>
 
           <!-- Card 3: PhysLab Visualizer -->
-          <article class="works-card">
+          <article class="works-card" data-reveal>
             <div class="works-card-media">
               <picture>
                 <source type="image/webp" srcset="assets/images/projects/physlab-visualizer-480.webp 480w, assets/images/projects/physlab-visualizer-640.webp 640w, assets/images/projects/physlab-visualizer-960.webp 960w" sizes="(max-width: 767px) 340px, 480px">
@@ -447,85 +435,85 @@
             </div>
             <div class="works-card-body">
               <div class="works-card-meta">
-                <span class="mono-sm" style="color: var(--accent);">03 &middot; Computational</span>
-                <span class="mono-sm" style="color: var(--muted);">Vanilla JS &middot; Canvas API</span>
+                <span class="status-badge status-badge--prototype">Interactive Prototype</span>
+                <span class="mono-sm" style="color: var(--muted);">Canvas API &middot; JS</span>
               </div>
               <h3 class="works-card-title">PhysLab Visualizer</h3>
               <p class="works-card-desc">
-                Interactive in-browser mechanics and wave physics simulation engine. Enables students and researchers to alter parameters in real-time and observe mathematical wave dynamics.
+                Browser-based mechanics and wave simulation tool where students adjust physical parameters and watch wave behavior update in real time.
               </p>
               <div class="works-card-tags">
-                <span class="tag">Simulation</span>
                 <span class="tag">Canvas API</span>
                 <span class="tag">Physics</span>
+                <span class="tag">Vanilla JS</span>
               </div>
               <div class="works-card-footer">
                 <a href="projects/physlab/index.html" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.8125rem;">
                   Launch Visualizer &rarr;
                 </a>
-                <span class="mono-sm" style="color: var(--accent);">60 FPS Canvas</span>
+                <span class="mono-sm" style="color: var(--muted);">Interactive Lab</span>
               </div>
             </div>
           </article>
 
           <!-- Card 4: CareConnect -->
-          <article class="works-card">
+          <article class="works-card" data-reveal>
             <div class="works-card-media">
               <picture>
                 <source type="image/webp" srcset="assets/images/projects/careconnect-480.webp 480w, assets/images/projects/careconnect-640.webp 640w, assets/images/projects/careconnect-960.webp 960w" sizes="(max-width: 767px) 340px, 480px">
-                <img src="assets/images/projects/careconnect.png" alt="CareConnect Healthcare Platform" width="480" height="300" loading="lazy" decoding="async">
+                <img src="assets/images/projects/careconnect.png" alt="CareConnect healthcare scheduling prototype" width="480" height="300" loading="lazy" decoding="async">
               </picture>
             </div>
             <div class="works-card-body">
               <div class="works-card-meta">
-                <span class="mono-sm" style="color: var(--accent);">04 &middot; Healthcare</span>
-                <span class="mono-sm" style="color: var(--muted);">React &middot; Node.js</span>
+                <span class="status-badge status-badge--prototype">Interactive Prototype</span>
+                <span class="mono-sm" style="color: var(--muted);">UI &middot; Scheduling</span>
               </div>
               <h3 class="works-card-title">CareConnect</h3>
               <p class="works-card-desc">
-                Telemedicine consultation and clinic scheduling platform designed for low-bandwidth networks, ensuring patients can book verified doctors with minimal data consumption.
+                Clinic scheduling and doctor booking interface built to stay lightweight and readable on slower mobile connections.
               </p>
               <div class="works-card-tags">
-                <span class="tag">Telemedicine</span>
+                <span class="tag">Healthcare UI</span>
                 <span class="tag">Scheduling</span>
-                <span class="tag">Accessible UI</span>
+                <span class="tag">Accessible</span>
               </div>
               <div class="works-card-footer">
-                <a href="projects.html#careconnect" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.8125rem;">
-                  Case Details &rarr;
+                <a href="projects/careconnect/index.html" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.8125rem;">
+                  Open Prototype &rarr;
                 </a>
-                <span class="mono-sm" style="color: var(--muted);">Deployed</span>
+                <span class="mono-sm" style="color: var(--muted);">Working Demo</span>
               </div>
             </div>
           </article>
 
           <!-- Card 5: TaskFlow -->
-          <article class="works-card">
+          <article class="works-card" data-reveal>
             <div class="works-card-media">
               <picture>
                 <source type="image/webp" srcset="assets/images/projects/taskflow-480.webp 480w, assets/images/projects/taskflow-640.webp 640w, assets/images/projects/taskflow-960.webp 960w" sizes="(max-width: 767px) 340px, 480px">
-                <img src="assets/images/projects/taskflow.png" alt="TaskFlow Sprint Board" width="480" height="300" loading="lazy" decoding="async">
+                <img src="assets/images/projects/taskflow.png" alt="TaskFlow sprint board application" width="480" height="300" loading="lazy" decoding="async">
               </picture>
             </div>
             <div class="works-card-body">
               <div class="works-card-meta">
-                <span class="mono-sm" style="color: var(--accent);">05 &middot; SaaS App</span>
-                <span class="mono-sm" style="color: var(--muted);">TypeScript &middot; LocalStorage</span>
+                <span class="status-badge status-badge--prototype">Interactive Prototype</span>
+                <span class="mono-sm" style="color: var(--muted);">JavaScript &middot; LocalStorage</span>
               </div>
               <h3 class="works-card-title">TaskFlow</h3>
               <p class="works-card-desc">
-                Collaborative sprint and task management application featuring drag-and-drop Kanban columns, priority matrices, and sub-100ms state updates without external frameworks.
+                Kanban sprint planner with drag-and-drop columns, priority tags, and persistent browser state without external frameworks.
               </p>
               <div class="works-card-tags">
                 <span class="tag">Kanban</span>
-                <span class="tag">TypeScript</span>
-                <span class="tag">Zero Bloat</span>
+                <span class="tag">Drag &amp; Drop</span>
+                <span class="tag">Vanilla JS</span>
               </div>
               <div class="works-card-footer">
                 <a href="projects/taskflow/index.html" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.8125rem;">
                   Open App &rarr;
                 </a>
-                <span class="mono-sm" style="color: var(--accent);">Interactive</span>
+                <span class="mono-sm" style="color: var(--muted);">Interactive Tool</span>
               </div>
             </div>
           </article>
@@ -533,81 +521,76 @@
 
         <div style="margin-top: var(--space-8); text-align: center;">
           <a href="projects.html" class="btn btn-secondary">
-            Explore Projects &rarr;
+            Explore All Projects &rarr;
           </a>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: PHILOSOPHY (The Physics Advantage) -->
-    <section class="section hairline-t" aria-label="First Principles Engineering">
-      <div class="container">
-        <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-8); align-items: center;">
-          <div style="max-width: 780px;">
-            <span class="mono" style="color: var(--accent);">03 &middot; Philosophy</span>
-            <h2 style="font-size: var(--text-h2); line-height: 1.15; margin-top: var(--space-2); margin-bottom: var(--space-4);">
-              Engineering software from first principles.
-            </h2>
-            <p style="font-size: var(--text-lead); color: var(--ink-2); margin-bottom: var(--space-4); line-height: 1.6;">
-              Physics teaches you to dismantle complex phenomena down to fundamental truths and reconstruct them without guesswork. When applied to software architecture, this translates into normalized databases, zero unnecessary dependencies, and lightning-fast load times.
-            </p>
-            <p style="color: var(--muted); margin-bottom: var(--space-6);">
-              Whether writing high-throughput Laravel APIs or conversion copy for a tech brand, every decision serves an explicit purpose. No bloated libraries. No corporate jargon.
-            </p>
-            <a href="about.html" class="btn btn-secondary">
-              Read My Full Story &rarr;
-            </a>
-          </div>
+    <!-- HOW I THINK (PHYSICS TO WEB) -->
+    <section class="section hairline-t" aria-label="Engineering Approach">
+      <div class="container" data-reveal-group>
+        <div style="max-width: 760px;" data-reveal>
+          <span class="section-eyebrow">How I Work</span>
+          <h2 style="font-size: var(--text-h2); line-height: 1.15; margin-bottom: var(--space-4);">
+            Measure first. Fix the <span class="font-accent">one variable</span> that slows you down.
+          </h2>
+          <p style="font-size: var(--text-lead); color: var(--ink-2); margin-bottom: var(--space-4); line-height: 1.65;">
+            Physics taught me one habit. When something fails, you measure before you guess. On the web, that variable is usually a slow database query, an unclear headline, or a checkout form with too many fields.
+          </p>
+          <p style="color: var(--muted); margin-bottom: var(--space-6); line-height: 1.65;">
+            I find the bottleneck, fix it cleanly, and ship without bloated libraries or filler copy.
+          </p>
+          <a href="about.html" class="btn btn-secondary">
+            Read the Full Story &rarr;
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 6: CLIENT OUTCOMES / TESTIMONIALS -->
-    <section class="section hairline-t" aria-label="Client Outcomes">
+    <!-- CLIENT FEEDBACK -->
+    <section class="section hairline-t" aria-label="Client Feedback">
       <div class="container">
         <div>
-          <span class="mono" style="color: var(--accent);">04 &middot; Client Outcomes</span>
-          <h2 style="font-size: var(--text-h2); line-height: 1.15; margin-top: var(--space-2);">
-            Trusted by founders, creators, and teams.
+          <span class="section-eyebrow">Client Feedback</span>
+          <h2 style="font-size: var(--text-h2); line-height: 1.15;">
+            What teams say after launch.
           </h2>
         </div>
 
-        <div class="testimonials-grid">
-          <!-- Testimonial 1: Ezekiel -->
-          <div class="testimonial-card">
+        <div class="testimonials-grid" data-reveal-group>
+          <div class="testimonial-card" data-reveal>
             <p class="testimonial-quote">
-              &ldquo;Emmanuel built a digital identity and web presence for my brand that immediately elevated our market authority. The technical accuracy and attention to layout pacing were world-class.&rdquo;
+              &ldquo;Emmanuel rebuilt our web presence and cleaned up our messaging so new visitors immediately understood what we offer. Communication stayed direct from kickoff to launch.&rdquo;
             </p>
             <div class="testimonial-author">
-              <div class="author-avatar-initials">EO</div>
+              <div class="author-avatar-initials" aria-hidden="true">EO</div>
               <div>
                 <div class="author-name">Ezekiel</div>
-                <div class="author-role">Brand Identity &amp; Digital Strategy Client</div>
+                <div class="author-role">Brand &amp; Web Strategy Client</div>
               </div>
             </div>
           </div>
 
-          <!-- Testimonial 2: Nathaniel -->
-          <div class="testimonial-card">
+          <div class="testimonial-card" data-reveal>
             <p class="testimonial-quote">
-              &ldquo;Working with Emmanuel on our academic research data platform was a revelation. His background in physics meant he understood mathematical modeling intuitively, translating complex datasets into clean dashboards.&rdquo;
+              &ldquo;Having a developer with a physics degree made our research data platform much easier to scope. He understood the math behind our tables and turned them into clean views.&rdquo;
             </p>
             <div class="testimonial-author">
-              <div class="author-avatar-initials">NA</div>
+              <div class="author-avatar-initials" aria-hidden="true">NA</div>
               <div>
                 <div class="author-name">Nathaniel</div>
-                <div class="author-role">Academic &amp; Data Research Lead</div>
+                <div class="author-role">Academic Research Lead</div>
               </div>
             </div>
           </div>
 
-          <!-- Testimonial 3: Heroes Publishing House -->
-          <div class="testimonial-card">
+          <div class="testimonial-card" data-reveal>
             <p class="testimonial-quote">
-              &ldquo;His leadership in editorial content and digital brand architecture increased our organization's brand visibility by 35%. Emmanuel delivers both the words and the engineering.&rdquo;
+              &ldquo;His editorial work and digital brand structure grew our visibility by 35%. He handled both the writing and the web setup without needing a second contractor.&rdquo;
             </p>
             <div class="testimonial-author">
-              <div class="author-avatar-initials">HP</div>
+              <div class="author-avatar-initials" aria-hidden="true">HP</div>
               <div>
                 <div class="author-name">Heroes Publishing House</div>
                 <div class="author-role">Publishing &amp; Media Organization</div>
@@ -615,16 +598,15 @@
             </div>
           </div>
 
-          <!-- Testimonial 4: Nexus Market Vendors -->
-          <div class="testimonial-card">
+          <div class="testimonial-card" data-reveal>
             <p class="testimonial-quote">
-              &ldquo;The multi-vendor payout automation and inventory dashboard Emmanuel built for Nexus Market eliminated hours of manual accounting and reduced vendor support tickets dramatically.&rdquo;
+              &ldquo;The vendor dashboards and Paystack checkout Emmanuel built for Nexus Market cut out hours of manual order tracking for our operations team.&rdquo;
             </p>
             <div class="testimonial-author">
-              <div class="author-avatar-initials">NM</div>
+              <div class="author-avatar-initials" aria-hidden="true">NM</div>
               <div>
                 <div class="author-name">Nexus Market Operations</div>
-                <div class="author-role">E-Commerce Management</div>
+                <div class="author-role">Multi-Vendor E-Commerce</div>
               </div>
             </div>
           </div>
@@ -632,36 +614,39 @@
       </div>
     </section>
 
-    <!-- SECTION 7: CLOSING CALL TO ACTION -->
-    <section class="section hairline-t" id="contact" aria-label="Start Conversation">
-      <div class="container">
-        <div class="closing-banner">
-          <span class="mono" style="color: var(--accent);">05 &middot; Let&apos;s Build</span>
+    <!-- CLOSING CTA -->
+    <section class="section hairline-t" id="contact" aria-label="Start a Project">
+      <div class="container" data-reveal-group>
+        <div class="closing-banner" data-reveal>
+          <span class="section-eyebrow">Start a Project</span>
           <h2 class="closing-title">
-            Have an ambitious project in mind? Let&apos;s engineer something exceptional.
+            Tell me what you need built.
           </h2>
           <p class="closing-lead">
-            I am currently accepting select web engineering and digital architecture projects for Q1/Q2. Whether you need a full-stack platform built from scratch or high-converting copy, let's connect.
+            Send your scope, timeline, or current site link. I review every message personally and reply within 12 hours.
           </p>
 
           <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
-            <a href="contact.html" class="btn btn-primary" style="padding: 14px 28px;">
-              Send Project Brief &rarr;
+            <a href="contact.html" class="btn btn-primary" data-magnetic style="padding: 14px 28px;">
+              Send a Project Brief &rarr;
             </a>
             <a href="https://wa.me/2347036316514" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="padding: 14px 28px;">
               Chat on WhatsApp
             </a>
           </div>
 
-          <p class="mono-sm" style="margin-top: var(--space-6); color: var(--muted);">
-            Direct Email: <a href="mailto:emmanuelajagbe6@gmail.com" style="color: var(--ink); text-decoration: underline;">emmanuelajagbe6@gmail.com</a> &middot; Jos, Nigeria
-          </p>
+          <div style="margin-top: var(--space-6); display: flex; justify-content: center; align-items: center; gap: var(--space-3); flex-wrap: wrap;">
+            <a href="mailto:emmanuelajagbe6@gmail.com" class="mono-sm" style="color: var(--ink); text-decoration: underline;">emmanuelajagbe6@gmail.com</a>
+            <button type="button" class="copy-email-btn" data-copy-email="emmanuelajagbe6@gmail.com">
+              <span class="copy-btn-label">Copy email</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER (FIXED: Wordmark never cut off, responsive scaling) -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -671,24 +656,25 @@
             BSc Physics Graduate (University of Jos), Full-Stack Web Engineer, and Founder of Life Untold Enterprises.
           </p>
           <span class="mono-sm" style="display: inline-block; margin-top: var(--space-3); color: var(--accent);">
-            &bull; Available for worldwide contracts
+            &bull; Taking projects worldwide
           </span>
         </div>
 
         <div>
           <span class="mono-sm" style="color: var(--muted);">Navigation</span>
-          <ul class="footer-links-list" style="margin-top: var(--space-3);">
+          <ul class="footer-links-list">
             <li><a href="index.html">Home</a></li>
             <li><a href="projects.html">Projects</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="blog/index.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
 
         <div>
           <span class="mono-sm" style="color: var(--muted);">Featured Work</span>
-          <ul class="footer-links-list" style="margin-top: var(--space-3);">
+          <ul class="footer-links-list">
             <li><a href="https://nexusmkt.com.ng" target="_blank" rel="noopener noreferrer">Nexus Market</a></li>
             <li><a href="projects/jaoos/index.html">Jaoos Estates</a></li>
             <li><a href="projects/physlab/index.html">PhysLab Visualizer</a></li>
@@ -698,7 +684,7 @@
 
         <div>
           <span class="mono-sm" style="color: var(--muted);">Connect</span>
-          <ul class="footer-links-list" style="margin-top: var(--space-3);">
+          <ul class="footer-links-list">
             <li><a href="https://www.linkedin.com/in/ajagbeemmanueloluwatobi" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href="https://github.com/Lifeuntold1" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="https://wa.me/2347036316514" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
@@ -708,7 +694,6 @@
       </div>
     </div>
 
-    <!-- Scaled Footer Wordmark (Never cut off) -->
     <div class="footer-wordmark-container" aria-hidden="true">
       <div class="footer-giant-wordmark">Ajagbe Emmanuel</div>
     </div>
@@ -719,45 +704,46 @@
     </div>
   </footer>
 
-  <!-- MOBILE APP BOTTOM NAVIGATION BAR (Thumb-Friendly Native Feel) -->
+  <!-- MOBILE APP BOTTOM NAVIGATION BAR -->
   <nav class="mobile-app-bar" aria-label="Mobile Quick Navigation">
     <a href="index.html" class="mobile-app-item is-active">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
         <polyline points="9 22 9 12 15 12 15 22"></polyline>
       </svg>
       <span>Home</span>
     </a>
     <a href="projects.html" class="mobile-app-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
         <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
       </svg>
       <span>Works</span>
     </a>
     <a href="services.html" class="mobile-app-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="16 18 22 12 16 6"></polyline>
         <polyline points="8 6 2 12 8 18"></polyline>
       </svg>
       <span>Services</span>
     </a>
     <a href="about.html" class="mobile-app-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
         <circle cx="12" cy="7" r="4"></circle>
       </svg>
       <span>About</span>
     </a>
     <a href="https://wa.me/2347036316514" target="_blank" rel="noopener noreferrer" class="mobile-app-item mobile-app-item--chat">
-      <svg viewBox="0 0 24 24" fill="currentColor">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
       </svg>
       <span>Chat</span>
     </a>
   </nav>
 
-  <!-- Client Script -->
+  <!-- Motion.dev + Client Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js" defer></script>
   <script src="assets/js/main.min.js" defer></script>
 </body>
 </html>

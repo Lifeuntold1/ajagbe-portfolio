@@ -2,7 +2,7 @@
 <html lang="en" data-theme="night">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
   <title>Contact | Ajagbe Emmanuel - Web Systems &amp; Technical Copy</title>
@@ -62,6 +62,7 @@
   <link rel="stylesheet" href="assets/css/style.min.css">
 </head>
 <body>
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
 
   <!-- Accessible Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -78,7 +79,7 @@
           <span>Ajagbe Emmanuel</span>
         </a>
         <span class="nav-status-badge">
-          <span class="status-dot" aria-hidden="true"></span> Available
+          <span class="status-dot" aria-hidden="true"></span> Taking Projects
         </span>
       </div>
 
@@ -93,8 +94,9 @@
       </nav>
 
       <div class="nav-actions">
+        <span class="mono lagos-clock">WAT</span>
         <button class="theme-toggle-btn" aria-label="Toggle Night/Paper Theme" title="Toggle theme">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -107,7 +109,7 @@
           </svg>
         </button>
         <button class="menu-toggle-btn" aria-label="Open Mobile Menu" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -138,63 +140,66 @@
   </div>
 
   <main id="main-content">
-    <!-- Contact Page Hero -->
+    <!-- Hero -->
     <section class="section page-hero">
       <div class="container">
-        <span class="page-hero-eyebrow">
-          <span class="status-beacon"></span> 01 &middot; Direct Channel
+        <span class="page-hero-eyebrow" data-hero-stagger>
+          <span class="status-beacon" aria-hidden="true"></span> Direct Contact
         </span>
-        <h1 class="page-hero-title">
+        <h1 class="page-hero-title" data-hero-stagger>
           Tell me what you <span class="font-accent">need built</span>.
         </h1>
-        <p class="page-hero-lead">
-          Share your project scope, technical requirements, or business objectives. I review every submission personally and reply within 12 hours.
+        <p class="page-hero-lead" data-hero-stagger>
+          Share your project scope, timeline, or current website link. I read every message myself and reply within 12 hours.
         </p>
       </div>
     </section>
 
-    <!-- Two-Column Form & Direct Channels Layout -->
-    <section class="section hairline-t" aria-label="Contact Channels &amp; Inquiry Form">
-      <div class="container contact-layout-grid">
+    <!-- Two-Column Form & Direct Channels -->
+    <section class="section hairline-t" aria-label="Contact Channels and Project Brief Form">
+      <div class="container contact-layout-grid" data-reveal-group>
 
-        <!-- Left Column: Direct Contact & Verified Details -->
-        <div class="contact-info-panel">
+        <!-- Left Column: Direct Channels -->
+        <div class="contact-info-panel" data-reveal>
           <div>
-            <span class="mono" style="color: var(--accent); margin-bottom: var(--space-2); display: block;">Direct Channels</span>
+            <span class="section-eyebrow">Direct Channels</span>
             <h2 style="font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15; margin-bottom: var(--space-4);">
-              Direct communication. Zero agency layers.
+              Direct communication. No account managers.
             </h2>
             <p style="color: var(--ink-2); line-height: 1.6; margin-bottom: var(--space-6);">
-              You deal directly with the senior developer building your platform. No account managers, no broken handoffs.
+              You speak directly with the engineer building your platform and writing your copy.
             </p>
           </div>
 
-          <!-- Channel 1: WhatsApp -->
+          <!-- Email -->
           <div class="direct-channel-card">
-            <span class="mono-sm" style="color: var(--accent);">Direct Chat</span>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
-              <span style="font-size: 1.15rem; font-weight: 700;">WhatsApp Business</span>
-              <a href="https://wa.me/2347036316514" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="padding: 6px 14px; font-size: 0.8125rem;">
-                Open Chat &rarr;
-              </a>
-            </div>
-            <span class="mono-sm" style="color: var(--muted); margin-top: 4px;">+234 703 631 6514 &middot; Quick Response</span>
-          </div>
-
-          <!-- Channel 2: Email -->
-          <div class="direct-channel-card">
-            <span class="mono-sm" style="color: var(--accent);">Email Inquiries</span>
-            <div style="margin-top: 4px;">
+            <span class="mono-sm" style="color: var(--accent);">Email</span>
+            <div class="copy-email-row">
               <a href="mailto:emmanuelajagbe6@gmail.com" style="font-size: 1.05rem; font-weight: 600; color: var(--ink); text-decoration: underline;">
                 emmanuelajagbe6@gmail.com
               </a>
+              <button type="button" class="copy-email-btn" data-copy-email="emmanuelajagbe6@gmail.com">
+                <span class="copy-btn-label">Copy</span>
+              </button>
             </div>
-            <span class="mono-sm" style="color: var(--muted); margin-top: 4px;">Reviewed personally &middot; Guaranteed reply within 12h</span>
+            <span class="mono-sm" style="color: var(--muted); margin-top: 4px;">Reply within 12 hours</span>
           </div>
 
-          <!-- Channel 3: Social Network Profiles -->
+          <!-- WhatsApp -->
           <div class="direct-channel-card">
-            <span class="mono-sm" style="color: var(--accent);">Professional Networks</span>
+            <span class="mono-sm" style="color: var(--accent);">WhatsApp</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; margin-top: 4px;">
+              <span style="font-size: 1.05rem; font-weight: 700;">+234 703 631 6514</span>
+              <a href="https://wa.me/2347036316514" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="padding: 8px 16px; font-size: 0.8125rem;">
+                Open Chat &rarr;
+              </a>
+            </div>
+            <span class="mono-sm" style="color: var(--muted); margin-top: 4px;">Fastest for quick scope questions</span>
+          </div>
+
+          <!-- Networks -->
+          <div class="direct-channel-card">
+            <span class="mono-sm" style="color: var(--accent);">Profiles</span>
             <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-2);">
               <a href="https://www.linkedin.com/in/ajagbeemmanueloluwatobi" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.8125rem;">
                 LinkedIn &rarr;
@@ -205,57 +210,70 @@
             </div>
           </div>
 
-          <!-- Base Location -->
+          <!-- Location -->
           <div class="direct-channel-card">
-            <span class="mono-sm" style="color: var(--accent);">Engineering Base</span>
+            <span class="mono-sm" style="color: var(--accent);">Location</span>
             <p style="font-size: 0.9375rem; color: var(--ink-2); line-height: 1.6; margin-top: 4px;">
-              Jos, Plateau State, Nigeria (WAT / UTC+1)<br>
-              Affiliations: NAPS Nigeria, GDG Jos, Microsoft Developers Group
+              Jos, Plateau State, Nigeria (<span class="lagos-clock">WAT</span>)<br>
+              NAPS Nigeria &middot; GDG Jos &middot; Microsoft Developers Group Jos
             </p>
           </div>
         </div>
 
-        <!-- Right Column: Interactive Form -->
-        <div class="contact-form-panel">
-          <span class="mono" style="color: var(--accent); margin-bottom: var(--space-2); display: block;">Project Inquiry Form</span>
+        <!-- Right Column: Form -->
+        <div class="contact-form-panel" data-reveal>
+          <span class="section-eyebrow">Project Brief</span>
           <h2 style="font-size: clamp(1.5rem, 2.5vw, 2rem); margin-bottom: var(--space-6); line-height: 1.2;">
-            Send a direct brief.
+            Send your project details.
           </h2>
 
           <form action="https://formspree.io/f/xbdddqwv" method="POST" id="contact-form">
             <div class="form-group">
               <label for="contact-name" class="form-label">Your Name</label>
-              <input type="text" id="contact-name" name="name" class="form-input" placeholder="e.g. Sarah Jenkins" required>
+              <input type="text" id="contact-name" name="name" class="form-input" autocomplete="name" placeholder="Full name" required>
             </div>
 
             <div class="form-group">
               <label for="contact-email" class="form-label">Email Address</label>
-              <input type="email" id="contact-email" name="email" class="form-input" placeholder="name@company.com" required>
+              <input type="email" id="contact-email" name="email" class="form-input" autocomplete="email" placeholder="you@company.com" required>
             </div>
 
             <div class="form-group">
-              <label for="contact-service" class="form-label">Project Type</label>
+              <label for="contact-service" class="form-label">What do you need?</label>
               <select id="contact-service" name="service" class="form-select" required>
-                <option value="" disabled selected>Select primary requirement</option>
-                <option value="Fullstack Web App">Full-Stack Web App (Laravel / React)</option>
-                <option value="WordPress WooCommerce">WordPress &amp; WooCommerce Platform</option>
-                <option value="Conversion Copywriting">Conversion Copywriting &amp; Content</option>
-                <option value="Technical SEO">Technical SEO &amp; Performance Audit</option>
-                <option value="Monthly Care Plan">Monthly Maintenance &amp; Care Plan</option>
-                <option value="Other">Other / Custom Architecture</option>
+                <option value="" disabled selected>Select a service</option>
+                <option value="Web Apps and Marketplaces">Web Apps &amp; Marketplaces (Laravel / React)</option>
+                <option value="WordPress and Online Stores">WordPress &amp; Online Stores</option>
+                <option value="Conversion Copy and Technical SEO">Conversion Copy &amp; Technical SEO</option>
+                <option value="Care Plans and Automation">Care Plans &amp; Business Automation</option>
+                <option value="Other">Other / Custom Request</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="contact-message" class="form-label">Project Scope &amp; Deliverables</label>
-              <textarea id="contact-message" name="message" class="form-textarea" placeholder="Describe the platform you need built, your timeline, and any key requirements..." required></textarea>
+              <label for="contact-scope" class="form-label">Project Size</label>
+              <select id="contact-scope" name="scope" class="form-select" required>
+                <option value="" disabled selected>Select project size</option>
+                <option value="Small project">Small project</option>
+                <option value="Medium project">Medium project</option>
+                <option value="Large project">Large project</option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px 28px; font-size: 1rem;">
+            <div class="form-group">
+              <label for="contact-message" class="form-label">Project Scope &amp; Timeline</label>
+              <textarea id="contact-message" name="message" class="form-textarea" placeholder="Tell me what you want to build, your target launch window, and any links to existing pages." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" data-magnetic style="width: 100%; padding: 14px 28px; font-size: 1rem;">
               Send Project Brief &rarr;
             </button>
+
+            <div id="form-status-box" class="form-status-box" aria-live="polite"></div>
+
             <p class="mono-sm" style="color: var(--muted); text-align: center; margin-top: var(--space-3);">
-              Direct transmission to emmanuelajagbe6@gmail.com. Reply within 12 hours.
+              Sent directly to emmanuelajagbe6@gmail.com. I reply within 12 hours.
             </p>
           </form>
         </div>
@@ -263,42 +281,42 @@
       </div>
     </section>
 
-    <!-- FAQ Section -->
+    <!-- FAQ -->
     <section class="section hairline-t" aria-label="Frequently Asked Questions">
       <div class="container">
         <div style="max-width: 680px;">
-          <span class="mono" style="color: var(--accent);">02 &middot; Frequently Asked Questions</span>
-          <h2 style="font-size: var(--text-h2); line-height: 1.15; margin-top: var(--space-2); margin-bottom: var(--space-3);">
-            Clear answers before we begin.
+          <span class="section-eyebrow">Questions</span>
+          <h2 style="font-size: var(--text-h2); line-height: 1.15; margin-bottom: var(--space-3);">
+            Clear answers before we start.
           </h2>
         </div>
 
-        <div class="faq-grid">
-          <div class="faq-card">
-            <h3 class="faq-question">What is your typical project timeline?</h3>
+        <div class="faq-grid" data-reveal-group>
+          <div class="faq-card" data-reveal>
+            <h3 class="faq-question">How long does a typical build take?</h3>
             <p class="faq-answer">
-              Standard marketing websites and landing pages ship within two weeks. Custom Laravel web applications and multi-vendor systems generally take three to six weeks depending on database complexity and custom integrations.
+              Marketing sites and copy overhauls usually ship in one to two weeks. Custom Laravel applications and multi-vendor platforms take three to six weeks depending on scope.
             </p>
           </div>
 
-          <div class="faq-card">
+          <div class="faq-card" data-reveal>
             <h3 class="faq-question">How are payments structured?</h3>
             <p class="faq-answer">
-              Engagements typically run on a 50% deposit before kickoff and 50% upon final sign-off prior to production deployment. For long-term development retainers or monthly care plans, invoicing occurs monthly.
+              Standard projects run 50% upfront to start and 50% on final sign-off before launch. Monthly care plans and retainers are billed at the start of each month.
             </p>
           </div>
 
-          <div class="faq-card">
-            <h3 class="faq-question">Can you work with existing teams or codebases?</h3>
+          <div class="faq-card" data-reveal>
+            <h3 class="faq-question">Can you work on an existing website or codebase?</h3>
             <p class="faq-answer">
-              Yes, I regularly collaborate with remote development teams and integrate with existing Git repositories. I conduct an initial codebase and schema audit before committing new architectural features.
+              Yes. I audit your current repository, database, and pages first so we fix the real bottlenecks before adding new features.
             </p>
           </div>
 
-          <div class="faq-card">
-            <h3 class="faq-question">Do you write the copy or just the code?</h3>
+          <div class="faq-card" data-reveal>
+            <h3 class="faq-question">Do you write the copy as well as the code?</h3>
             <p class="faq-answer">
-              I handle both technical engineering and high-converting copy so your messaging matches your system architecture. Having both planned together guarantees cohesive user journeys and higher conversion rates.
+              Yes. Planning the copy and layout together keeps every page focused on one clear action for your visitors.
             </p>
           </div>
         </div>
@@ -316,7 +334,7 @@
             BSc Physics Graduate (University of Jos), Full-Stack Web Engineer, and Founder of Life Untold Enterprises.
           </p>
           <span class="mono-sm" style="display: inline-block; margin-top: var(--space-3); color: var(--accent);">
-            &bull; Available for worldwide contracts
+            &bull; Taking projects worldwide
           </span>
         </div>
 
@@ -327,6 +345,7 @@
             <li><a href="projects.html">Projects</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="blog/index.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
@@ -366,42 +385,43 @@
   <!-- MOBILE APP BOTTOM NAVIGATION BAR -->
   <nav class="mobile-app-bar" aria-label="Mobile Quick Navigation">
     <a href="index.html" class="mobile-app-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
         <polyline points="9 22 9 12 15 12 15 22"></polyline>
       </svg>
       <span>Home</span>
     </a>
     <a href="projects.html" class="mobile-app-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
         <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
       </svg>
       <span>Works</span>
     </a>
     <a href="services.html" class="mobile-app-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="16 18 22 12 16 6"></polyline>
         <polyline points="8 6 2 12 8 18"></polyline>
       </svg>
       <span>Services</span>
     </a>
     <a href="about.html" class="mobile-app-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
         <circle cx="12" cy="7" r="4"></circle>
       </svg>
       <span>About</span>
     </a>
     <a href="https://wa.me/2347036316514" target="_blank" rel="noopener noreferrer" class="mobile-app-item is-active mobile-app-item--chat">
-      <svg viewBox="0 0 24 24" fill="currentColor">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
       </svg>
       <span>Chat</span>
     </a>
   </nav>
 
-  <!-- Client Script -->
+  <!-- Motion.dev + Client Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js" defer></script>
   <script src="assets/js/main.min.js" defer></script>
 </body>
 </html>

@@ -2,11 +2,11 @@
 <html lang="en" data-theme="night">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
   <title>Selected Projects | Ajagbe Emmanuel - Web Systems &amp; Software</title>
-  <meta name="description" content="Production web applications, custom WordPress platforms, and computational software shipped by Ajagbe Emmanuel Oluwatobi.">
+  <meta name="description" content="Live production web platforms, interactive prototypes, and in-progress software built by Ajagbe Emmanuel Oluwatobi.">
   <meta name="keywords" content="web developer portfolio, Laravel projects Nigeria, WordPress showcase, React web applications, computational physics software">
   <meta name="author" content="Ajagbe Emmanuel Oluwatobi">
   <meta name="robots" content="index, follow">
@@ -16,7 +16,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Selected Projects | Ajagbe Emmanuel - Web Systems &amp; Software">
-  <meta property="og:description" content="Production web applications, custom WordPress platforms, and computational software shipped by Ajagbe Emmanuel Oluwatobi.">
+  <meta property="og:description" content="Live production web platforms, interactive prototypes, and in-progress software built by Ajagbe Emmanuel Oluwatobi.">
   <meta property="og:url" content="https://eoajagbe.name.ng/projects.html">
   <meta property="og:image" content="https://eoajagbe.name.ng/assets/images/og-cover.svg">
   <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Selected Projects | Ajagbe Emmanuel - Web Systems &amp; Software">
-  <meta name="twitter:description" content="Production web applications, custom WordPress platforms, and computational software shipped by Ajagbe Emmanuel Oluwatobi.">
+  <meta name="twitter:description" content="Live production web platforms, interactive prototypes, and in-progress software built by Ajagbe Emmanuel Oluwatobi.">
   <meta name="twitter:image" content="https://eoajagbe.name.ng/assets/images/og-cover.svg">
 
   <!-- JSON-LD Structured Data -->
@@ -35,7 +35,7 @@
     "@type": "CollectionPage",
     "name": "Selected Projects by Ajagbe Emmanuel",
     "url": "https://eoajagbe.name.ng/projects.html",
-    "description": "Production web systems and computational applications engineered by Ajagbe Emmanuel Oluwatobi."
+    "description": "Live production web platforms, interactive prototypes, and in-progress software engineered by Ajagbe Emmanuel Oluwatobi."
   }
   </script>
 
@@ -53,6 +53,7 @@
   <link rel="stylesheet" href="assets/css/style.min.css">
 </head>
 <body>
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
 
   <!-- Accessible Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -69,7 +70,7 @@
           <span>Ajagbe Emmanuel</span>
         </a>
         <span class="nav-status-badge">
-          <span class="status-dot" aria-hidden="true"></span> Available
+          <span class="status-dot" aria-hidden="true"></span> Taking Projects
         </span>
       </div>
 
@@ -84,8 +85,9 @@
       </nav>
 
       <div class="nav-actions">
+        <span class="mono lagos-clock">WAT</span>
         <button class="theme-toggle-btn" aria-label="Toggle Night/Paper Theme" title="Toggle theme">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -98,7 +100,7 @@
           </svg>
         </button>
         <button class="menu-toggle-btn" aria-label="Open Mobile Menu" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -129,49 +131,56 @@
   </div>
 
   <main id="main-content">
-    <!-- Projects Page Hero -->
+    <!-- Hero -->
     <section class="section page-hero">
       <div class="container">
-        <span class="page-hero-eyebrow">
-          <span class="status-beacon"></span> 01 &middot; Production Portfolio
+        <span class="page-hero-eyebrow" data-hero-stagger>
+          <span class="status-beacon" aria-hidden="true"></span> Portfolio
         </span>
-        <h1 class="page-hero-title">Selected Projects</h1>
-        <p class="page-hero-lead">
-          Production web applications, custom platforms, and computational software shipped by Ajagbe Emmanuel Oluwatobi.
+        <h1 class="page-hero-title" data-hero-stagger>
+          Work I have <span class="font-accent">built</span>.
+        </h1>
+        <p class="page-hero-lead" data-hero-stagger>
+          Live production sites, interactive browser prototypes, and active systems in development. Every project is labeled with its real deployment status.
         </p>
 
-        <!-- Pagination Tabs -->
-        <div style="display: flex; gap: var(--space-2); margin-top: var(--space-6); flex-wrap: wrap;">
-          <a href="projects.html" class="page-pill-btn is-active">Page 1 (Featured)</a>
-          <a href="projects-page-2.html" class="page-pill-btn">Page 2 (Web &amp; Identity)</a>
-          <a href="projects-page-3.html" class="page-pill-btn">Page 3 (In-Build &amp; SaaS)</a>
+        <!-- Category Filter Bar -->
+        <div class="projects-filter-bar" role="group" aria-label="Filter projects by status" data-hero-stagger>
+          <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All (15)</button>
+          <button type="button" class="filter-pill" data-filter="live" aria-pressed="false">Live Production (2)</button>
+          <button type="button" class="filter-pill" data-filter="prototype" aria-pressed="false">Interactive Prototypes (10)</button>
+          <button type="button" class="filter-pill" data-filter="progress" aria-pressed="false">In Progress (3)</button>
         </div>
+        <p id="projects-filter-status" class="mono-sm" role="status" style="color: var(--muted); margin-top: var(--space-3);">
+          Showing 15 projects.
+        </p>
       </div>
     </section>
 
-    <!-- Projects Feed Grid -->
+    <!-- Projects Feed -->
     <section class="section hairline-t" aria-label="Project Case Studies">
       <div class="container">
-        <div class="projects-feed-grid">
+        <div class="projects-feed-grid" data-reveal-group>
 
-          <!-- 01: Nexus Market -->
-          <article class="project-showcase-card" id="nexus">
+          <!-- 1: Nexus Market (Live Production) -->
+          <article class="project-showcase-card" id="nexus" data-category="live" data-reveal>
             <div class="project-media-box">
               <picture>
                 <source type="image/webp" srcset="assets/images/projects/nexus-market-480.webp 480w, assets/images/projects/nexus-market-640.webp 640w, assets/images/projects/nexus-market-960.webp 960w" sizes="(max-width: 899px) 92vw, 560px">
-                <img src="assets/images/projects/nexus-market.png" alt="Nexus Market eCommerce Platform" width="480" height="300" fetchpriority="high" decoding="async">
+                <img src="assets/images/projects/nexus-market.png" alt="Nexus Market multi-vendor eCommerce platform" width="480" height="300" fetchpriority="high" decoding="async">
               </picture>
             </div>
             <div class="project-details-box">
               <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
-                  <span class="mono-sm" style="color: var(--accent);">01 &middot; Live Production</span>
-                  <span class="mono-sm" style="color: var(--muted);">2024 &middot; E-Commerce</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+                  <span class="status-badge status-badge--live"><span class="status-dot" aria-hidden="true"></span> Live Production</span>
+                  <span class="mono-sm" style="color: var(--muted);">E-Commerce</span>
                 </div>
                 <h2 class="project-title">Nexus Market</h2>
-                <p class="project-desc">
-                  A multi-vendor marketplace with vendor dashboards, product inventory and affiliate tracking. Handles concurrent customer checkout carts with automated local currency payout settlement via Paystack.
-                </p>
+                <div class="project-meta-block">
+                  <p><strong>Problem:</strong> Independent sellers needed a single storefront with automated checkout, vendor inventory controls, and referral tracking.</p>
+                  <p><strong>What I Built:</strong> A multi-vendor marketplace in Laravel and MySQL with vendor dashboards, affiliate tracking, and Paystack checkout.</p>
+                </div>
                 <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
                   <span class="tag">Laravel</span>
                   <span class="tag">MySQL</span>
@@ -179,101 +188,103 @@
                   <span class="tag">Multi-Vendor</span>
                 </div>
               </div>
-              <div>
+              <div class="project-showcase-footer">
                 <a href="https://nexusmkt.com.ng" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.875rem;">
-                  Visit Live Platform &rarr;
+                  Visit nexusmkt.com.ng &rarr;
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- 02: Jaoos Luxury Estates -->
-          <article class="project-showcase-card" id="jaoos">
+          <!-- 2: Life Untold (Live Production) -->
+          <article class="project-showcase-card" id="life-untold" data-category="live" data-reveal>
+            <div class="project-media-box">
+              <img src="assets/images/projects/lifeuntold-brand.svg" alt="Life Untold Enterprises brand and editorial platform" width="480" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="project-details-box">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+                  <span class="status-badge status-badge--live"><span class="status-dot" aria-hidden="true"></span> Live Production</span>
+                  <span class="mono-sm" style="color: var(--muted);">Brand &amp; Editorial</span>
+                </div>
+                <h2 class="project-title">Life Untold</h2>
+                <div class="project-meta-block">
+                  <p><strong>Problem:</strong> Needed a consistent editorial and digital home for essays, brand writing, and video storytelling projects.</p>
+                  <p><strong>What I Built:</strong> Directed the content platform, editorial guidelines, and The Healing Series multimedia project under Life Untold Enterprises.</p>
+                </div>
+                <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
+                  <span class="tag">Brand Strategy</span>
+                  <span class="tag">Copywriting</span>
+                  <span class="tag">Editorial</span>
+                </div>
+              </div>
+              <div class="project-showcase-footer">
+                <a href="contact.html?service=Conversion%20Copy%20and%20Technical%20SEO" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
+                  Discuss Brand Copy &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3: Jaoos Luxury Estates (Prototype) -->
+          <article class="project-showcase-card" id="jaoos" data-category="prototype" data-reveal>
             <div class="project-media-box">
               <picture>
                 <source type="image/webp" srcset="assets/images/projects/jaoos-estates-480.webp 480w, assets/images/projects/jaoos-estates-640.webp 640w, assets/images/projects/jaoos-estates-960.webp 960w" sizes="(max-width: 899px) 92vw, 560px">
-                <img src="assets/images/projects/jaoos-estates.png" alt="Jaoos Luxury Estates Portal" width="480" height="300" loading="lazy" decoding="async">
+                <img src="assets/images/projects/jaoos-estates.png" alt="Jaoos Luxury Estates interactive property showcase" width="480" height="300" loading="lazy" decoding="async">
               </picture>
             </div>
             <div class="project-details-box">
               <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
-                  <span class="mono-sm" style="color: var(--accent);">02 &middot; Client Portal</span>
-                  <span class="mono-sm" style="color: var(--muted);">2023 &middot; Real Estate</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+                  <span class="status-badge status-badge--prototype">Interactive Prototype</span>
+                  <span class="mono-sm" style="color: var(--muted);">Real Estate</span>
                 </div>
                 <h2 class="project-title">Jaoos Luxury Estates</h2>
-                <p class="project-desc">
-                  A residential real estate catalog with custom property filtering, high-resolution media galleries, and direct agent inquiries via WhatsApp and email integrations.
-                </p>
+                <div class="project-meta-block">
+                  <p><strong>Problem:</strong> Property buyers often leave agency sites because pricing estimates and viewing inquiries take too many steps.</p>
+                  <p><strong>What I Built:</strong> A property catalog prototype with listing filters, an interactive mortgage calculator, and direct inquiry forms.</p>
+                </div>
                 <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
                   <span class="tag">HTML5</span>
                   <span class="tag">CSS Grid</span>
                   <span class="tag">JavaScript</span>
-                  <span class="tag">Lead Routing</span>
                 </div>
               </div>
-              <div>
+              <div class="project-showcase-footer">
                 <a href="projects/jaoos/index.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
-                  View Live Case Study &rarr;
+                  Open Interactive Prototype &rarr;
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- 03: Life Untold -->
-          <article class="project-showcase-card" id="life-untold">
-            <div class="project-media-box">
-              <img src="assets/images/projects/lifeuntold-brand.svg" alt="Life Untold Brand System" loading="lazy">
-            </div>
-            <div class="project-details-box">
-              <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
-                  <span class="mono-sm" style="color: var(--accent);">03 &middot; Brand Identity</span>
-                  <span class="mono-sm" style="color: var(--muted);">Active Since 2017</span>
-                </div>
-                <h2 class="project-title">Life Untold</h2>
-                <p class="project-desc">
-                  An independent storytelling and brand identity platform active since 2017. Houses digital brand essays, technical guides, and The Healing Series multimedia documentation.
-                </p>
-                <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
-                  <span class="tag">Brand Architecture</span>
-                  <span class="tag">Content Strategy</span>
-                  <span class="tag">Editorial Design</span>
-                </div>
-              </div>
-              <div>
-                <a href="contact.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
-                  Request Brand Deck &rarr;
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 04: PhysLab Visualizer -->
-          <article class="project-showcase-card" id="physlab">
+          <!-- 4: PhysLab Visualizer (Prototype) -->
+          <article class="project-showcase-card" id="physlab" data-category="prototype" data-reveal>
             <div class="project-media-box">
               <picture>
                 <source type="image/webp" srcset="assets/images/projects/physlab-visualizer-480.webp 480w, assets/images/projects/physlab-visualizer-640.webp 640w, assets/images/projects/physlab-visualizer-960.webp 960w" sizes="(max-width: 899px) 92vw, 560px">
-                <img src="assets/images/projects/physlab-visualizer.png" alt="PhysLab Interactive Physics Engine" width="480" height="300" loading="lazy" decoding="async">
+                <img src="assets/images/projects/physlab-visualizer.png" alt="PhysLab interactive physics visualizer" width="480" height="300" loading="lazy" decoding="async">
               </picture>
             </div>
             <div class="project-details-box">
               <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
-                  <span class="mono-sm" style="color: var(--accent);">04 &middot; Computational</span>
-                  <span class="mono-sm" style="color: var(--muted);">2024 &middot; Simulation</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+                  <span class="status-badge status-badge--prototype">Interactive Prototype</span>
+                  <span class="mono-sm" style="color: var(--muted);">Simulation</span>
                 </div>
                 <h2 class="project-title">PhysLab Visualizer</h2>
-                <p class="project-desc">
-                  An interactive physics simulation engine rendering mechanical wave propagation, harmonic oscillators, and parameter tuning in real-time at 60 FPS using HTML5 Canvas.
-                </p>
+                <div class="project-meta-block">
+                  <p><strong>Problem:</strong> Static textbook diagrams make it hard for students to see how wave amplitude, frequency, and damping interact.</p>
+                  <p><strong>What I Built:</strong> A browser-based physics simulation using HTML5 Canvas and real-time parameter controls.</p>
+                </div>
                 <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
                   <span class="tag">Canvas API</span>
-                  <span class="tag">Kinematics</span>
+                  <span class="tag">Physics</span>
                   <span class="tag">Vanilla JS</span>
                 </div>
               </div>
-              <div>
+              <div class="project-showcase-footer">
                 <a href="projects/physlab/index.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
                   Launch Visualizer &rarr;
                 </a>
@@ -281,63 +292,65 @@
             </div>
           </article>
 
-          <!-- 05: CareConnect -->
-          <article class="project-showcase-card" id="careconnect">
+          <!-- 5: CareConnect (Prototype) -->
+          <article class="project-showcase-card" id="careconnect" data-category="prototype" data-reveal>
             <div class="project-media-box">
               <picture>
                 <source type="image/webp" srcset="assets/images/projects/careconnect-480.webp 480w, assets/images/projects/careconnect-640.webp 640w, assets/images/projects/careconnect-960.webp 960w" sizes="(max-width: 899px) 92vw, 560px">
-                <img src="assets/images/projects/careconnect.png" alt="CareConnect Telemedicine System" width="480" height="300" loading="lazy" decoding="async">
+                <img src="assets/images/projects/careconnect.png" alt="CareConnect healthcare scheduling prototype" width="480" height="300" loading="lazy" decoding="async">
               </picture>
             </div>
             <div class="project-details-box">
               <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
-                  <span class="mono-sm" style="color: var(--accent);">05 &middot; Health Tech</span>
-                  <span class="mono-sm" style="color: var(--muted);">2023 &middot; Telemedicine</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+                  <span class="status-badge status-badge--prototype">Interactive Prototype</span>
+                  <span class="mono-sm" style="color: var(--muted);">Healthcare UI</span>
                 </div>
                 <h2 class="project-title">CareConnect</h2>
-                <p class="project-desc">
-                  Patient triage, clinic scheduling, and doctor appointment booking interface optimized for accessibility and low-bandwidth connections.
-                </p>
+                <div class="project-meta-block">
+                  <p><strong>Problem:</strong> Clinic booking portals often ship heavy scripts that stall on slower mobile data networks.</p>
+                  <p><strong>What I Built:</strong> A lightweight patient triage and doctor appointment booking prototype focused on readability and fast mobile forms.</p>
+                </div>
                 <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
-                  <span class="tag">React</span>
-                  <span class="tag">Node.js</span>
-                  <span class="tag">Accessible UI</span>
+                  <span class="tag">Scheduling UI</span>
+                  <span class="tag">Accessible</span>
+                  <span class="tag">JavaScript</span>
                 </div>
               </div>
-              <div>
-                <a href="contact.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
-                  Inquire Case Study &rarr;
+              <div class="project-showcase-footer">
+                <a href="projects/careconnect/index.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
+                  Open Interactive Prototype &rarr;
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- 06: TaskFlow -->
-          <article class="project-showcase-card" id="taskflow">
+          <!-- 6: TaskFlow (Prototype) -->
+          <article class="project-showcase-card" id="taskflow" data-category="prototype" data-reveal>
             <div class="project-media-box">
               <picture>
                 <source type="image/webp" srcset="assets/images/projects/taskflow-480.webp 480w, assets/images/projects/taskflow-640.webp 640w, assets/images/projects/taskflow-960.webp 960w" sizes="(max-width: 899px) 92vw, 560px">
-                <img src="assets/images/projects/taskflow.png" alt="TaskFlow Sprint Board" width="480" height="300" loading="lazy" decoding="async">
+                <img src="assets/images/projects/taskflow.png" alt="TaskFlow Kanban sprint board" width="480" height="300" loading="lazy" decoding="async">
               </picture>
             </div>
             <div class="project-details-box">
               <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
-                  <span class="mono-sm" style="color: var(--accent);">06 &middot; Productivity</span>
-                  <span class="mono-sm" style="color: var(--muted);">2023 &middot; SaaS App</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+                  <span class="status-badge status-badge--prototype">Interactive Prototype</span>
+                  <span class="mono-sm" style="color: var(--muted);">Productivity</span>
                 </div>
                 <h2 class="project-title">TaskFlow</h2>
-                <p class="project-desc">
-                  A drag-and-drop sprint planner with priority tagging, custom columns, and localStorage state persistence. Sub-100ms response time with zero external frameworks.
-                </p>
+                <div class="project-meta-block">
+                  <p><strong>Problem:</strong> Small teams often want a fast Kanban board without heavy sign-up walls or slow framework bundles.</p>
+                  <p><strong>What I Built:</strong> A drag-and-drop sprint board with priority labels and localStorage persistence written in vanilla JavaScript.</p>
+                </div>
                 <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
-                  <span class="tag">TypeScript</span>
-                  <span class="tag">Drag &amp; Drop</span>
-                  <span class="tag">Zero Bloat</span>
+                  <span class="tag">Kanban</span>
+                  <span class="tag">LocalStorage</span>
+                  <span class="tag">Vanilla JS</span>
                 </div>
               </div>
-              <div>
+              <div class="project-showcase-footer">
                 <a href="projects/taskflow/index.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
                   Open App Demo &rarr;
                 </a>
@@ -345,63 +358,65 @@
             </div>
           </article>
 
-          <!-- 07: The Scholar's Hub -->
-          <article class="project-showcase-card" id="scholarhub">
+          <!-- 7: The Scholar's Hub (Prototype) -->
+          <article class="project-showcase-card" id="scholarhub" data-category="prototype" data-reveal>
             <div class="project-media-box">
               <picture>
                 <source type="image/webp" srcset="assets/images/projects/scholars-hub-480.webp 480w, assets/images/projects/scholars-hub-640.webp 640w, assets/images/projects/scholars-hub-960.webp 960w" sizes="(max-width: 899px) 92vw, 560px">
-                <img src="assets/images/projects/scholars-hub.png" alt="Scholar's Hub Academic Platform" width="480" height="300" loading="lazy" decoding="async">
+                <img src="assets/images/projects/scholars-hub.png" alt="The Scholar's Hub academic portal" width="480" height="300" loading="lazy" decoding="async">
               </picture>
             </div>
             <div class="project-details-box">
               <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
-                  <span class="mono-sm" style="color: var(--accent);">07 &middot; Education</span>
-                  <span class="mono-sm" style="color: var(--muted);">2022 &middot; Academic Portal</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+                  <span class="status-badge status-badge--prototype">Interactive Prototype</span>
+                  <span class="mono-sm" style="color: var(--muted);">Education</span>
                 </div>
                 <h2 class="project-title">The Scholar&apos;s Hub</h2>
-                <p class="project-desc">
-                  Academic resource portal serving student researchers with curated departmental syllabi, past examination archives, and peer discussion boards.
-                </p>
+                <div class="project-meta-block">
+                  <p><strong>Problem:</strong> Departmental syllabi and past examination papers are usually scattered across chat groups and broken links.</p>
+                  <p><strong>What I Built:</strong> An indexed academic resource portal layout with course filtering and document search.</p>
+                </div>
                 <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
                   <span class="tag">PHP</span>
                   <span class="tag">MySQL</span>
-                  <span class="tag">Document Indexing</span>
+                  <span class="tag">Search UI</span>
                 </div>
               </div>
-              <div>
+              <div class="project-showcase-footer">
                 <a href="projects/scholarhub/index.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
-                  View Live Portal &rarr;
+                  Open Portal Demo &rarr;
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- 08: Python 4 Physics -->
-          <article class="project-showcase-card" id="p4p">
+          <!-- 8: Python 4 Physics (Prototype) -->
+          <article class="project-showcase-card" id="p4p" data-category="prototype" data-reveal>
             <div class="project-media-box">
               <picture>
                 <source type="image/webp" srcset="assets/images/projects/python4physics-480.webp 480w, assets/images/projects/python4physics-640.webp 640w, assets/images/projects/python4physics-960.webp 960w" sizes="(max-width: 899px) 92vw, 560px">
-                <img src="assets/images/projects/python4physics.png" alt="Python 4 Physics Curriculum" width="480" height="300" loading="lazy" decoding="async">
+                <img src="assets/images/projects/python4physics.png" alt="Python 4 Physics learning curriculum" width="480" height="300" loading="lazy" decoding="async">
               </picture>
             </div>
             <div class="project-details-box">
               <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
-                  <span class="mono-sm" style="color: var(--accent);">08 &middot; Computational</span>
-                  <span class="mono-sm" style="color: var(--muted);">2024 &middot; Curriculum</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+                  <span class="status-badge status-badge--prototype">Interactive Prototype</span>
+                  <span class="mono-sm" style="color: var(--muted);">Curriculum</span>
                 </div>
                 <h2 class="project-title">Python 4 Physics</h2>
-                <p class="project-desc">
-                  A computational programming curriculum connecting numerical methods directly to university physics differential equations. Coached over 120 undergraduate students through laboratory modeling assessments.
-                </p>
+                <div class="project-meta-block">
+                  <p><strong>Problem:</strong> Physics undergraduates often struggle to connect textbook equations with practical Python scripts.</p>
+                  <p><strong>What I Built:</strong> A structured web curriculum pairing numerical methods and differential equations with runnable Python examples.</p>
+                </div>
                 <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
                   <span class="tag">Python</span>
                   <span class="tag">NumPy</span>
-                  <span class="tag">Curriculum</span>
+                  <span class="tag">Physics</span>
                 </div>
               </div>
-              <div>
+              <div class="project-showcase-footer">
                 <a href="projects/p4p/index.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
                   View Curriculum &rarr;
                 </a>
@@ -409,28 +424,234 @@
             </div>
           </article>
 
-        </div>
+          <!-- 9: EduMetric EIMS (Prototype) -->
+          <article class="project-showcase-card" id="edumetric" data-category="prototype" data-reveal>
+            <div class="project-media-box">
+              <img src="assets/images/projects/edumetric.svg" alt="EduMetric school management and result checker prototype" width="480" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="project-details-box">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+                  <span class="status-badge status-badge--prototype">Interactive Prototype</span>
+                  <span class="mono-sm" style="color: var(--muted);">EdTech</span>
+                </div>
+                <h2 class="project-title">EduMetric EIMS</h2>
+                <div class="project-meta-block">
+                  <p><strong>Problem:</strong> Schools calculating termly continuous assessment and exam scores manually risk arithmetic errors and delayed report cards.</p>
+                  <p><strong>What I Built:</strong> A school grading and parent result-checker prototype with structured 20/20/60 CA-to-exam tallying.</p>
+                </div>
+                <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
+                  <span class="tag">Laravel Architecture</span>
+                  <span class="tag">Result Checker</span>
+                  <span class="tag">EdTech</span>
+                </div>
+              </div>
+              <div class="project-showcase-footer">
+                <a href="projects/edumetric/index.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
+                  Try Result Checker &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
 
-        <!-- Pagination Controls -->
-        <div class="pagination-nav">
-          <a href="projects.html" class="page-pill-btn is-active">Page 1</a>
-          <a href="projects-page-2.html" class="page-pill-btn">Page 2 &rarr;</a>
-          <a href="projects-page-3.html" class="page-pill-btn">Page 3 (In-Build) &rarr;</a>
+          <!-- 10: Parcelify Logistics (Prototype) -->
+          <article class="project-showcase-card" id="logitrack" data-category="prototype" data-reveal>
+            <div class="project-media-box">
+              <img src="assets/images/projects/logitrack.svg" alt="Parcelify Logistics waybill tracker prototype" width="480" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="project-details-box">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+                  <span class="status-badge status-badge--prototype">Interactive Prototype</span>
+                  <span class="mono-sm" style="color: var(--muted);">Logistics</span>
+                </div>
+                <h2 class="project-title">Parcelify Logistics</h2>
+                <div class="project-meta-block">
+                  <p><strong>Problem:</strong> Regional courier teams relying on paper manifests spend hours answering routine parcel status calls.</p>
+                  <p><strong>What I Built:</strong> An interactive waybill lookup and shipping rate estimator prototype with milestone status tracking.</p>
+                </div>
+                <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
+                  <span class="tag">Waybill Lookup</span>
+                  <span class="tag">Rate Calculator</span>
+                  <span class="tag">Logistics UI</span>
+                </div>
+              </div>
+              <div class="project-showcase-footer">
+                <a href="projects/logitrack/index.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
+                  Open Waybill Tracker &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 11: SkyFort Luxury Residences (Prototype) -->
+          <article class="project-showcase-card" id="skyfort" data-category="prototype" data-reveal>
+            <div class="project-media-box">
+              <picture>
+                <source type="image/webp" srcset="assets/images/projects/skyfort-480.webp 480w, assets/images/projects/skyfort-640.webp 640w, assets/images/projects/skyfort-960.webp 960w" sizes="(max-width: 899px) 92vw, 560px">
+                <img src="assets/images/projects/skyfort.jpg" alt="SkyFort Luxury Residences digital showroom prototype" width="480" height="300" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="project-details-box">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+                  <span class="status-badge status-badge--prototype">Interactive Prototype</span>
+                  <span class="mono-sm" style="color: var(--muted);">PropTech</span>
+                </div>
+                <h2 class="project-title">SkyFort Residences</h2>
+                <div class="project-meta-block">
+                  <p><strong>Problem:</strong> Off-plan real estate buyers need clear unit availability and payment schedule breakdowns before booking a call.</p>
+                  <p><strong>What I Built:</strong> A digital residence showroom prototype with unit specification views and installment calculators.</p>
+                </div>
+                <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
+                  <span class="tag">Real Estate</span>
+                  <span class="tag">Payment Calculator</span>
+                  <span class="tag">Responsive UI</span>
+                </div>
+              </div>
+              <div class="project-showcase-footer">
+                <a href="projects/skyfort/index.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
+                  Open Showroom Demo &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 12: Quantum Plators (Prototype) -->
+          <article class="project-showcase-card" id="quantum" data-category="prototype" data-reveal>
+            <div class="project-media-box">
+              <img src="assets/images/projects/quantum.svg" alt="Quantum Plators Physics graduating class registry" width="480" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="project-details-box">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+                  <span class="status-badge status-badge--prototype">Interactive Prototype</span>
+                  <span class="mono-sm" style="color: var(--muted);">Alumni Registry</span>
+                </div>
+                <h2 class="project-title">Quantum Plators Registry</h2>
+                <div class="project-meta-block">
+                  <p><strong>Problem:</strong> Printed department yearbooks are costly to distribute and leave graduating cohorts without a searchable directory.</p>
+                  <p><strong>What I Built:</strong> A lightweight digital class registry showcasing graduate profiles, project topics, and department archives.</p>
+                </div>
+                <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
+                  <span class="tag">Directory UI</span>
+                  <span class="tag">University of Jos</span>
+                  <span class="tag">Static Web</span>
+                </div>
+              </div>
+              <div class="project-showcase-footer">
+                <a href="projects/quantum/index.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
+                  Explore Registry &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 13: UniJos Central Data Platform (In Progress — single entry, no duplicate) -->
+          <article class="project-showcase-card" id="unijos-cdp" data-category="progress" data-reveal>
+            <div class="project-media-box">
+              <img src="assets/images/projects/unijos-cdp.svg" alt="UniJos Central Data Platform architecture" width="480" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="project-details-box">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+                  <span class="status-badge status-badge--progress">In Progress</span>
+                  <span class="mono-sm" style="color: var(--muted);">Research Tooling</span>
+                </div>
+                <h2 class="project-title">UniJos Central Data Platform</h2>
+                <div class="project-meta-block">
+                  <p><strong>Problem:</strong> Final-year students often lose weeks formatting survey datasets and statistical tables for research chapters.</p>
+                  <p><strong>What I Am Building:</strong> A web workspace for structured dataset analysis, descriptive statistics, and clean APA table formatting.</p>
+                </div>
+                <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
+                  <span class="tag">React</span>
+                  <span class="tag">Statistical UI</span>
+                  <span class="tag">In Development</span>
+                </div>
+              </div>
+              <div class="project-showcase-footer">
+                <a href="projects/unijos-cdp/index.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
+                  Preview Workspace &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 14: Untold Bank Core (In Progress) -->
+          <article class="project-showcase-card" id="apexbank" data-category="progress" data-reveal>
+            <div class="project-media-box">
+              <img src="assets/images/projects/apexbank.svg" alt="Untold Bank Core system blueprint" width="480" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="project-details-box">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+                  <span class="status-badge status-badge--progress">In Progress</span>
+                  <span class="mono-sm" style="color: var(--muted);">System Blueprint</span>
+                </div>
+                <h2 class="project-title">Untold Bank Core</h2>
+                <div class="project-meta-block">
+                  <p><strong>Problem:</strong> Small cooperatives and microfinance teams need clear ledger tracking and account workflows without legacy enterprise overhead.</p>
+                  <p><strong>What I Am Building:</strong> A Laravel-based white-label banking interface blueprint covering KYC steps, transfers, and admin ledger controls.</p>
+                </div>
+                <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
+                  <span class="tag">Laravel</span>
+                  <span class="tag">Ledger Schema</span>
+                  <span class="tag">In Development</span>
+                </div>
+              </div>
+              <div class="project-showcase-footer">
+                <a href="projects/in-build/apexbank.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
+                  Inspect Blueprint &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 15: Life Untold Whiteboard Studio (In Progress) -->
+          <article class="project-showcase-card" id="whiteboard-studio" data-category="progress" data-reveal>
+            <div class="project-media-box">
+              <img src="assets/images/projects/whiteboard-studio.svg" alt="Life Untold Whiteboard Studio canvas architecture" width="480" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="project-details-box">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+                  <span class="status-badge status-badge--progress">In Progress</span>
+                  <span class="mono-sm" style="color: var(--muted);">Creator Tool</span>
+                </div>
+                <h2 class="project-title">Life Untold Whiteboard Studio</h2>
+                <div class="project-meta-block">
+                  <p><strong>Problem:</strong> Educators spend hours manually timing strokes in desktop software to produce short explainer clips.</p>
+                  <p><strong>What I Am Building:</strong> A browser-based SVG and Canvas prototype for turning structured scripts into animated whiteboard scenes.</p>
+                </div>
+                <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
+                  <span class="tag">SVG</span>
+                  <span class="tag">Canvas API</span>
+                  <span class="tag">In Development</span>
+                </div>
+              </div>
+              <div class="project-showcase-footer">
+                <a href="projects/in-build/whiteboard-studio.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;">
+                  Inspect Blueprint &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
 
     <!-- Closing Callout -->
     <section class="section hairline-t" aria-label="Start Conversation">
-      <div class="container">
-        <div class="closing-banner">
-          <span class="mono" style="color: var(--accent);">02 &middot; Custom Builds</span>
-          <h2 class="closing-title">Have a specific project in mind?</h2>
+      <div class="container" data-reveal-group>
+        <div class="closing-banner" data-reveal>
+          <span class="section-eyebrow">Custom Builds</span>
+          <h2 class="closing-title">Have a project you want shipped cleanly?</h2>
           <p class="closing-lead">
-            Whether you need a multi-vendor platform, a custom SaaS tool, or a responsive client portal, let's engineer it.
+            Send your requirements or existing URL. I review every brief personally and reply within 12 hours.
           </p>
           <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
-            <a href="contact.html" class="btn btn-primary" style="padding: 14px 28px;">
+            <a href="contact.html" class="btn btn-primary" data-magnetic style="padding: 14px 28px;">
               Send Project Brief &rarr;
             </a>
             <a href="https://wa.me/2347036316514" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="padding: 14px 28px;">
@@ -452,7 +673,7 @@
             BSc Physics Graduate (University of Jos), Full-Stack Web Engineer, and Founder of Life Untold Enterprises.
           </p>
           <span class="mono-sm" style="display: inline-block; margin-top: var(--space-3); color: var(--accent);">
-            &bull; Available for worldwide contracts
+            &bull; Taking projects worldwide
           </span>
         </div>
 
@@ -463,6 +684,7 @@
             <li><a href="projects.html">Projects</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="blog/index.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
@@ -502,42 +724,43 @@
   <!-- MOBILE APP BOTTOM NAVIGATION BAR -->
   <nav class="mobile-app-bar" aria-label="Mobile Quick Navigation">
     <a href="index.html" class="mobile-app-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
         <polyline points="9 22 9 12 15 12 15 22"></polyline>
       </svg>
       <span>Home</span>
     </a>
     <a href="projects.html" class="mobile-app-item is-active">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
         <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
       </svg>
       <span>Works</span>
     </a>
     <a href="services.html" class="mobile-app-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="16 18 22 12 16 6"></polyline>
         <polyline points="8 6 2 12 8 18"></polyline>
       </svg>
       <span>Services</span>
     </a>
     <a href="about.html" class="mobile-app-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
         <circle cx="12" cy="7" r="4"></circle>
       </svg>
       <span>About</span>
     </a>
     <a href="https://wa.me/2347036316514" target="_blank" rel="noopener noreferrer" class="mobile-app-item mobile-app-item--chat">
-      <svg viewBox="0 0 24 24" fill="currentColor">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
       </svg>
       <span>Chat</span>
     </a>
   </nav>
 
-  <!-- Client Script -->
+  <!-- Motion.dev + Client Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js" defer></script>
   <script src="assets/js/main.min.js" defer></script>
 </body>
 </html>
