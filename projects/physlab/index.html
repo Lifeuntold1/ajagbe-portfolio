@@ -2,59 +2,91 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>PhysLab Data Visualizer | Scientific Plotting Tool</title>
     <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script id="chartJsCdn" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" async></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <style>
+        .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .preset-btn { flex: 1 1 auto; padding: 6px 8px; font-size: 0.72rem; font-family: 'Roboto Mono', monospace; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 6px; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease; }
+        .preset-btn:hover, .preset-btn.is-active { border-color: #10b981; background: #0f2922; color: #34d399; }
+        .phys-feedback { font-size: 0.78rem; font-family: 'Roboto Mono', monospace; color: #f97316; min-height: 1.2em; margin-top: 6px; }
+        .phys-nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .top-back-link { color: #10b981; text-decoration: none; font-family: 'Roboto Mono', monospace; font-size: 0.82rem; font-weight: 600; }
+        .top-back-link:hover { text-decoration: underline; }
+        @media (max-width: 900px) {
+            body { flex-direction: column; height: auto; overflow-y: auto; }
+            .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid #1e293b; }
+            .workspace { width: 100%; height: auto; }
+            .graph-container { min-height: 320px; }
+            .bottom-panel { flex-direction: column; }
+        }
+    </style>
 </head>
 <body>
 
     <aside class="sidebar">
         <div class="brand">
-            <h2>PHYSLAB <span class="accent">v2.0</span></h2>
-            <p>Data Analysis Tool</p>
+            <h2>PHYSLAB <span class="accent">ES2026</span></h2>
+            <p>Linear Regression &amp; Data Plotter</p>
         </div>
 
         <div class="control-group">
-            <label>Experiment Title</label>
-            <input type="text" id="chartTitle" placeholder="e.g. Ohm's Law">
+            <label>Quick Experiment Presets</label>
+            <div class="preset-row" role="group" aria-label="Physics experiment presets">
+                <button type="button" class="preset-btn is-active" data-preset="ohm">Ohm&apos;s Law</button>
+                <button type="button" class="preset-btn" data-preset="hooke">Hooke&apos;s Law</button>
+                <button type="button" class="preset-btn" data-preset="pendulum">Pendulum</button>
+            </div>
         </div>
 
         <div class="control-group">
-            <label>X-Axis Label</label>
-            <input type="text" id="xLabel" placeholder="Voltage (V)">
+            <label for="chartTitle">Experiment Title</label>
+            <input type="text" id="chartTitle" value="Ohm's Law Verification (V vs I)">
         </div>
 
         <div class="control-group">
-            <label>Y-Axis Label</label>
-            <input type="text" id="yLabel" placeholder="Current (I)">
+            <label for="xLabel">X-Axis Label</label>
+            <input type="text" id="xLabel" value="Current I (A)">
+        </div>
+
+        <div class="control-group">
+            <label for="yLabel">Y-Axis Label</label>
+            <input type="text" id="yLabel" value="Voltage V (V)">
         </div>
 
         <div class="data-input-area">
-            <label>Raw Data (X, Y)</label>
-            <textarea id="dataInput" placeholder="1.0, 0.5&#10;2.0, 1.0&#10;3.0, 1.5&#10;4.0, 2.0"></textarea>
-            <p class="hint">One pair per line. Comma separated.</p>
+            <label for="dataInput">Raw Data (X, Y)</label>
+            <textarea id="dataInput">0.5, 1.02
+1.0, 2.05
+1.5, 2.98
+2.0, 4.04
+2.5, 5.01
+3.0, 6.08</textarea>
+            <p class="hint">One pair per line, comma separated.</p>
+            <p class="phys-feedback" id="physFeedback" role="status" aria-live="polite"></p>
         </div>
 
-        <button onclick="generateGraph()" class="btn-primary">Plot Graph</button>
-        <button onclick="clearData()" class="btn-secondary">Reset</button>
+        <button type="button" id="plotBtn" class="btn-primary">Plot Graph</button>
+        <button type="button" id="resetBtn" class="btn-secondary">Reset</button>
 
-        <a href="../../projects.html" class="back-link">← Return to Portfolio</a>
+        <a href="../../projects.html" class="back-link">&larr; Return to Portfolio</a>
     </aside>
 
     <main class="workspace">
-        <header class="top-bar">
-            <div class="status">System Status: <span class="online">● Ready</span></div>
-            <div class="export-tools">
-                <button onclick="exportImage()">📷 Download Graph</button>
+        <header class="top-bar phys-nav-bar">
+            <div class="status">System Status: <span class="online" id="statusText">Ready</span></div>
+            <div class="export-tools" style="display: flex; align-items: center; gap: 14px;">
+                <a href="../../projects.html" class="top-back-link">&larr; Portfolio</a>
+                <button type="button" id="exportBtn">Download Graph PNG</button>
             </div>
         </header>
 
         <div class="info-bar">
             <div class="scale-box">
                 <span class="label">Recommended Scale</span>
-                <span class="value" id="scaleDisplay">Waiting for data...</span>
+                <span class="value" id="scaleDisplay">Calculating...</span>
             </div>
         </div>
 
@@ -75,6 +107,10 @@
                         <span class="value" id="interceptVal">--</span>
                     </div>
                     <div class="stat-box">
+                        <span class="label">R&sup2; Fit</span>
+                        <span class="value" id="r2Val">--</span>
+                    </div>
+                    <div class="stat-box">
                         <span class="label">Data Points</span>
                         <span class="value" id="countVal">0</span>
                     </div>
@@ -91,14 +127,13 @@
                                 <th>Y Values</th>
                             </tr>
                         </thead>
-                        <tbody>
-                        </tbody>
+                        <tbody></tbody>
                     </table>
                 </div>
             </div>
         </div>
     </main>
 
-    <script src="main.js"></script>
+    <script type="module" src="main.js"></script>
 </body>
 </html>

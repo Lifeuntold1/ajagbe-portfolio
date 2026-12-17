@@ -2,48 +2,70 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Jaoos Luxury Estates | Exclusive Real Estate</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        .jaoos-status { margin-top: 1rem; font-size: 0.92rem; color: #d4af37; min-height: 1.4em; }
+        .property-card.is-hidden { display: none; }
+        .calc-section { background: #111; padding: 5rem 0; border-top: 1px solid #222; border-bottom: 1px solid #222; }
+        .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: start; margin-top: 2rem; }
+        .calc-panel { background: #181818; border: 1px solid #2a2a2a; padding: 2rem; }
+        .calc-field { margin-bottom: 1.25rem; }
+        .calc-field label { display: flex; justify-content: space-between; font-size: 0.85rem; color: #bbb; margin-bottom: 0.45rem; }
+        .calc-field input[type="range"] { width: 100%; accent-color: #d4af37; }
+        .calc-output { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.5rem); color: #d4af37; margin: 0.75rem 0; }
+        .consult-section { background: #0a0a0a; padding: 5rem 0; }
+        .consult-form { max-width: 640px; margin-top: 1.5rem; display: grid; gap: 1rem; }
+        .consult-form input, .consult-form textarea { width: 100%; padding: 0.9rem 1rem; background: #161616; border: 1px solid #333; color: #fff; font-family: inherit; }
+        .consult-form input:focus, .consult-form textarea:focus { outline: 2px solid #d4af37; border-color: #d4af37; }
+        @media (max-width: 768px) {
+            .navbar { flex-wrap: wrap; gap: 0.75rem; padding: 1rem; }
+            .nav-links { gap: 1rem; flex-wrap: wrap; }
+        }
+    </style>
 </head>
 <body>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Jaoos Navigation">
         <a href="index.html" class="logo">JAOOS <span class="gold">ESTATES</span></a>
         <ul class="nav-links">
             <li><a href="buy.html">Buy</a></li>
             <li><a href="rent.html">Rent</a></li>
             <li><a href="sell.html">Sell</a></li>
+            <li><a href="#calculator">Calculator</a></li>
             <li><a href="#contact" class="btn-gold">Consultation</a></li>
         </ul>
-        <a href="../../projects.html" class="back-link">← Back to Portfolio</a>
+        <a href="../../projects.html" class="back-link">&larr; Back to Portfolio</a>
     </nav>
 
     <header class="hero hero-home">
         <div class="hero-content">
-            <p class="hero-tag">NIGERIA'S PREMIER REAL ESTATE</p>
+            <p class="hero-tag">NIGERIA&apos;S PRIVATE PROPERTY BROKERAGE</p>
             <h1>Live in the <br><span class="gold">Extraordinary.</span></h1>
 
-            <div class="search-container">
+            <form class="search-container" id="jaoosSearchForm">
                 <div class="search-group">
-                    <label>Location</label>
-                    <input type="text" class="search-input" placeholder="Banana Island, Ikoyi...">
+                    <label for="searchLocation">Location</label>
+                    <input type="text" id="searchLocation" class="search-input" placeholder="Banana Island, Maitama, VI...">
                 </div>
                 <div class="search-group">
-                    <label>Type</label>
-                    <select class="search-input" style="color: #888;">
-                        <option>Penthouse</option>
-                        <option>Mansion</option>
-                        <option>Villa</option>
+                    <label for="searchType">Type</label>
+                    <select id="searchType" class="search-input">
+                        <option value="all">All Types</option>
+                        <option value="penthouse">Penthouse</option>
+                        <option value="villa">Villa</option>
+                        <option value="duplex">Duplex</option>
                     </select>
                 </div>
                 <div class="search-group">
-                    <label>Budget</label>
-                    <input type="text" class="search-input" placeholder="Max Price (₦)">
+                    <label for="searchBudget">Max Budget (&#8358; Millions)</label>
+                    <input type="number" id="searchBudget" class="search-input" placeholder="e.g. 900" min="10" step="10">
                 </div>
-                <button class="search-btn">Search</button>
-            </div>
+                <button type="submit" class="search-btn">Search</button>
+            </form>
         </div>
     </header>
 
@@ -52,78 +74,128 @@
             <div class="text-block">
                 <span class="gold-text">THE JAOOS STANDARD</span>
                 <h2>We Handle the Keys to <br>Your Legacy.</h2>
-                <p>Real estate is not just about structure; it is about status, security, and wealth preservation. We specialize in off-market listings in Nigeria's most secure districts.</p>
-                <p>Our "Private Client" division ensures your identity remains protected throughout the transaction. We offer legal verification, property management, and discreet acquisition.</p>
+                <p>We specialize in verified residential acquisitions across Lagos and Abuja, pairing legal title verification with private viewing appointments.</p>
+                <p>Every property in our catalog includes clear documentation, transparent pricing, and direct advisor scheduling.</p>
                 <a href="sell.html" class="btn-gold" style="margin-top: 1rem; display:inline-block;">List With Us</a>
             </div>
             <div class="image-block">
-                <img src="img/jaoos (7).jpg" alt="Agent Handing Key" class="image-frame">
+                <img src="img/jaoos (7).jpg" alt="Property advisor handing keys" class="image-frame" loading="lazy">
             </div>
         </div>
     </section>
 
-    <section class="section-black">
+    <section class="section-black" id="listings">
         <div class="container">
             <div class="section-head">
                 <div>
                     <span class="gold-text">CURATED COLLECTION</span>
                     <h2>Featured Properties</h2>
+                    <p class="jaoos-status" id="searchStatus" role="status" aria-live="polite">Showing 3 featured residences.</p>
                 </div>
-                <a href="buy.html" class="btn-gold">View All Listings</a>
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                    <button type="button" id="resetFilterBtn" class="btn-gold" style="background: transparent; border: 1px solid #d4af37; color: #d4af37; cursor: pointer;">Reset Filter</button>
+                    <a href="buy.html" class="btn-gold">View All Listings</a>
+                </div>
             </div>
 
-            <div class="grid-3">
-                <div class="property-card">
+            <div class="grid-3" id="propertyGrid">
+                <article class="property-card" data-location="banana island lagos" data-type="penthouse" data-price="850">
                     <div class="prop-img-container">
-                        <img src="img/jaoos (4).jpg" alt="House" class="prop-img">
+                        <img src="img/jaoos (4).jpg" alt="The Royal Penthouse in Banana Island" class="prop-img" loading="lazy">
                         <span class="badge">For Sale</span>
                     </div>
                     <div class="prop-info">
                         <h3 class="prop-title">The Royal Penthouse</h3>
-                        <p class="prop-loc">📍 Banana Island, Lagos</p>
-                        <div class="prop-price">₦850,000,000</div>
+                        <p class="prop-loc">Banana Island, Lagos</p>
+                        <div class="prop-price">&#8358;850,000,000</div>
                         <ul class="specs">
                             <li><span>5</span> Beds</li>
                             <li><span>6</span> Baths</li>
                             <li><span>1,200</span> Sqm</li>
                         </ul>
                     </div>
-                </div>
+                </article>
 
-                <div class="property-card">
+                <article class="property-card" data-location="maitama abuja" data-type="villa" data-price="620">
                     <div class="prop-img-container">
-                        <img src="img/jaoos (5).jpg" alt="House" class="prop-img">
+                        <img src="img/jaoos (5).jpg" alt="Onyx Villa in Maitama Abuja" class="prop-img" loading="lazy">
                         <span class="badge">Pending</span>
                     </div>
                     <div class="prop-info">
                         <h3 class="prop-title">Onyx Villa</h3>
-                        <p class="prop-loc">📍 Maitama, Abuja</p>
-                        <div class="prop-price">₦620,000,000</div>
+                        <p class="prop-loc">Maitama, Abuja</p>
+                        <div class="prop-price">&#8358;620,000,000</div>
                         <ul class="specs">
                             <li><span>6</span> Beds</li>
                             <li><span>Cinema</span></li>
                             <li><span>Pool</span></li>
                         </ul>
                     </div>
-                </div>
+                </article>
 
-                <div class="property-card">
+                <article class="property-card" data-location="victoria island eko atlantic lagos" data-type="duplex" data-price="45">
                     <div class="prop-img-container">
-                        <img src="img/jaoos (6).jpg" alt="House" class="prop-img">
+                        <img src="img/jaoos (6).jpg" alt="Eko Atlantic Duplex in Victoria Island" class="prop-img" loading="lazy">
                         <span class="badge">For Rent</span>
                     </div>
                     <div class="prop-info">
                         <h3 class="prop-title">Eko Atlantic Duplex</h3>
-                        <p class="prop-loc">📍 Victoria Island, Lagos</p>
-                        <div class="prop-price">₦45,000,000 <span style="font-size:0.8rem; color:#888;">/year</span></div>
+                        <p class="prop-loc">Victoria Island, Lagos</p>
+                        <div class="prop-price">&#8358;45,000,000 <span style="font-size:0.8rem; color:#888;">/year</span></div>
                         <ul class="specs">
                             <li><span>4</span> Beds</li>
                             <li><span>Gym</span></li>
                             <li><span>Sea View</span></li>
                         </ul>
                     </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="calc-section" id="calculator" aria-label="Mortgage Estimator">
+        <div class="container">
+            <span class="gold-text">FINANCIAL PLANNING</span>
+            <h2>Interactive Mortgage Estimator</h2>
+            <div class="calc-grid">
+                <div class="calc-panel">
+                    <div class="calc-field">
+                        <label for="calcPrice"><span>Property Value</span><strong id="calcPriceVal">&#8358;620M</strong></label>
+                        <input type="range" id="calcPrice" min="50" max="1500" step="10" value="620">
+                    </div>
+                    <div class="calc-field">
+                        <label for="calcDown"><span>Down Payment</span><strong id="calcDownVal">30%</strong></label>
+                        <input type="range" id="calcDown" min="10" max="70" step="5" value="30">
+                    </div>
+                    <div class="calc-field">
+                        <label for="calcYears"><span>Repayment Tenure</span><strong id="calcYearsVal">10 Years</strong></label>
+                        <input type="range" id="calcYears" min="2" max="20" step="1" value="10">
+                    </div>
+                </div>
+                <div class="calc-panel">
+                    <span class="gold-text">ESTIMATED MONTHLY PAYMENT</span>
+                    <div class="calc-output" id="calcMonthly">--</div>
+                    <p style="color:#aaa; font-size:0.9rem; line-height:1.6;">
+                        Loan Principal: <strong id="calcLoan" style="color:#fff;">--</strong><br>
+                        Upfront Deposit: <strong id="calcDeposit" style="color:#fff;">--</strong><br>
+                        Illustrative rate: 16% p.a. reducing balance.
+                    </p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <section class="consult-section" id="contact" aria-label="Schedule Private Consultation">
+        <div class="container">
+            <span class="gold-text">PRIVATE ADVISORY</span>
+            <h2>Schedule a Viewing or Consultation</h2>
+            <form class="consult-form" id="jaoosConsultForm">
+                <input type="text" id="consultName" placeholder="Your Full Name" required>
+                <input type="email" id="consultEmail" placeholder="Email Address" required>
+                <textarea id="consultNote" rows="3" placeholder="Preferred district, property type, or viewing window..." required></textarea>
+                <button type="submit" class="btn-gold" style="border:none; cursor:pointer; width:fit-content;">Request Private Viewing</button>
+                <p class="jaoos-status" id="consultStatus" role="status" aria-live="polite"></p>
+            </form>
         </div>
     </section>
 
@@ -132,7 +204,7 @@
             <div class="footer-grid">
                 <div>
                     <h3 class="logo">JAOOS <span class="gold">ESTATES</span></h3>
-                    <p class="footer-desc">The leading luxury real estate brokerage in West Africa. We connect high-net-worth individuals with architectural masterpieces.</p>
+                    <p class="footer-desc">Interactive luxury real estate prototype built by Ajagbe Emmanuel.</p>
                 </div>
 
                 <div>
@@ -141,31 +213,33 @@
                         <li><a href="buy.html">Buy Property</a></li>
                         <li><a href="rent.html">Rent Property</a></li>
                         <li><a href="sell.html">List Property</a></li>
+                        <li><a href="#calculator">Mortgage Calculator</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4>Legal</h4>
+                    <h4>Portfolio</h4>
                     <ul class="footer-list">
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Terms of Service</a></li>
-                        <li><a href="#">Disclaimer</a></li>
+                        <li><a href="../../projects.html">All Projects</a></li>
+                        <li><a href="../../services.html">Services</a></li>
+                        <li><a href="../../contact.html">Hire Emmanuel</a></li>
                     </ul>
                 </div>
 
                 <div>
                     <h4>Contact</h4>
                     <ul class="footer-list">
-                        <li><a href="#">+234 800 LUXURY</a></li>
-                        <li><a href="#">concierge@jaoos.com</a></li>
-                        <li style="color:#888;">15 Admiralty Way, Lekki</li>
+                        <li><a href="#contact">Book Viewing</a></li>
+                        <li style="color:#888;">Lagos &amp; Abuja Advisory</li>
                     </ul>
                 </div>
             </div>
             <div class="text-center" style="border-top:1px solid #222; padding-top:2rem;">
-                <p>&copy; 2026 Jaoos Estates. A Project by Ajagbe Emmanuel.</p>
+                <p>&copy; <span id="jaoosYear">2026</span> Jaoos Estates Prototype. Built by Ajagbe Emmanuel.</p>
             </div>
         </div>
     </footer>
+
+    <script type="module" src="app.js"></script>
 </body>
 </html>

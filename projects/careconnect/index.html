@@ -2,10 +2,19 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CareConnect | Patient Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CareConnect | Patient Booking Portal</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <style>
+        .header-right { display: flex; align-items: center; gap: 12px; }
+        .header-back-link { font-size: 0.82rem; font-weight: 600; color: #2563eb; text-decoration: none; }
+        .header-back-link:hover { text-decoration: underline; }
+        .option-card { cursor: pointer; text-align: left; width: 100%; font-family: inherit; }
+        .date-card { cursor: pointer; border: 1px solid #e2e8f0; background: #fff; font-family: inherit; }
+        .date-card.active { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+        .option-card .icon svg { width: 28px; height: 28px; stroke: #2563eb; }
+    </style>
 </head>
 <body>
 
@@ -13,12 +22,15 @@
 
         <header class="app-header">
             <div class="logo">Care<span class="blue">Connect</span></div>
-            <div class="user-profile">
-                <span>JD</span>
+            <div class="header-right">
+                <a href="../../projects.html" class="header-back-link">&larr; Portfolio</a>
+                <div class="user-profile" aria-label="Patient Profile">
+                    <span>PT</span>
+                </div>
             </div>
         </header>
 
-        <div class="progress-bar">
+        <div class="progress-bar" aria-label="Booking progress">
             <div class="step active" id="p-step1">1</div>
             <div class="line"></div>
             <div class="step" id="p-step2">2</div>
@@ -26,81 +38,76 @@
             <div class="step" id="p-step3">3</div>
         </div>
 
-        <div id="step1" class="screen active-screen">
+        <section id="step1" class="screen active-screen" aria-label="Choose Specialist">
             <h1 class="headline">Who do you need to see?</h1>
-            <p class="subhead">Select a specialist below.</p>
+            <p class="subhead">Select a clinic department below.</p>
 
             <div class="grid-options">
-                <div class="option-card" onclick="selectSpecialty('Cardiology', this)">
-                    <div class="icon">❤️</div>
+                <button type="button" class="option-card" data-specialty="Cardiology">
+                    <div class="icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </div>
                     <h3>Heart Specialist</h3>
                     <p>Cardiology</p>
-                </div>
-                <div class="option-card" onclick="selectSpecialty('Dentist', this)">
-                    <div class="icon">🦷</div>
-                    <h3>Tooth Care</h3>
+                </button>
+                <button type="button" class="option-card" data-specialty="Dentistry">
+                    <div class="icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>Dental Care</h3>
                     <p>Dentistry</p>
-                </div>
-                <div class="option-card" onclick="selectSpecialty('General', this)">
-                    <div class="icon">🩺</div>
+                </button>
+                <button type="button" class="option-card" data-specialty="General Medicine">
+                    <div class="icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"></path><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"></path><circle cx="20" cy="10" r="2"></circle></svg>
+                    </div>
                     <h3>General Doctor</h3>
                     <p>Primary Care</p>
-                </div>
-                <div class="option-card" onclick="selectSpecialty('Eyes', this)">
-                    <div class="icon">👁️</div>
+                </button>
+                <button type="button" class="option-card" data-specialty="Optometry">
+                    <div class="icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </div>
                     <h3>Eye Doctor</h3>
                     <p>Optometry</p>
-                </div>
+                </button>
             </div>
 
-            <button class="btn-next" onclick="goToStep(2)" disabled id="btn-step1">Continue</button>
-        </div>
+            <button type="button" class="btn-next" disabled id="btn-step1">Continue</button>
+        </section>
 
-        <div id="step2" class="screen">
-            <button class="btn-back" onclick="goToStep(1)">← Back</button>
+        <section id="step2" class="screen" aria-label="Choose Date and Time">
+            <button type="button" class="btn-back" id="btn-back-1">&larr; Back</button>
             <h1 class="headline">When are you free?</h1>
             <p class="subhead">Available slots for <span id="selected-doc" class="blue">...</span></p>
 
-            <div class="date-picker">
-                <div class="date-card active">
-                    <span class="day">Today</span>
-                    <span class="num">12</span>
-                </div>
-                <div class="date-card">
-                    <span class="day">Tomorrow</span>
-                    <span class="num">13</span>
-                </div>
-                <div class="date-card">
-                    <span class="day">Wed</span>
-                    <span class="num">14</span>
-                </div>
-            </div>
+            <div class="date-picker" id="date-picker" role="radiogroup" aria-label="Select appointment date"></div>
 
             <div class="time-grid">
-                <button class="time-slot" onclick="selectTime('09:00 AM', this)">09:00 AM</button>
-                <button class="time-slot" onclick="selectTime('10:30 AM', this)">10:30 AM</button>
-                <button class="time-slot" onclick="selectTime('02:00 PM', this)">02:00 PM</button>
-                <button class="time-slot" onclick="selectTime('04:15 PM', this)">04:15 PM</button>
+                <button type="button" class="time-slot" data-time="09:00 AM">09:00 AM</button>
+                <button type="button" class="time-slot" data-time="10:30 AM">10:30 AM</button>
+                <button type="button" class="time-slot" data-time="02:00 PM">02:00 PM</button>
+                <button type="button" class="time-slot" data-time="04:15 PM">04:15 PM</button>
             </div>
 
-            <button class="btn-next" onclick="goToStep(3)" disabled id="btn-step2">Confirm Time</button>
-        </div>
+            <button type="button" class="btn-next" disabled id="btn-step2">Confirm Time</button>
+        </section>
 
-        <div id="step3" class="screen">
+        <section id="step3" class="screen" aria-label="Appointment Confirmation">
             <div class="success-box">
-                <div class="check-icon">✓</div>
-                <h2>Appointment Confirmed!</h2>
-                <p>You are all set, John.</p>
+                <div class="check-icon" aria-hidden="true">&#10003;</div>
+                <h2>Appointment Confirmed</h2>
+                <p>Your clinic slot is reserved.</p>
             </div>
 
             <div class="summary-card">
                 <div class="row">
-                    <span>Specialist</span>
+                    <span>Department</span>
                     <strong id="final-doc">--</strong>
                 </div>
                 <div class="row">
                     <span>Date</span>
-                    <strong>Today, Jan 12</strong>
+                    <strong id="final-date">--</strong>
                 </div>
                 <div class="row">
                     <span>Time</span>
@@ -108,12 +115,12 @@
                 </div>
             </div>
 
-            <button class="btn-home" onclick="location.reload()">Book Another</button>
-            <a href="../../projects.html" class="portfolio-link">Exit to Portfolio</a>
-        </div>
+            <button type="button" class="btn-home" id="btn-restart">Book Another</button>
+            <a href="../../projects.html" class="portfolio-link">&larr; Exit to Portfolio</a>
+        </section>
 
     </div>
 
-    <script src="app.js"></script>
+    <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -626,14 +626,104 @@
   }
 
   /* --------------------------------------------------------------------------
-     INITIALIZATION
+     5C. PAGE-WIDE SCROLL TRANSITIONS & FLOATING PROGRESS RING (Every Page)
+     -------------------------------------------------------------------------- */
+  function initScrollTransitions() {
+    // 1. Floating Scroll Progress Ring + Back-to-Top button
+    if (!document.querySelector(".scroll-top-ring")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "scroll-top-ring";
+      btn.setAttribute("aria-label", "Scroll back to top");
+      btn.innerHTML =
+        '<svg viewBox="0 0 44 44" aria-hidden="true">' +
+        '<circle class="ring-track" cx="22" cy="22" r="20"></circle>' +
+        '<circle class="ring-fill" cx="22" cy="22" r="20"></circle>' +
+        "</svg>" +
+        '<span class="ring-arrow" aria-hidden="true">&#8593;</span>';
+      document.body.appendChild(btn);
+
+      const ringFill = btn.querySelector(".ring-fill");
+      const progressBar = document.querySelector(".scroll-progress-bar");
+      const circumference = 2 * Math.PI * 20;
+      let scrollRaf = 0;
+
+      const updateScrollUi = () => {
+        scrollRaf = 0;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.max(0, Math.min(1, scrollTop / docHeight));
+
+        if (ringFill) {
+          ringFill.style.strokeDashoffset = String((circumference * (1 - ratio)).toFixed(2));
+        }
+        if (progressBar && !window.Motion) {
+          progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+        btn.classList.toggle("is-visible", scrollTop > 240);
+      };
+
+      updateScrollUi();
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollUi);
+        },
+        { passive: true }
+      );
+
+      btn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+      });
+    }
+
+    // 2. Smooth section-by-section scroll entrance on every section below hero
+    if (prefersReduced || !("IntersectionObserver" in window)) return;
+    const sections = Array.from(document.querySelectorAll("main > section"));
+    if (sections.length <= 1) return;
+
+    const belowFold = sections.slice(1);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-inview");
+          } else if (entry.boundingClientRect.top > window.innerHeight * 0.92) {
+            entry.target.classList.remove("is-inview");
+          }
+        }
+      },
+      { threshold: 0.06, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    for (const sec of belowFold) {
+      const rect = sec.getBoundingClientRect();
+      sec.classList.add("scroll-ready");
+      if (rect.top < window.innerHeight * 0.9) {
+        sec.classList.add("is-inview");
+      }
+      observer.observe(sec);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     INITIALIZATION (Immediate if DOM already ready — never misses boot)
      -------------------------------------------------------------------------- */
   activateAsyncFonts();
-  document.addEventListener("DOMContentLoaded", () => {
+
+  let motionStarted = false;
+  function tryStartMotion() {
+    if (motionStarted || !window.Motion) return;
+    motionStarted = true;
+    initMotionEngine();
+  }
+
+  function boot() {
     initTheme();
     initLagosClock();
     initRoleRotator();
     initScrollLitStatement();
+    initScrollTransitions();
     initStackExplorer();
     initProcessStepper();
     initFaqAccordion();
@@ -643,10 +733,21 @@
     initContactForm();
     initMobileDrawer();
     initFooterYear();
-  });
+    tryStartMotion();
+  }
 
-  window.addEventListener("load", () => {
-    const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 60));
-    schedule(() => initMotionEngine());
-  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, { once: true });
+  } else {
+    boot();
+  }
+
+  window.addEventListener(
+    "load",
+    () => {
+      const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 60));
+      schedule(tryStartMotion);
+    },
+    { once: true }
+  );
 })();

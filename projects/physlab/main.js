@@ -1,180 +1,279 @@
-let myChart = null;
+// PhysLab Data Visualizer — ES2026 Module
+const PRESETS = new Map([
+  [
+    "ohm",
+    {
+      title: "Ohm's Law Verification (V vs I)",
+      xLabel: "Current I (A)",
+      yLabel: "Voltage V (V)",
+      data: "0.5, 1.02\n1.0, 2.05\n1.5, 2.98\n2.0, 4.04\n2.5, 5.01\n3.0, 6.08",
+    },
+  ],
+  [
+    "hooke",
+    {
+      title: "Hooke's Law Spring Extension (F vs e)",
+      xLabel: "Extension e (cm)",
+      yLabel: "Force F (N)",
+      data: "2.0, 0.49\n4.1, 0.98\n6.0, 1.47\n8.2, 1.96\n10.1, 2.45\n12.0, 2.94",
+    },
+  ],
+  [
+    "pendulum",
+    {
+      title: "Simple Pendulum Period Squared (T^2 vs L)",
+      xLabel: "Length L (m)",
+      yLabel: "Period Squared T^2 (s^2)",
+      data: "0.20, 0.81\n0.40, 1.62\n0.60, 2.41\n0.80, 3.24\n1.00, 4.03\n1.20, 4.82",
+    },
+  ],
+]);
 
-// Initialize on Load
-document.addEventListener('DOMContentLoaded', () => {
-    generateGraph();
-});
+let chartInstance = null;
 
-function generateGraph() {
-    // 1. Get Inputs
-    const rawData = document.getElementById('dataInput').value;
-    const title = document.getElementById('chartTitle').value || "Physics Experiment";
-    const xLabel = document.getElementById('xLabel').value || "X-Axis";
-    const yLabel = document.getElementById('yLabel').value || "Y-Axis";
+const el = (id) => document.getElementById(id);
 
-    // 2. Parse CSV
-    const lines = rawData.trim().split('\n');
-    let xValues = [];
-    let yValues = [];
-    let scatterData = [];
-
-    // Clear Table
-    const tableBody = document.querySelector('#pointsTable tbody');
-    tableBody.innerHTML = "";
-
-    lines.forEach(line => {
-        const parts = line.split(',');
-        if (parts.length === 2) {
-            const x = parseFloat(parts[0].trim());
-            const y = parseFloat(parts[1].trim());
-            if (!isNaN(x) && !isNaN(y)) {
-                xValues.push(x);
-                yValues.push(y);
-                scatterData.push({ x: x, y: y });
-
-                // Add to Table
-                const row = `<tr><td>${x}</td><td>${y}</td></tr>`;
-                tableBody.insertAdjacentHTML('beforeend', row);
-            }
-        }
-    });
-
-    // 3. Regression Logic
-    const n = xValues.length;
-    if (n > 1) {
-        let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
-        for (let i = 0; i < n; i++) {
-            sumX += xValues[i];
-            sumY += yValues[i];
-            sumXY += xValues[i] * yValues[i];
-            sumXX += xValues[i] * xValues[i];
-        }
-
-        const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
-        const intercept = (sumY - slope * sumX) / n;
-
-        // Line Coordinates (Start & End)
-        const minX = Math.min(...xValues);
-        const maxX = Math.max(...xValues);
-
-        // Extend line slightly beyond points for visual clarity
-        const padding = (maxX - minX) * 0.1;
-        const lineStart = minX - padding;
-        const lineEnd = maxX + padding;
-
-        const lineData = [
-            { x: lineStart, y: slope * lineStart + intercept },
-            { x: lineEnd, y: slope * lineEnd + intercept }
-        ];
-
-        // Update UI
-        document.getElementById('countVal').innerText = n;
-        document.getElementById('slopeVal').innerText = slope.toFixed(4);
-        document.getElementById('interceptVal').innerText = intercept.toFixed(4);
-
-        renderChart(title, xLabel, yLabel, scatterData, lineData);
-    } else {
-        alert("Please enter at least 2 valid data points.");
+function parseDataPoints(raw) {
+  const points = [];
+  for (const line of raw.trim().split(/\r?\n/)) {
+    const [rawX, rawY] = line.split(",");
+    if (rawX === undefined || rawY === undefined) continue;
+    const x = Number.parseFloat(rawX.trim());
+    const y = Number.parseFloat(rawY.trim());
+    if (Number.isFinite(x) && Number.isFinite(y)) {
+      points.push({ x, y });
     }
+  }
+  return points;
 }
 
-function renderChart(title, xLabel, yLabel, scatterData, lineData) {
-    const ctx = document.getElementById('myChart').getContext('2d');
+function computeLinearRegression(points) {
+  const n = points.length;
+  let sumX = 0;
+  let sumY = 0;
+  let sumXY = 0;
+  let sumXX = 0;
 
-    if (myChart) myChart.destroy();
+  for (const { x, y } of points) {
+    sumX += x;
+    sumY += y;
+    sumXY += x * y;
+    sumXX += x * x;
+  }
 
-    // Chart Configuration
-    myChart = new Chart(ctx, {
-        type: 'scatter',
-        data: {
-            datasets: [
-                {
-                    label: 'Measured Data',
-                    data: scatterData,
-                    backgroundColor: 'rgba(0, 0, 255, 0.7)', // Blue dots
-                    borderColor: 'blue',
-                    pointRadius: 6,
-                    pointHoverRadius: 8
-                },
-                {
-                    type: 'line',
-                    label: 'Line of Best Fit',
-                    data: lineData,
-                    borderColor: 'red',
-                    borderWidth: 2,
-                    fill: false,
-                    pointRadius: 0
-                }
-            ]
+  const denom = n * sumXX - sumX * sumX;
+  if (denom === 0) return null;
+
+  const slope = (n * sumXY - sumX * sumY) / denom;
+  const intercept = (sumY - slope * sumX) / n;
+  const meanY = sumY / n;
+
+  let ssTot = 0;
+  let ssRes = 0;
+  for (const { x, y } of points) {
+    const pred = slope * x + intercept;
+    ssTot += (y - meanY) ** 2;
+    ssRes += (y - pred) ** 2;
+  }
+
+  const r2 = ssTot === 0 ? 1 : Math.max(0, 1 - ssRes / ssTot);
+  return { slope, intercept, r2 };
+}
+
+function renderTable(points) {
+  const tbody = document.querySelector("#pointsTable tbody");
+  if (!tbody) return;
+  const frag = document.createDocumentFragment();
+  for (const { x, y } of points) {
+    const tr = document.createElement("tr");
+    const tdX = document.createElement("td");
+    const tdY = document.createElement("td");
+    tdX.textContent = String(x);
+    tdY.textContent = String(y);
+    tr.append(tdX, tdY);
+    frag.appendChild(tr);
+  }
+  tbody.replaceChildren(frag);
+}
+
+function renderChart(title, xLabel, yLabel, points, reg) {
+  const canvas = el("myChart");
+  if (!canvas || typeof window.Chart !== "function") return;
+  const ctx = canvas.getContext("2d");
+
+  chartInstance?.destroy();
+
+  const xs = points.map((p) => p.x);
+  const minX = Math.min(...xs);
+  const maxX = Math.max(...xs);
+  const pad = (maxX - minX) * 0.1 || 0.5;
+  const startX = minX - pad;
+  const endX = maxX + pad;
+
+  const lineData = [
+    { x: startX, y: reg.slope * startX + reg.intercept },
+    { x: endX, y: reg.slope * endX + reg.intercept },
+  ];
+
+  const scaleCalculatorPlugin = {
+    id: "scaleCalculator",
+    afterLayout(chart) {
+      const { x: xScale, y: yScale } = chart.scales;
+      const xDivs = Math.max(1, (xScale?.ticks?.length ?? 2) - 1);
+      const yDivs = Math.max(1, (yScale?.ticks?.length ?? 2) - 1);
+      const xStep = ((xScale?.max ?? 1) - (xScale?.min ?? 0)) / xDivs;
+      const yStep = ((yScale?.max ?? 1) - (yScale?.min ?? 0)) / yDivs;
+      const scaleEl = el("scaleDisplay");
+      if (scaleEl) {
+        scaleEl.textContent = `X-Axis: ${xStep.toPrecision(2)} units/div | Y-Axis: ${yStep.toPrecision(2)} units/div`;
+      }
+    },
+  };
+
+  const whiteBgPlugin = {
+    id: "customCanvasBackgroundColor",
+    beforeDraw(chart, _args, options) {
+      const { ctx: c } = chart;
+      c.save();
+      c.globalCompositeOperation = "destination-over";
+      c.fillStyle = options?.color ?? "#ffffff";
+      c.fillRect(0, 0, chart.width, chart.height);
+      c.restore();
+    },
+  };
+
+  chartInstance = new window.Chart(ctx, {
+    type: "scatter",
+    data: {
+      datasets: [
+        {
+          label: "Measured Data",
+          data: points,
+          backgroundColor: "rgba(16, 185, 129, 0.85)",
+          borderColor: "#047857",
+          pointRadius: 6,
+          pointHoverRadius: 8,
         },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            layout: { padding: 20 },
-            plugins: {
-                title: { display: true, text: title, font: { size: 18 }, color: '#000' },
-                legend: { labels: { color: '#000' } },
-                // Custom plugin to white-out background on export
-                customCanvasBackgroundColor: { color: 'white' }
-            },
-            scales: {
-                x: {
-                    type: 'linear',
-                    position: 'bottom',
-                    title: { display: true, text: xLabel, color: '#000', font: { weight: 'bold' } },
-                    grid: { color: '#ccc' }, // Major grid lines
-                    ticks: { color: '#000' }
-                },
-                y: {
-                    title: { display: true, text: yLabel, color: '#000', font: { weight: 'bold' } },
-                    grid: { color: '#ccc' },
-                    ticks: { color: '#000' }
-                }
-            }
+        {
+          type: "line",
+          label: "Line of Best Fit",
+          data: lineData,
+          borderColor: "#0f172a",
+          borderWidth: 2,
+          fill: false,
+          pointRadius: 0,
         },
-        // Plugin to calculate Scale info after rendering
-        plugins: [{
-            id: 'scaleCalculator',
-            afterLayout: (chart) => {
-                const xScale = chart.scales.x;
-                const yScale = chart.scales.y;
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      layout: { padding: 20 },
+      plugins: {
+        title: { display: true, text: title, font: { size: 17 }, color: "#0f172a" },
+        legend: { labels: { color: "#0f172a" } },
+        customCanvasBackgroundColor: { color: "#ffffff" },
+      },
+      scales: {
+        x: {
+          type: "linear",
+          position: "bottom",
+          title: { display: true, text: xLabel, color: "#0f172a", font: { weight: "bold" } },
+          grid: { color: "#cbd5e1" },
+          ticks: { color: "#0f172a" },
+        },
+        y: {
+          title: { display: true, text: yLabel, color: "#0f172a", font: { weight: "bold" } },
+          grid: { color: "#cbd5e1" },
+          ticks: { color: "#0f172a" },
+        },
+      },
+    },
+    plugins: [scaleCalculatorPlugin, whiteBgPlugin],
+  });
+}
 
-                // Calculate steps
-                // Chart.js separates ticks. We assume grid lines match ticks.
-                // NOTE: This is an estimation for the student.
+function generateGraph() {
+  const feedback = el("physFeedback");
+  const raw = el("dataInput")?.value ?? "";
+  const title = el("chartTitle")?.value.trim() || "Physics Experiment";
+  const xLabel = el("xLabel")?.value.trim() || "X-Axis";
+  const yLabel = el("yLabel")?.value.trim() || "Y-Axis";
 
-                const xStep = (xScale.max - xScale.min) / (xScale.ticks.length - 1);
-                const yStep = (yScale.max - yScale.min) / (yScale.ticks.length - 1);
+  const points = parseDataPoints(raw);
+  renderTable(points);
 
-                document.getElementById('scaleDisplay').innerHTML =
-                    `X-Axis: ${xStep.toPrecision(2)} units/div | Y-Axis: ${yStep.toPrecision(2)} units/div`;
-            },
-            // Plugin to draw white background
-            id: 'customCanvasBackgroundColor',
-            beforeDraw: (chart, args, options) => {
-                const { ctx } = chart;
-                ctx.save();
-                ctx.globalCompositeOperation = 'destination-over';
-                ctx.fillStyle = options.color || '#ffffff';
-                ctx.fillRect(0, 0, chart.width, chart.height);
-                ctx.restore();
-            }
-        }]
-    });
+  if (points.length < 2) {
+    if (feedback) feedback.textContent = "Enter at least 2 valid X, Y pairs.";
+    return;
+  }
+
+  const reg = computeLinearRegression(points);
+  if (!reg) {
+    if (feedback) feedback.textContent = "X values cannot all be identical.";
+    return;
+  }
+
+  if (feedback) feedback.textContent = "";
+  if (el("countVal")) el("countVal").textContent = String(points.length);
+  if (el("slopeVal")) el("slopeVal").textContent = reg.slope.toFixed(4);
+  if (el("interceptVal")) el("interceptVal").textContent = reg.intercept.toFixed(4);
+  if (el("r2Val")) el("r2Val").textContent = reg.r2.toFixed(4);
+  if (el("statusText")) el("statusText").textContent = "Plotted";
+
+  renderChart(title, xLabel, yLabel, points, reg);
 }
 
 function clearData() {
-    document.getElementById('dataInput').value = "";
-    document.getElementById('chartTitle').value = "";
-    document.getElementById('pointsTable').querySelector('tbody').innerHTML = "";
-    document.getElementById('scaleDisplay').innerText = "Waiting...";
-    if (myChart) myChart.destroy();
+  if (el("dataInput")) el("dataInput").value = "";
+  if (el("chartTitle")) el("chartTitle").value = "";
+  if (el("physFeedback")) el("physFeedback").textContent = "Cleared. Pick a preset or paste X, Y pairs.";
+  if (el("scaleDisplay")) el("scaleDisplay").textContent = "Waiting for data...";
+  if (el("slopeVal")) el("slopeVal").textContent = "--";
+  if (el("interceptVal")) el("interceptVal").textContent = "--";
+  if (el("r2Val")) el("r2Val").textContent = "--";
+  if (el("countVal")) el("countVal").textContent = "0";
+  document.querySelector("#pointsTable tbody")?.replaceChildren();
+  chartInstance?.destroy();
+  chartInstance = null;
 }
 
 function exportImage() {
-    const canvas = document.getElementById('myChart');
-    const link = document.createElement('a');
-    link.download = 'physlab_graph.png'; // Meaningful filename
-    link.href = canvas.toDataURL('image/png', 1.0);
-    link.click();
+  const canvas = el("myChart");
+  if (!canvas) return;
+  const link = document.createElement("a");
+  link.download = "physlab_graph.png";
+  link.href = canvas.toDataURL("image/png", 1.0);
+  link.click();
+}
+
+function initPhysLab() {
+  el("plotBtn")?.addEventListener("click", generateGraph);
+  el("resetBtn")?.addEventListener("click", clearData);
+  el("exportBtn")?.addEventListener("click", exportImage);
+
+  document.querySelectorAll(".preset-btn[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const preset = PRESETS.get(btn.dataset.preset);
+      if (!preset) return;
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+      if (el("chartTitle")) el("chartTitle").value = preset.title;
+      if (el("xLabel")) el("xLabel").value = preset.xLabel;
+      if (el("yLabel")) el("yLabel").value = preset.yLabel;
+      if (el("dataInput")) el("dataInput").value = preset.data;
+      generateGraph();
+    });
+  });
+
+  generateGraph();
+
+  if (typeof window.Chart !== "function") {
+    el("chartJsCdn")?.addEventListener("load", generateGraph, { once: true });
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initPhysLab, { once: true });
+} else {
+  initPhysLab();
 }

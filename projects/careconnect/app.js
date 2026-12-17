@@ -1,64 +1,108 @@
-// State Management
-let bookingData = {
-    specialty: null,
-    time: null
+// CareConnect Patient Booking — ES2026 Module
+const state = {
+  specialty: null,
+  dateLabel: null,
+  time: null,
 };
 
-// Step 1: Select Specialty
-function selectSpecialty(name, element) {
-    bookingData.specialty = name;
+const el = (id) => document.getElementById(id);
 
-    // Visual Feedback (Remove 'selected' from all, add to clicked)
-    document.querySelectorAll('.option-card').forEach(card => card.classList.remove('selected'));
-    element.classList.add('selected');
+function buildUpcomingDates() {
+  const picker = el("date-picker");
+  if (!picker) return;
+  const dayFmt = new Intl.DateTimeFormat("en-US", { weekday: "short" });
+  const fullFmt = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const now = new Date();
+  const frag = document.createDocumentFragment();
 
-    // Enable Button
-    document.getElementById('btn-step1').disabled = false;
-}
+  for (let offset = 0; offset < 3; offset++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+    const label = offset === 0 ? "Today" : offset === 1 ? "Tomorrow" : dayFmt.format(d);
+    const fullLabel = fullFmt.format(d);
 
-// Step 2: Select Time
-function selectTime(time, element) {
-    bookingData.time = time;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = offset === 0 ? "date-card active" : "date-card";
+    btn.dataset.date = fullLabel;
+    btn.setAttribute("role", "radio");
+    btn.setAttribute("aria-checked", offset === 0 ? "true" : "false");
+    btn.innerHTML = `<span class="day">${label}</span><span class="num">${d.getDate()}</span>`;
 
-    // Visual Feedback
-    document.querySelectorAll('.time-slot').forEach(btn => btn.classList.remove('selected'));
-    element.classList.add('selected');
+    if (offset === 0) state.dateLabel = fullLabel;
 
-    // Enable Button
-    document.getElementById('btn-step2').disabled = false;
-}
+    btn.addEventListener("click", () => {
+      state.dateLabel = fullLabel;
+      picker.querySelectorAll(".date-card").forEach((c) => {
+        const active = c === btn;
+        c.classList.toggle("active", active);
+        c.setAttribute("aria-checked", active ? "true" : "false");
+      });
+    });
 
-// Navigation Logic
-function goToStep(stepNum) {
-    // Hide all screens
-    document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active-screen'));
+    frag.appendChild(btn);
+  }
 
-    // Show target screen
-    document.getElementById(`step${stepNum}`).classList.add('active-screen');
-
-    // Update Progress Bar
-    updateProgress(stepNum);
-
-    // If entering Step 2, update dynamic text
-    if (stepNum === 2) {
-        document.getElementById('selected-doc').innerText = bookingData.specialty;
-    }
-
-    // If entering Step 3, update summary
-    if (stepNum === 3) {
-        document.getElementById('final-doc').innerText = bookingData.specialty;
-        document.getElementById('final-time').innerText = bookingData.time;
-    }
+  picker.replaceChildren(frag);
 }
 
 function updateProgress(stepNum) {
-    // Reset all steps
-    for (let i = 1; i <= 3; i++) {
-        const el = document.getElementById(`p-step${i}`);
-        if (i <= stepNum) {
-            el.classList.add('active');
-        } else {
-            el.classList.remove('active');
-        }
-    }
+  for (let i = 1; i <= 3; i++) {
+    el(`p-step${i}`)?.classList.toggle("active", i <= stepNum);
+  }
+}
+
+function goToStep(stepNum) {
+  document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active-screen"));
+  el(`step${stepNum}`)?.classList.add("active-screen");
+  updateProgress(stepNum);
+
+  if (stepNum === 2 && el("selected-doc")) {
+    el("selected-doc").textContent = state.specialty ?? "";
+  }
+  if (stepNum === 3) {
+    if (el("final-doc")) el("final-doc").textContent = state.specialty ?? "--";
+    if (el("final-date")) el("final-date").textContent = state.dateLabel ?? "--";
+    if (el("final-time")) el("final-time").textContent = state.time ?? "--";
+  }
+}
+
+function resetBooking() {
+  state.specialty = null;
+  state.time = null;
+  document.querySelectorAll(".option-card, .time-slot").forEach((n) => n.classList.remove("selected"));
+  if (el("btn-step1")) el("btn-step1").disabled = true;
+  if (el("btn-step2")) el("btn-step2").disabled = true;
+  buildUpcomingDates();
+  goToStep(1);
+}
+
+function initCareConnect() {
+  buildUpcomingDates();
+
+  document.querySelectorAll(".option-card[data-specialty]").forEach((card) => {
+    card.addEventListener("click", () => {
+      state.specialty = card.dataset.specialty;
+      document.querySelectorAll(".option-card").forEach((c) => c.classList.toggle("selected", c === card));
+      if (el("btn-step1")) el("btn-step1").disabled = false;
+    });
+  });
+
+  document.querySelectorAll(".time-slot[data-time]").forEach((slot) => {
+    slot.addEventListener("click", () => {
+      state.time = slot.dataset.time;
+      document.querySelectorAll(".time-slot").forEach((s) => s.classList.toggle("selected", s === slot));
+      if (el("btn-step2")) el("btn-step2").disabled = false;
+    });
+  });
+
+  el("btn-step1")?.addEventListener("click", () => goToStep(2));
+  el("btn-back-1")?.addEventListener("click", () => goToStep(1));
+  el("btn-step2")?.addEventListener("click", () => goToStep(3));
+  el("btn-restart")?.addEventListener("click", resetBooking);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initCareConnect, { once: true });
+} else {
+  initCareConnect();
 }
