@@ -779,17 +779,10 @@ img, svg {
 
 .status-beacon {
   display: inline-block;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background-color: var(--accent);
-  box-shadow: 0 0 10px var(--accent);
-  animation: pulse-beacon 2s infinite ease-in-out;
-}
-
-@keyframes pulse-beacon {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.85); }
 }
 
 /* --------------------------------------------------------------------------
@@ -2637,7 +2630,7 @@ main > section.scroll-ready.is-inview {
   transition: width 320ms var(--ease-out);
 }
 
-/* Interactive FAQ Accordion (contact.html) */
+/* Interactive FAQ Accordion (contact.html — native details/summary, works without JS) */
 .faq-accordion-list {
   display: flex;
   flex-direction: column;
@@ -2654,6 +2647,7 @@ main > section.scroll-ready.is-inview {
   transition: border-color 180ms ease;
 }
 
+.faq-accordion-item[open],
 .faq-accordion-item.is-open {
   border-color: var(--accent);
 }
@@ -2673,6 +2667,18 @@ main > section.scroll-ready.is-inview {
   justify-content: space-between;
   gap: var(--space-4);
   cursor: pointer;
+  list-style: none;
+}
+
+.faq-accordion-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.faq-accordion-trigger h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0;
+  color: inherit;
 }
 
 .faq-accordion-icon {
@@ -2688,18 +2694,68 @@ main > section.scroll-ready.is-inview {
   transition: transform 220ms var(--ease-out);
 }
 
+.faq-accordion-item[open] .faq-accordion-icon,
 .faq-accordion-item.is-open .faq-accordion-icon {
   transform: rotate(45deg);
 }
 
 .faq-accordion-body {
-  display: none;
   padding: 0 var(--space-6) var(--space-5);
   color: var(--ink-2);
   font-size: 0.95rem;
   line-height: 1.65;
 }
 
-.faq-accordion-item.is-open .faq-accordion-body {
-  display: block;
+/* Services Quote Table & No-JS Readable Process */
+.services-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: var(--space-8);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+}
+
+.services-quote-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 600px;
+}
+
+.services-quote-table th,
+.services-quote-table td {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+  vertical-align: top;
+}
+
+.services-quote-table th {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.services-quote-table tr:last-child td {
+  border-bottom: none;
+}
+
+.process-all-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+
+.process-stage-card {
+  padding: var(--space-5);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
