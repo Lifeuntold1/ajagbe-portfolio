@@ -1749,7 +1749,7 @@ body.motion-on .bd-gallery-main img.is-burst {
 
 .bd-thumb-row {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
   gap: 8px;
 }
 
