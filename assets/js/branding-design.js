@@ -2,8 +2,8 @@
 // Single source of truth: ./data/catalogue.json + ./data/image-alt.json
 
 const CONTACTS = Object.freeze({
-  whatsappDigits: "2348140994000",
-  whatsappDisplay: "+234 814 099 4000",
+  whatsappDigits: "2347036316514",
+  whatsappDisplay: "+234 703 631 6514",
   email: "ajagbeemmanueloluwatobi@gmail.com",
   ownerName: "Ajagbe Emmanuel Oluwatobi",
 });
