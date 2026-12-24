@@ -8,9 +8,11 @@
     "owner_prices": {
       "tshirt_dtf_print_only_blank_separate": {
         "a4_front": 1000,
-        "a3_front": 2000,
-        "a4_front_back": 2500,
-        "a3_front_back": 3500
+        "a4_back": 1000,
+        "a4_front_back": 2000,
+        "a3_front": 1500,
+        "a3_back": 1500,
+        "a3_front_back": 3000
       },
       "production": "2-3 days"
     },
@@ -84,20 +86,32 @@
           "moq": 1
         },
         {
-          "label": "A3 print, front only",
-          "price_ngn": 2000,
+          "label": "A4 print, back only",
+          "price_ngn": 1000,
           "price_unit": "per shirt, print only",
           "moq": 1
         },
         {
           "label": "A4 print, front and back",
-          "price_ngn": 2500,
+          "price_ngn": 2000,
+          "price_unit": "per shirt, print only",
+          "moq": 1
+        },
+        {
+          "label": "A3 print, front only",
+          "price_ngn": 1500,
+          "price_unit": "per shirt, print only",
+          "moq": 1
+        },
+        {
+          "label": "A3 print, back only",
+          "price_ngn": 1500,
           "price_unit": "per shirt, print only",
           "moq": 1
         },
         {
           "label": "A3 print, front and back",
-          "price_ngn": 3500,
+          "price_ngn": 3000,
           "price_unit": "per shirt, print only",
           "moq": 1
         }

@@ -6,10 +6,12 @@ Checked against prior research 24 Dec 2026. Starting prices only. Final quote in
 
 | Variant | Price |
 |---|---:|
-| A4 front | NGN1,000 |
-| A3 front | NGN2,000 |
-| A4 front/back | NGN2,500 |
-| A3 front/back | NGN3,500 |
+| A4 front only | NGN1,000 |
+| A4 back only | NGN1,000 |
+| A4 front/back | NGN2,000 |
+| A3 front only | NGN1,500 |
+| A3 back only | NGN1,500 |
+| A3 front/back | NGN3,000 |
 
 Note: prior research safer standard was NGN1,500/2,000/2,500/3,500. Owner kept A4 front at NGN1,000. That one is aggressive; confirm supplier cost covers it.
 

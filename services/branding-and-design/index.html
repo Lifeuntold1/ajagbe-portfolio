@@ -166,13 +166,9 @@
         <div class="bd-stage-wrap" id="bdStageWrap">
           <div class="bd-stage-card is-unveiling" id="bdStageCard">
             <div class="bd-stage-ring" aria-hidden="true"></div>
-            <img src="images/custom-t-shirt-dtf/01.jpg" alt="Sample custom T-shirt DTF print design" class="bd-stage-shirt" width="800" height="680" fetchpriority="high" decoding="async">
+            <img src="images/custom-t-shirt-dtf/01.jpg" alt="Custom printed T-shirt DTF design" class="bd-stage-shirt" width="800" height="680" fetchpriority="high" decoding="async">
             <div class="bd-curtain bd-curtain-left" aria-hidden="true"></div>
             <div class="bd-curtain bd-curtain-right" aria-hidden="true"></div>
-            <div class="bd-stage-caption">
-              <strong>Sample design preview</strong>
-              <span class="mono-sm">45 printable items</span>
-            </div>
           </div>
         </div>
       </div>
@@ -252,101 +248,7 @@
       </div>
     </section>
 
-    <!-- T-SHIRT PRINT CONFIGURATOR -->
-    <section class="bd-section bd-config-band" id="configurator" aria-label="T-Shirt DTF Print Configurator">
-      <div class="bd-container">
-        <span class="bd-eyebrow" style="color:var(--bd-gold);">Interactive estimator</span>
-        <h2 class="bd-h2">Preview a T-shirt DTF print job.</h2>
-        <p class="bd-lead">Print-only pricing (blank shirt separate). Standard production is 2&ndash;3 days. Any photo you preview stays strictly on your device and is never uploaded.</p>
-
-        <div class="bd-config-grid">
-          <div class="bd-shirt-preview">
-            <img src="images/custom-t-shirt-dtf/01.jpg" alt="T-shirt colour preview" id="bdCfgImg" width="600" height="630" loading="lazy">
-            <div class="bd-print-zone" id="bdPrintZone">
-              <span class="bd-print-zone-text">YOUR TEXT HERE</span>
-            </div>
-          </div>
-
-          <div class="bd-config-panel">
-            <div>
-              <span class="bd-field-label">Shirt colour reference</span>
-              <div class="bd-swatches" id="bdCfgSwatches"></div>
-            </div>
-
-            <div class="bd-designer-grid">
-              <div>
-                <span class="bd-field-label">Print size</span>
-                <div class="bd-seg-row">
-                  <button type="button" class="bd-seg-btn is-active" data-cfg-size="a4">A4</button>
-                  <button type="button" class="bd-seg-btn" data-cfg-size="a3">A3</button>
-                </div>
-              </div>
-              <div>
-                <span class="bd-field-label">Print sides</span>
-                <div class="bd-seg-row">
-                  <button type="button" class="bd-seg-btn is-active" data-cfg-sides="front">Front only</button>
-                  <button type="button" class="bd-seg-btn" data-cfg-sides="both">Front &amp; back</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="bd-designer-grid">
-              <div>
-                <label class="bd-field-label" for="bdCfgText">Preview text</label>
-                <input id="bdCfgText" class="bd-input" value="YOUR TEXT HERE" maxlength="40">
-              </div>
-              <div>
-                <label class="bd-field-label" for="bdCfgFont">Letter style</label>
-                <select id="bdCfgFont" class="bd-select">
-                  <option value="Bricolage Grotesque, sans-serif">Bold Display</option>
-                  <option value="Instrument Sans, sans-serif">Clean Sans</option>
-                  <option value="Georgia, serif">Classic Serif</option>
-                  <option value="DM Mono, monospace">Technical Mono</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="bd-designer-grid">
-              <div>
-                <label class="bd-field-label" for="bdCfgTextColour">Text colour</label>
-                <input id="bdCfgTextColour" type="color" value="#FAF7F0" class="bd-input" style="padding:4px; height:46px;">
-              </div>
-              <div>
-                <label class="bd-field-label" for="bdCfgPhoto">Local photo preview (optional)</label>
-                <input id="bdCfgPhoto" type="file" accept="image/*" class="bd-input" style="padding:8px;">
-              </div>
-            </div>
-
-            <div class="bd-designer-grid">
-              <div>
-                <span class="bd-field-label">Quantity</span>
-                <div class="bd-stepper">
-                  <button type="button" id="bdCfgMinus" aria-label="Decrease shirt quantity">&minus;</button>
-                  <input type="number" id="bdCfgQty" value="1" min="1" aria-label="Shirt quantity">
-                  <button type="button" id="bdCfgPlus" aria-label="Increase shirt quantity">+</button>
-                </div>
-              </div>
-              <div>
-                <label class="bd-field-label" for="bdCfgDeadline">Event / needed date</label>
-                <input id="bdCfgDeadline" type="date" class="bd-input">
-              </div>
-            </div>
-
-            <div class="bd-rush-note" id="bdCfgRushNote" aria-live="polite"></div>
-
-            <div class="bd-price-bar">
-              <div>
-                <span class="mono-sm" id="bdCfgBreakdown" style="color:#CBD5E1; display:block; margin-bottom:4px;">A4 front only · ₦1,000 × 1 (print only, blank shirt separate)</span>
-                <strong class="bd-price-flip" id="bdCfgPrice">₦1,000</strong>
-              </div>
-              <button type="button" class="bd-btn bd-btn-primary" id="bdCfgAddBtn">Add shirt to cart</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HOW IT WORKS + BEFORE/AFTER SLIDER -->
+    <!-- HOW IT WORKS (4 EQUAL CARDS IN ONE ROW) -->
     <section class="bd-section" id="process" aria-label="How Ordering Works">
       <div class="bd-container">
         <span class="bd-eyebrow">Workflow</span>
@@ -357,12 +259,12 @@
           <article class="bd-step-card">
             <span class="bd-step-num">STEP 1</span>
             <h3 class="bd-card-title">Choose items</h3>
-            <p style="margin:0; font-size:0.9rem; color:var(--ink-2);">Select items, sample design options, quantities, and send the summary via WhatsApp or email.</p>
+            <p style="margin:0; font-size:0.9rem; color:var(--ink-2);">Tap any item, swipe through its designs, pick quantities, and send your selection via WhatsApp or email.</p>
           </article>
           <article class="bd-step-card">
             <span class="bd-step-num">STEP 2</span>
             <h3 class="bd-card-title">Quote &amp; proof</h3>
-            <p style="margin:0; font-size:0.9rem; color:var(--ink-2);">Attach your logo or photo in chat/email. You receive a written quote and digital proof to check spelling.</p>
+            <p style="margin:0; font-size:0.9rem; color:var(--ink-2);">Attach your logo, photo, or artwork in chat or email. You get a written quote and digital proof first.</p>
           </article>
           <article class="bd-step-card">
             <span class="bd-step-num">STEP 3</span>
@@ -375,62 +277,22 @@
             <p style="margin:0; font-size:0.9rem; color:var(--ink-2);">Actual delivery cost plus ₦500 handling, confirmed by area, size, and weight before payment.</p>
           </article>
         </div>
-
-        <div class="bd-compare-wrap">
-          <div>
-            <span class="bd-eyebrow">Preview vs Finished Item</span>
-            <h3 class="bd-h2" style="font-size:clamp(1.35rem,2.4vw,1.8rem);">Drag to compare sample layout styles.</h3>
-            <p class="bd-lead" style="font-size:0.95rem; margin-bottom:16px;">Visual comparison between two sample style directions (licensed reference photos).</p>
-            <label for="bdCompareRange" class="mono-sm" style="color:var(--muted); display:block; margin-bottom:8px;">Slide split position</label>
-            <input type="range" id="bdCompareRange" class="bd-compare-range" min="10" max="90" value="50">
-          </div>
-          <div class="bd-compare-stage" id="bdCompareStage" style="--bd-split:50%">
-            <img src="images/custom-t-shirt-dtf/02.jpg" alt="Sample light shirt style" width="640" height="400" loading="lazy">
-            <img src="images/custom-t-shirt-dtf/01.jpg" alt="Sample dark shirt print style" class="bd-compare-after" width="640" height="400" loading="lazy">
-            <div class="bd-compare-line" aria-hidden="true"></div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- PRINT METHODS & FAQ -->
-    <section class="bd-section bd-section-surface" id="methods" aria-label="Print methods and FAQ">
+    <!-- FAQ -->
+    <section class="bd-section bd-section-surface" id="faq" aria-label="Frequently Asked Questions">
       <div class="bd-container">
-        <span class="bd-eyebrow">Print methods</span>
-        <h2 class="bd-h2">Matching the method to the material.</h2>
-
-        <div class="bd-methods-grid">
-          <article class="bd-method-card">
-            <h3>DTF Transfer</h3>
-            <p>Full-colour heat-pressed prints for cotton and blend T-shirts, hoodies, and tote bags. Strong for small runs and photos.</p>
-          </article>
-          <article class="bd-method-card">
-            <h3>Sublimation</h3>
-            <p>Best for coated ceramic mugs, flasks, photo pillows, and light polyester surfaces where ink bonds smoothly.</p>
-          </article>
-          <article class="bd-method-card">
-            <h3>Screen Printing</h3>
-            <p>Ideal for large single- or two-colour runs like event shirts, campaign tees, and team kits above bulk MOQs.</p>
-          </article>
-          <article class="bd-method-card">
-            <h3>Embroidery</h3>
-            <p>Stitched logo finish for caps, polo shirts, staff aprons, and heavier corporate apparel.</p>
-          </article>
-          <article class="bd-method-card">
-            <h3>Large Format</h3>
-            <p>Roll-up banners, X-banners, flex banners, event backdrops, and wall graphics priced by unit or square foot.</p>
-          </article>
-        </div>
-
-        <h2 class="bd-h2" style="margin-top:48px;">Common questions before ordering.</h2>
+        <span class="bd-eyebrow">Questions</span>
+        <h2 class="bd-h2">Common questions before ordering.</h2>
         <div class="bd-faq-list">
           <details class="bd-faq-item">
             <summary><span>Are T-shirt prices print only or do they include the shirt?</span><span class="bd-faq-plus" aria-hidden="true">+</span></summary>
-            <div class="bd-faq-body">T-shirt DTF prices (₦1,000 A4 front, ₦2,000 A3 front, ₦2,500 A4 front/back, ₦3,500 A3 front/back) are print only. Blank shirts are separate and confirmed in your written quote.</div>
+            <div class="bd-faq-body">T-shirt DTF prices are print only: ₦1,000 A4 front only, ₦1,000 A4 back only, ₦2,000 A4 front &amp; back, ₦1,500 A3 front only, ₦1,500 A3 back only, and ₦3,000 A3 front &amp; back. Blank shirts are separate and confirmed in your written quote.</div>
           </details>
           <details class="bd-faq-item">
-            <summary><span>Are the photos on this page your past client work?</span><span class="bd-faq-plus" aria-hidden="true">+</span></summary>
-            <div class="bd-faq-body">No. They are licensed sample design images showing item types and style directions. Your order is custom-designed around your own text, photo, or logo.</div>
+            <summary><span>Do I have to fill out all the text boxes before ordering?</span><span class="bd-faq-plus" aria-hidden="true">+</span></summary>
+            <div class="bd-faq-body">No. Every text field is optional. You can simply pick your item, quantity, and preferred design, then send your own artwork or ideas straight in WhatsApp or email.</div>
           </details>
           <details class="bd-faq-item">
             <summary><span>How do I send my logo or photo?</span><span class="bd-faq-plus" aria-hidden="true">+</span></summary>

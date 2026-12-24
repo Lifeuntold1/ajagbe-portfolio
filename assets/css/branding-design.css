@@ -912,7 +912,7 @@ body:not(.motion-on) .bd-marquee-track {
 
 @media (min-width: 600px) {
   .bd-price-mini-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -1364,9 +1364,21 @@ body.motion-on .bd-price-flip.is-flipping {
    -------------------------------------------------------------------------- */
 .bd-steps-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: 1fr;
   gap: 16px;
   margin-top: 24px;
+}
+
+@media (min-width: 560px) {
+  .bd-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .bd-steps-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .bd-step-card {
@@ -1669,6 +1681,70 @@ body.motion-on .bd-gallery-main img.is-burst {
   0% { transform: scale(0.62) rotate(-4deg); opacity: 0.4; }
   65% { transform: scale(1.04) rotate(0.6deg); opacity: 1; }
   100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.bd-gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(11, 15, 25, 0.72);
+  color: #F8FAFC;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+}
+.bd-gallery-prev { left: 10px; }
+.bd-gallery-next { right: 10px; }
+
+.bd-gallery-dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: -6px;
+}
+.bd-gallery-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: var(--line-strong);
+  cursor: pointer;
+  transition: width 200ms ease, background-color 200ms ease;
+}
+.bd-gallery-dot.is-active {
+  width: 22px;
+  background: var(--accent);
+}
+
+.bd-artwork-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.bd-artwork-btn {
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bd-artwork-btn.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bd-green-soft);
 }
 
 .bd-thumb-row {

@@ -445,8 +445,7 @@ function renderFeaturedShirt() {
         ${shirt.variants.map((v) => `<div class="bd-price-mini"><small>${escapeHtml(v.label)}</small><strong>${fmtNgn(v.price_ngn)}</strong></div>`).join("")}
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <a href="#configurator" class="bd-btn bd-btn-primary bd-btn-sm">Configure print</a>
-        <button type="button" class="bd-btn bd-btn-secondary bd-btn-sm" id="bdFeatureShirtDetail">See 5 sample designs</button>
+        <button type="button" class="bd-btn bd-btn-primary bd-btn-sm" id="bdFeatureShirtDetail">See 5 printed designs</button>
       </div>
     </div>
   `;
@@ -524,9 +523,8 @@ function renderGrid() {
       <article class="bd-card-wrap is-pending" style="--card-i:${idx % 12}" data-slug="${escapeHtml(it.slug)}">
         <div class="bd-card-inner">
           <div class="bd-card-face bd-card-front">
-            <div class="bd-card-media" data-open-item="${escapeHtml(it.slug)}" role="button" tabindex="0" aria-label="Open ${escapeHtml(it.name)} details">
+            <div class="bd-card-media" data-open-item="${escapeHtml(it.slug)}" role="button" tabindex="0" aria-label="Open ${escapeHtml(it.name)} designs">
               <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" width="${img.w}" height="${img.h}" loading="lazy" decoding="async">
-              <span class="bd-sample-tag">Sample design</span>
             </div>
             <div class="bd-card-body">
               <span class="bd-card-cat">${escapeHtml(it.category)}</span>
@@ -872,20 +870,25 @@ function renderDetailSheet() {
   const body = $("bdDetailBody");
   if (body) {
     body.innerHTML = `
-      <div class="bd-gallery-main" id="bdDetailMainImgWrap" role="button" tabindex="0" aria-label="Zoom sample design image">
+      <div class="bd-gallery-main" id="bdDetailMainImgWrap" role="button" tabindex="0" aria-label="Tap for full-screen design view">
+        <button type="button" class="bd-gallery-nav bd-gallery-prev" id="bdDetailPrev" aria-label="Previous design">&lsaquo;</button>
         <img id="bdDetailMainImg" class="is-burst" src="${escapeHtml(currentImg.src)}" alt="${escapeHtml(currentImg.alt)}" width="${currentImg.w}" height="${currentImg.h}">
-        <span class="bd-sample-tag">Sample design ${state.detail.designIdx + 1} of ${imgs.length}</span>
+        <button type="button" class="bd-gallery-nav bd-gallery-next" id="bdDetailNext" aria-label="Next design">&rsaquo;</button>
+      </div>
+
+      <div class="bd-gallery-dots" aria-label="Design slide indicators">
+        ${imgs.map((_, i) => `<button type="button" class="bd-gallery-dot${i === state.detail.designIdx ? " is-active" : ""}" data-thumb-idx="${i}" aria-label="Design ${i + 1}"></button>`).join("")}
       </div>
 
       <div class="bd-thumb-row">
         ${imgs.map((im, i) => `
-          <button type="button" class="bd-thumb-btn${i === state.detail.designIdx ? " is-active" : ""}" data-thumb-idx="${i}" aria-label="Select sample design ${i + 1}">
+          <button type="button" class="bd-thumb-btn${i === state.detail.designIdx ? " is-active" : ""}" data-thumb-idx="${i}" aria-label="Select design ${i + 1}">
             <img src="${escapeHtml(im.src)}" alt="${escapeHtml(im.alt)}" width="120" height="120" loading="lazy">
           </button>`).join("")}
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <span class="mono-sm" style="color:var(--muted);">Tap image to open full lightbox. Sample stock images, not past client work.</span>
+        <span class="mono-sm" style="color:var(--muted);">Swipe or tap arrows to view all ${imgs.length} designs. Tap image for full screen.</span>
         <button type="button" class="bd-control-pill" id="bdCompareToggle" aria-pressed="${state.detail.compare}">
           ${state.detail.compare ? "Hide comparison" : "Compare designs"}
         </button>
@@ -927,26 +930,33 @@ function renderDetailSheet() {
         </div>
       </div>
 
-      <div class="bd-designer-grid">
-        <div>
-          <label class="bd-field-label" style="color:var(--muted);" for="dfOccasion">Occasion</label>
-          <input class="bd-input" id="dfOccasion" placeholder="Wedding, birthday, church, corporate...">
+      <div>
+        <span class="bd-field-label" style="color:var(--muted);">Artwork or custom text (all optional)</span>
+        <div class="bd-artwork-toggle" style="margin-bottom:10px;">
+          <button type="button" class="bd-artwork-btn is-active" data-art-mode="own">I have my own design / logo</button>
+          <button type="button" class="bd-artwork-btn" data-art-mode="text">Add text / details (optional)</button>
         </div>
-        <div>
-          <label class="bd-field-label" style="color:var(--muted);" for="dfNames">Exact names / text (check spelling)</label>
-          <input class="bd-input" id="dfNames" placeholder="Text to print">
-        </div>
-        <div>
-          <label class="bd-field-label" style="color:var(--muted);" for="dfColours">Preferred colours</label>
-          <input class="bd-input" id="dfColours" placeholder="e.g. Emerald & gold">
-        </div>
-        <div>
-          <label class="bd-field-label" style="color:var(--muted);" for="dfDeadline">Needed date</label>
-          <input class="bd-input" type="date" id="dfDeadline">
-        </div>
-        <div style="grid-column: 1 / -1;">
-          <label class="bd-field-label" style="color:var(--muted);" for="dfNotes">Notes / photo or logo note</label>
-          <textarea class="bd-textarea" id="dfNotes" placeholder="Mention sizes, finish, or note that you will attach high-res artwork in WhatsApp/email."></textarea>
+        <div class="bd-designer-grid" id="bdOptionalFields">
+          <div>
+            <label class="bd-field-label" style="color:var(--muted);" for="dfOccasion">Occasion (optional)</label>
+            <input class="bd-input" id="dfOccasion" placeholder="Wedding, birthday, church, corporate...">
+          </div>
+          <div>
+            <label class="bd-field-label" style="color:var(--muted);" for="dfNames">Names / text to print (optional)</label>
+            <input class="bd-input" id="dfNames" placeholder="Skip if sending your own design">
+          </div>
+          <div>
+            <label class="bd-field-label" style="color:var(--muted);" for="dfColours">Preferred colours (optional)</label>
+            <input class="bd-input" id="dfColours" placeholder="e.g. Emerald & gold">
+          </div>
+          <div>
+            <label class="bd-field-label" style="color:var(--muted);" for="dfDeadline">Needed date (optional)</label>
+            <input class="bd-input" type="date" id="dfDeadline">
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label class="bd-field-label" style="color:var(--muted);" for="dfNotes">Extra notes (optional)</label>
+            <textarea class="bd-textarea" id="dfNotes" placeholder="Sizes, finish, or note that you will attach artwork in WhatsApp/email."></textarea>
+          </div>
         </div>
       </div>
 
@@ -969,7 +979,46 @@ function renderDetailSheet() {
         </div>` : ""}
     `;
 
-    $("bdDetailMainImgWrap")?.addEventListener("click", (e) => openLightbox(item.slug, state.detail.designIdx, e.currentTarget));
+    $("bdDetailPrev")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      state.detail.prevDesignIdx = state.detail.designIdx;
+      state.detail.designIdx = (state.detail.designIdx - 1 + imgs.length) % imgs.length;
+      renderDetailSheet();
+    });
+    $("bdDetailNext")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      state.detail.prevDesignIdx = state.detail.designIdx;
+      state.detail.designIdx = (state.detail.designIdx + 1) % imgs.length;
+      renderDetailSheet();
+    });
+    let detailSwipeX = 0;
+    const galleryWrap = $("bdDetailMainImgWrap");
+    galleryWrap?.addEventListener("touchstart", (e) => {
+      detailSwipeX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    galleryWrap?.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - detailSwipeX;
+      if (Math.abs(dx) > 40) {
+        e.stopPropagation();
+        state.detail.prevDesignIdx = state.detail.designIdx;
+        state.detail.designIdx = dx < 0
+          ? (state.detail.designIdx + 1) % imgs.length
+          : (state.detail.designIdx - 1 + imgs.length) % imgs.length;
+        renderDetailSheet();
+      }
+    }, { passive: true });
+    galleryWrap?.addEventListener("click", (e) => {
+      if (e.target.closest(".bd-gallery-nav")) return;
+      openLightbox(item.slug, state.detail.designIdx, e.currentTarget);
+    });
+    body.querySelectorAll("[data-art-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        body.querySelectorAll("[data-art-mode]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        const optWrap = $("bdOptionalFields");
+        if (optWrap) optWrap.style.display = btn.dataset.artMode === "own" ? "none" : "grid";
+      });
+    });
+    if ($("bdOptionalFields")) $("bdOptionalFields").style.display = "none";
     $("bdCompareToggle")?.addEventListener("click", () => {
       state.detail.compare = !state.detail.compare;
       renderDetailSheet();
