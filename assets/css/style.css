@@ -2759,3 +2759,89 @@ main > section.scroll-ready.is-inview {
   flex-direction: column;
   gap: var(--space-3);
 }
+
+/* --------------------------------------------------------------------------
+   MOTION CONTRACT POLISH (MOTION-INSTRUCTION.md Section 3)
+   Shared easing, press feedback, card lifts, tab & quote table motion.
+   -------------------------------------------------------------------------- */
+:root {
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-soft: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.btn:active,
+.stack-tab-btn:active,
+.carousel-arrow-btn:active,
+.theme-toggle-btn:active,
+.menu-toggle-btn:active {
+  transform: scale(0.96);
+  transition-duration: 120ms;
+}
+
+.bento-card,
+.offer-card,
+.process-stage-card,
+.works-card,
+.project-card {
+  transition: transform 320ms var(--ease-enter), border-color 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-card:hover,
+  .offer-card:hover,
+  .process-stage-card:hover,
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+
+  .project-card:hover img,
+  .works-card:hover img {
+    transform: scale(1.03);
+    transition: transform 480ms var(--ease-enter);
+  }
+}
+
+.services-quote-table tbody tr {
+  transition: background-color 180ms ease;
+}
+
+.services-quote-table tbody tr:hover {
+  background-color: var(--surface);
+}
+
+.stack-tab-btn {
+  transition: transform 140ms var(--ease-enter), background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+.stack-tool-card {
+  transition: opacity 220ms var(--ease-enter), transform 220ms var(--ease-enter), border-color 200ms ease;
+}
+
+.stack-tool-card:not(.is-hidden) {
+  animation: portfolioPanelIn 220ms var(--ease-enter) both;
+}
+
+@keyframes portfolioPanelIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-card,
+  .offer-card,
+  .process-stage-card,
+  .works-card,
+  .project-card,
+  .stack-tool-card {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
