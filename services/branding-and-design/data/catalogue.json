@@ -260,19 +260,43 @@
       ],
       "variants": [
         {
-          "label": "Print only, A4 front, blank separate",
+          "label": "A4 print, front only (blank separate)",
           "price_ngn": 2500,
           "price_unit": "per hoodie, print only",
           "moq": 1
         },
         {
-          "label": "Print only, A3 front, blank separate",
+          "label": "A4 print, back only (blank separate)",
+          "price_ngn": 2500,
+          "price_unit": "per hoodie, print only",
+          "moq": 1
+        },
+        {
+          "label": "A4 print, front and back (blank separate)",
+          "price_ngn": 4500,
+          "price_unit": "per hoodie, print only",
+          "moq": 1
+        },
+        {
+          "label": "A3 print, front only (blank separate)",
           "price_ngn": 3500,
           "price_unit": "per hoodie, print only",
           "moq": 1
         },
         {
-          "label": "Blank plus print, from",
+          "label": "A3 print, back only (blank separate)",
+          "price_ngn": 3500,
+          "price_unit": "per hoodie, print only",
+          "moq": 1
+        },
+        {
+          "label": "A3 print, front and back (blank separate)",
+          "price_ngn": 6000,
+          "price_unit": "per hoodie, print only",
+          "moq": 1
+        },
+        {
+          "label": "Blank hoodie + print (from)",
           "price_ngn": 20500,
           "price_unit": "per hoodie, blank included",
           "moq": 1
@@ -418,9 +442,15 @@
       ],
       "variants": [
         {
-          "label": "Cap, blank and print, from",
+          "label": "Cap, front print / embroidery",
           "price_ngn": 4900,
           "price_unit": "per cap",
+          "moq": 10
+        },
+        {
+          "label": "Cap, front + side branding",
+          "price_ngn": 5900,
+          "price_unit": "per cap (from)",
           "moq": 10
         }
       ],
@@ -544,8 +574,9 @@
       ],
       "description": "Branded jotter for weddings, church programmes, school, training and corporate gifts.",
       "sizes": [
-        "A5",
-        "A4 (quoted)"
+        "A6 (pocket)",
+        "A5 (standard)",
+        "A4 (large)"
       ],
       "materials": [
         "Paper cover, lined inner pages (confirm page count)"
@@ -555,13 +586,25 @@
       ],
       "variants": [
         {
-          "label": "A5 jotter",
+          "label": "A6 jotter (pocket size)",
+          "price_ngn": 1400,
+          "price_unit": "per jotter (from)",
+          "moq": 50
+        },
+        {
+          "label": "A5 jotter (standard)",
           "price_ngn": 1900,
           "price_unit": "per jotter",
           "moq": 50
+        },
+        {
+          "label": "A4 jotter (large notebook)",
+          "price_ngn": 2900,
+          "price_unit": "per jotter (from)",
+          "moq": 50
         }
       ],
-      "starting_price_ngn": 1900,
+      "starting_price_ngn": 1400,
       "moq": 50,
       "production_time": "5-7 working days",
       "delivery": {
@@ -1664,15 +1707,27 @@
       ],
       "variants": [
         {
-          "label": "A5 flyer, one side, 100 copies",
+          "label": "A5 flyer, front only (100 copies)",
           "price_ngn": 20000,
           "price_unit": "per 100 copies",
           "moq": 100
         },
         {
-          "label": "A4 flyer, one side, 100 copies",
+          "label": "A5 flyer, front and back (100 copies)",
+          "price_ngn": 28000,
+          "price_unit": "per 100 copies (from)",
+          "moq": 100
+        },
+        {
+          "label": "A4 flyer, front only (100 copies)",
           "price_ngn": 30000,
           "price_unit": "per 100 copies",
+          "moq": 100
+        },
+        {
+          "label": "A4 flyer, front and back (100 copies)",
+          "price_ngn": 42000,
+          "price_unit": "per 100 copies (from)",
           "moq": 100
         }
       ],
@@ -2146,7 +2201,9 @@
       ],
       "description": "Printed souvenir bag for wedding, birthday, church, memorial and graduation gifts.",
       "sizes": [
-        "Confirm size on quote"
+        "A5 (small)",
+        "A4 (medium)",
+        "A3 (large)"
       ],
       "materials": [
         "Non-woven / fabric (confirm)"
@@ -2156,13 +2213,25 @@
       ],
       "variants": [
         {
-          "label": "Souvenir bag, from",
+          "label": "Small souvenir bag (A5)",
+          "price_ngn": 1400,
+          "price_unit": "per bag (from)",
+          "moq": 100
+        },
+        {
+          "label": "Medium souvenir bag (A4)",
           "price_ngn": 1800,
-          "price_unit": "per bag",
+          "price_unit": "per bag (from)",
+          "moq": 100
+        },
+        {
+          "label": "Large souvenir bag (A3)",
+          "price_ngn": 2400,
+          "price_unit": "per bag (from)",
           "moq": 100
         }
       ],
-      "starting_price_ngn": 1800,
+      "starting_price_ngn": 1400,
       "moq": 100,
       "production_time": "5-7 working days",
       "delivery": {
@@ -2281,8 +2350,9 @@
       ],
       "description": "Branded paper bag for retail, gifts and events.",
       "sizes": [
-        "Small (quoted)",
-        "A4 size"
+        "A5 (small)",
+        "A4 (standard)",
+        "A3 (large)"
       ],
       "materials": [
         "Paper board (weight confirmed)"
@@ -2292,13 +2362,25 @@
       ],
       "variants": [
         {
-          "label": "A4 paper bag",
+          "label": "A5 paper bag (small)",
+          "price_ngn": 1500,
+          "price_unit": "per bag (from)",
+          "moq": 100
+        },
+        {
+          "label": "A4 paper bag (standard)",
           "price_ngn": 2000,
           "price_unit": "per bag",
           "moq": 100
+        },
+        {
+          "label": "A3 paper bag (large)",
+          "price_ngn": 2800,
+          "price_unit": "per bag (from)",
+          "moq": 100
         }
       ],
-      "starting_price_ngn": 2000,
+      "starting_price_ngn": 1500,
       "moq": 100,
       "production_time": "5-7 working days",
       "delivery": {
@@ -2550,7 +2632,8 @@
       ],
       "description": "Printed programme for wedding, church, memorial, graduation and school events.",
       "sizes": [
-        "A5 / A4 folded (confirm)"
+        "A5",
+        "A4"
       ],
       "materials": [
         "Art paper; premium stock by variant"
@@ -2560,13 +2643,13 @@
       ],
       "variants": [
         {
-          "label": "Standard programme",
+          "label": "A5 programme, folded (standard)",
           "price_ngn": 1000,
           "price_unit": "per copy",
           "moq": 50
         },
         {
-          "label": "Premium programme",
+          "label": "A4 programme, glossy booklet",
           "price_ngn": 1850,
           "price_unit": "per copy",
           "moq": 50
@@ -4366,7 +4449,8 @@
       ],
       "description": "Branded diary for corporate, church and school gifts.",
       "sizes": [
-        "A5 (confirm)"
+        "A5",
+        "A4"
       ],
       "materials": [
         "Hard/soft cover diary (confirm)"
@@ -4376,14 +4460,20 @@
       ],
       "variants": [
         {
-          "label": "Diary, from",
+          "label": "A5 diary, standard (from)",
           "price_ngn": 7000,
           "price_unit": "per diary",
           "moq": 20
         },
         {
-          "label": "Premium diary, from",
+          "label": "A5 diary, leatherette foil (from)",
           "price_ngn": 8300,
+          "price_unit": "per diary",
+          "moq": 20
+        },
+        {
+          "label": "A4 diary, executive hardcover (from)",
+          "price_ngn": 11500,
           "price_unit": "per diary",
           "moq": 20
         }
@@ -4657,9 +4747,15 @@
       ],
       "variants": [
         {
-          "label": "Tote bag, blank and print",
+          "label": "Tote bag, one side print",
           "price_ngn": 4500,
           "price_unit": "per bag",
+          "moq": 10
+        },
+        {
+          "label": "Tote bag, front and back print",
+          "price_ngn": 5500,
+          "price_unit": "per bag (from)",
           "moq": 10
         }
       ],
