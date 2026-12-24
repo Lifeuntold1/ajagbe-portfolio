@@ -17,7 +17,7 @@ const BUNDLES = [
     title: "Wedding souvenir set",
     summary: "Coordinated keepsakes for reception tables, guests, and bridal teams.",
     image: "images/souvenir-bag/01.jpg",
-    slugs: ["souvenir-bag", "jotter-notebook", "branded-pen", "hand-fan", "thank-you-card"],
+    slugs: ["souvenir-bag", "jotter-notebook", "branded-pen", "hand-fan", "thank-you-card", "invitation-card", "table-card", "gift-box", "ceramic-mug", "custom-t-shirt-dtf"],
   },
   {
     id: "birthday",
@@ -25,7 +25,7 @@ const BUNDLES = [
     title: "Birthday print pack",
     summary: "Wearables, backdrops, and table pieces built around one theme and colour.",
     image: "images/custom-t-shirt-dtf/01.jpg",
-    slugs: ["custom-t-shirt-dtf", "photo-frame", "cake-topper", "invitation-card", "event-backdrop"],
+    slugs: ["custom-t-shirt-dtf", "photo-frame", "cake-topper", "invitation-card", "event-backdrop", "branded-cap", "souvenir-bag", "thank-you-card", "keyholder"],
   },
   {
     id: "church",
@@ -33,7 +33,7 @@ const BUNDLES = [
     title: "Church & fellowship pack",
     summary: "Durable shirts, programmes, banners, and gift packs for conferences and anniversaries.",
     image: "images/event-programme/01.jpg",
-    slugs: ["custom-t-shirt-dtf", "event-programme", "flex-banner", "wristband", "branded-towel"],
+    slugs: ["custom-t-shirt-dtf", "event-programme", "flex-banner", "wristband", "branded-towel", "jotter-notebook", "branded-pen", "souvenir-bag", "roll-up-banner"],
   },
   {
     id: "school",
@@ -41,7 +41,7 @@ const BUNDLES = [
     title: "School & campus pack",
     summary: "Uniform branding, ID sets, jotters, and awards ready for sessions and events.",
     image: "images/id-card-lanyard/01.jpg",
-    slugs: ["id-card-lanyard", "jotter-notebook", "branded-pen", "award-plaque", "custom-t-shirt-dtf"],
+    slugs: ["id-card-lanyard", "jotter-notebook", "branded-pen", "award-plaque", "custom-t-shirt-dtf", "badge", "branded-cap", "tote-bag", "water-bottle"],
   },
   {
     id: "business",
@@ -49,7 +49,7 @@ const BUNDLES = [
     title: "Corporate & brand pack",
     summary: "Client-ready stationery, roll-up displays, drinkware, and staff apparel.",
     image: "images/roll-up-banner/01.jpg",
-    slugs: ["roll-up-banner", "branded-paper-bag", "branded-cap", "ceramic-mug", "flyer"],
+    slugs: ["roll-up-banner", "branded-paper-bag", "branded-cap", "ceramic-mug", "flyer", "branded-pen", "diary", "id-card-lanyard", "steel-flask", "gift-box"],
   },
   {
     id: "memorial",
@@ -57,7 +57,7 @@ const BUNDLES = [
     title: "Memorial & celebration of life",
     summary: "Respectful programmes, framed portraits, hand fans, and keepsake shirts.",
     image: "images/photo-frame/01.jpg",
-    slugs: ["event-programme", "photo-frame", "hand-fan", "custom-t-shirt-dtf", "flex-banner"],
+    slugs: ["event-programme", "photo-frame", "hand-fan", "custom-t-shirt-dtf", "flex-banner", "souvenir-bag", "thank-you-card", "branded-towel", "jotter-notebook"],
   },
   {
     id: "graduation",
@@ -65,7 +65,7 @@ const BUNDLES = [
     title: "Graduation & convocation",
     summary: "Shirts, hoodies, framed portraits, mugs, and plaques to mark the milestone.",
     image: "images/custom-hoodie/01.jpg",
-    slugs: ["custom-hoodie", "custom-t-shirt-dtf", "award-plaque", "photo-frame", "ceramic-mug"],
+    slugs: ["custom-hoodie", "custom-t-shirt-dtf", "award-plaque", "photo-frame", "ceramic-mug", "jotter-notebook", "branded-cap", "keyholder", "gift-box"],
   },
 ];
 
@@ -108,7 +108,7 @@ const state = {
   itemMap: new Map(),
   altMap: new Map(),
   filtered: [],
-  showAll: false,
+  showAll: true,
   search: "",
   category: "All",
   occasion: "all",
@@ -390,7 +390,6 @@ function renderBundlePanel(animate = false) {
       <img src="${escapeHtml(bundle.image)}" alt="Sample design preview for ${escapeHtml(bundle.title)}" width="640" height="480" loading="lazy" decoding="async">
     </div>
     <div>
-      <span class="bd-eyebrow">Sample matching set</span>
       <h3 class="bd-h2" style="font-size: clamp(1.35rem, 2.5vw, 1.85rem);">${escapeHtml(bundle.title)}</h3>
       <p class="bd-lead" style="font-size: 0.96rem;">${escapeHtml(bundle.summary)}</p>
       <ul class="bd-bundle-list">

@@ -247,15 +247,15 @@ body.motion-on .bd-cart-count.is-pop {
 .bd-hero {
   position: relative;
   overflow: hidden;
-  padding-top: 84px;
-  padding-bottom: 40px;
+  padding-top: 108px;
+  padding-bottom: 52px;
   border-bottom: 1px solid var(--line);
 }
 
 @media (min-width: 900px) {
   .bd-hero {
-    padding-top: 112px;
-    padding-bottom: 72px;
+    padding-top: 128px;
+    padding-bottom: 68px;
   }
 }
 
