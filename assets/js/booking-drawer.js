@@ -141,16 +141,6 @@ function injectDrawerDOM() {
 
   document.body.append(scrim, drawer);
 
-  // Add subtle desktop floating "Book a Service" pill (except on branding page which has Cart)
-  if (!window.location.pathname.includes("branding-and-design")) {
-    const floatBtn = document.createElement("button");
-    floatBtn.type = "button";
-    floatBtn.className = "mp-floating-book";
-    floatBtn.textContent = "Book a service";
-    floatBtn.addEventListener("click", () => openBooking("web-apps", floatBtn));
-    document.body.appendChild(floatBtn);
-  }
-
   scrim.addEventListener("click", closeBooking);
   drawer.querySelector("#mpDrawerClose")?.addEventListener("click", closeBooking);
   document.addEventListener("keydown", (e) => {

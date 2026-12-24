@@ -2323,11 +2323,11 @@ img, svg {
   mix-blend-mode: normal;
 }
 
-/* Scroll-Triggered Section Entrance (Unmistakable Scroll Motion on Every Page) */
+/* Scroll-Triggered Section Entrance (Smooth transform rise, never fades content out) */
 main > section.scroll-ready {
-  opacity: 0.14;
-  transform: translateY(36px) scale(0.985);
-  transition: opacity 560ms var(--ease-out), transform 620ms var(--ease-out);
+  opacity: 1;
+  transform: translateY(28px) scale(0.99);
+  transition: transform 620ms var(--ease-out);
 }
 
 main > section.scroll-ready.is-inview {

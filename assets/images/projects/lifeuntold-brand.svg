@@ -27,5 +27,5 @@
   <!-- Bottom Telemetry -->
   <line x1="50" y1="420" x2="750" y2="420" stroke="#222222" stroke-width="1"/>
   <text x="50" y="445" font-family="'JetBrains Mono', monospace" font-size="10" fill="#888888">ARCHITECTURE: BRAND IDENTITY</text>
-  <text x="750" y="445" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10" fill="#888888">ACTIVE: 2017 &ndash; PRESENT</text>
+  <text x="750" y="445" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10" fill="#888888">ACTIVE: 2017 – PRESENT</text>
 </svg>

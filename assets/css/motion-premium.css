@@ -100,30 +100,48 @@
   }
 }
 
+/* Comfortable 44px WCAG tap targets on main navigation */
+.nav-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
 /* --------------------------------------------------------------------------
-   2. KINETIC SCROLL REVEALS & PARALLAX
+   2. KINETIC SCROLL REVEALS & PARALLAX (Never leaves sections hidden at 0)
    -------------------------------------------------------------------------- */
 main > section.mp-reveal {
-  opacity: 0;
-  transform: translate3d(0, 44px, 0) scale(0.978);
-  transition: opacity 720ms var(--mp-ease), transform 780ms var(--mp-ease);
+  opacity: 1;
+  transform: translate3d(0, 26px, 0) scale(0.99);
+  transition: transform 680ms var(--mp-ease);
 }
 
 main > section.mp-reveal.mp-inview {
-  opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
 }
 
 .mp-card-stagger {
-  opacity: 0;
-  transform: translate3d(0, 34px, 0) scale(0.95);
-  transition: opacity 580ms var(--mp-ease), transform 640ms var(--mp-spring);
-  transition-delay: calc(var(--mp-i, 0) * 65ms);
+  opacity: 1;
+  transform: translate3d(0, 22px, 0) scale(0.975);
+  transition: transform 580ms var(--mp-spring), border-color 200ms ease, box-shadow 260ms var(--mp-ease);
+  transition-delay: calc(var(--mp-i, 0) * 55ms);
 }
 
 .mp-card-stagger.mp-inview {
-  opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Tighter mobile hero framing */
+@media (max-width: 767px) {
+  .hero-section {
+    padding-top: 86px !important;
+    padding-bottom: 32px !important;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem !important;
+    padding: 5px 10px !important;
+    white-space: nowrap;
+  }
 }
 
 /* Crisp pointer-reactive hairline border lift (zero blurry glow) */
