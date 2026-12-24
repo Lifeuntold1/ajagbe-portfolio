@@ -91,15 +91,17 @@ const HERO_TILES = [
 
 const MARQUEE_SLUGS = [
   "custom-t-shirt-dtf",
+  "custom-hoodie",
+  "jotter-notebook",
+  "roll-up-banner",
   "souvenir-bag",
   "ceramic-mug",
-  "jotter-notebook",
-  "photo-frame",
   "branded-cap",
-  "roll-up-banner",
-  "custom-hoodie",
-  "branded-paper-bag",
   "gift-box",
+  "photo-frame",
+  "award-plaque",
+  "steel-flask",
+  "paper-bag",
 ];
 
 const state = {
@@ -501,7 +503,7 @@ function renderGrid() {
 
   const visible = state.showAll ? state.filtered : state.filtered.slice(0, 12);
   if (meta) {
-    meta.textContent = `Showing ${visible.length} of ${state.filtered.length} items (sample design images)`;
+    meta.textContent = `${state.filtered.length} items`;
   }
 
   if (state.filtered.length === 0) {
@@ -514,10 +516,9 @@ function renderGrid() {
   empty?.setAttribute("hidden", "");
   grid.innerHTML = visible.map((it, idx) => {
     const img = getItemImages(it.slug)[0];
-    const unit = it.variants?.[0]?.price_unit || "per unit";
     const priceText = it.quote_only
       ? "Quote only"
-      : `From ${fmtNgn(it.starting_price_ngn)} ${escapeHtml(unit)}`;
+      : `${fmtNgn(it.starting_price_ngn)}${it.blank === "separate" ? " (print only)" : ""}`;
     return `
       <article class="bd-card-wrap is-pending" style="--card-i:${idx % 12}" data-slug="${escapeHtml(it.slug)}">
         <div class="bd-card-inner">
@@ -526,13 +527,12 @@ function renderGrid() {
               <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" width="${img.w}" height="${img.h}" loading="lazy" decoding="async">
             </div>
             <div class="bd-card-body">
-              <span class="bd-card-cat">${escapeHtml(it.category)}</span>
               <h3 class="bd-card-title">${escapeHtml(it.name)}</h3>
               <div class="bd-card-price">${priceText}</div>
-              <p class="bd-card-note">MOQ: ${it.moq || 1} &middot; ${escapeHtml(it.production_time || "Confirmed in quote")}${it.blank === "separate" ? " &middot; Blank separate" : ""}</p>
+              <p class="bd-card-note">MOQ ${it.moq || 1} &middot; ${getItemImages(it.slug).length} designs</p>
               <div class="bd-card-actions">
-                <button type="button" class="bd-btn bd-btn-primary bd-btn-sm" data-quick-add="${escapeHtml(it.slug)}">Quick Add</button>
-                <button type="button" class="bd-btn bd-btn-secondary bd-btn-sm" data-open-item="${escapeHtml(it.slug)}">Options</button>
+                <button type="button" class="bd-btn bd-btn-primary bd-btn-sm" data-quick-add="${escapeHtml(it.slug)}">Add</button>
+                <button type="button" class="bd-btn bd-btn-secondary bd-btn-sm" data-open-item="${escapeHtml(it.slug)}">View</button>
                 <button type="button" class="bd-btn bd-btn-secondary bd-btn-sm" data-flip-card>Specs</button>
               </div>
             </div>
