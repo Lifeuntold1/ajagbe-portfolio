@@ -1,0 +1,506 @@
+/* ==========================================================================
+   PORTFOLIO PREMIUM MOTION & GUIDED BOOKING DRAWER
+   GPU-composited (transform, opacity, clip-path). Zero gradients.
+   Respects prefers-reduced-motion. Zero layout shift.
+   ========================================================================== */
+
+:root {
+  --mp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mp-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --mp-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* --------------------------------------------------------------------------
+   1. HERO OPENING CHOREOGRAPHY (Mask Rise + Portrait Aperture Unveil)
+   -------------------------------------------------------------------------- */
+@keyframes mpMaskRise {
+  0% {
+    opacity: 0;
+    transform: translateY(38px) scale(0.97);
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+@keyframes mpPortraitAperture {
+  0% {
+    clip-path: inset(12% 18% 12% 18% round 24px);
+    transform: scale(1.1);
+    opacity: 0.4;
+  }
+  100% {
+    clip-path: inset(0% 0% 0% 0% round 20px);
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes mpStageFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes mpOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mpPopIn {
+  0% { opacity: 0; transform: scale(0.86) translateY(18px); }
+  65% { opacity: 1; transform: scale(1.02) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.hero-section .hero-title,
+.page-hero .page-hero-title {
+  animation: mpMaskRise 780ms var(--mp-ease) both;
+}
+
+.hero-section .hero-lead,
+.page-hero .page-hero-lead {
+  animation: mpMaskRise 760ms var(--mp-ease) 120ms both;
+}
+
+.hero-section .hero-cta-group {
+  animation: mpPopIn 680ms var(--mp-spring) 240ms both;
+}
+
+.hero-portrait-stage {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 280ms var(--mp-ease);
+  will-change: transform;
+}
+
+.hero-portrait-stage img {
+  animation: mpPortraitAperture 950ms var(--mp-ease) 140ms both;
+}
+
+.mp-hero-orbit {
+  position: absolute;
+  inset: -14px;
+  border: 1px dashed var(--accent);
+  border-radius: 26px;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(0, var(--mp-parallax-y, 0px), 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-section .hero-portrait-stage {
+    animation: mpStageFloat 6.5s ease-in-out infinite;
+  }
+  .hero-section .hero-portrait-stage:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. KINETIC SCROLL REVEALS & PARALLAX
+   -------------------------------------------------------------------------- */
+main > section.mp-reveal {
+  opacity: 0;
+  transform: translate3d(0, 44px, 0) scale(0.978);
+  transition: opacity 720ms var(--mp-ease), transform 780ms var(--mp-ease);
+}
+
+main > section.mp-reveal.mp-inview {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.mp-card-stagger {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0) scale(0.95);
+  transition: opacity 580ms var(--mp-ease), transform 640ms var(--mp-spring);
+  transition-delay: calc(var(--mp-i, 0) * 65ms);
+}
+
+.mp-card-stagger.mp-inview {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Crisp pointer-reactive hairline border lift (zero blurry glow) */
+.bento-card,
+.offer-card,
+.works-card,
+.project-card,
+.process-stage-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 280ms var(--mp-ease), border-color 200ms ease, box-shadow 260ms var(--mp-ease);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-card:hover,
+  .offer-card:hover,
+  .works-card:hover,
+  .project-card:hover,
+  .process-stage-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  }
+}
+
+.btn {
+  transition: transform 160ms var(--mp-spring), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  will-change: transform;
+}
+
+.btn:active {
+  transform: scale(0.95) !important;
+}
+
+/* Floating Service Booking Quick Trigger on cards */
+.mp-book-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--mp-spring);
+}
+
+.mp-book-link:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: translateY(-2px);
+}
+
+.mp-book-link:active {
+  transform: scale(0.95);
+}
+
+/* --------------------------------------------------------------------------
+   3. ZERO-TYPING GUIDED SERVICE BOOKING DRAWER
+   -------------------------------------------------------------------------- */
+.mp-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 11, 19, 0.76);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms var(--mp-ease);
+}
+
+.mp-scrim.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mp-drawer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 92vh;
+  z-index: 210;
+  background: var(--bg);
+  color: var(--ink);
+  border-top: 1px solid var(--line-strong);
+  border-radius: 24px 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(0, 108%, 0);
+  visibility: hidden;
+  transition: transform 460ms var(--mp-ease), visibility 0s linear 460ms;
+}
+
+@media (min-width: 780px) {
+  .mp-drawer {
+    left: 50%;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    width: min(740px, calc(100% - 40px));
+    max-height: 88vh;
+    border-radius: 24px;
+    border: 1px solid var(--accent);
+    transform: translate(-50%, -44%) scale(0.94);
+    opacity: 0;
+    transition: transform 420ms var(--mp-spring), opacity 240ms ease, visibility 0s linear 420ms;
+  }
+
+  .mp-drawer.is-open {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.mp-drawer.is-open {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+@media (max-width: 779px) {
+  .mp-drawer.is-open {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mp-drawer-head {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mp-drawer-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.mp-drawer-close {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.mp-progress-track {
+  height: 4px;
+  background: var(--surface);
+  width: 100%;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.mp-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 25%;
+  transition: width 360ms var(--mp-ease);
+}
+
+.mp-drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 22px;
+  display: grid;
+  gap: 18px;
+}
+
+.mp-step-panel {
+  animation: mpPopIn 360ms var(--mp-spring) both;
+}
+
+.mp-step-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  margin: 0 0 6px;
+}
+
+.mp-step-sub {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.mp-choice-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  .mp-choice-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.mp-choice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: transform 160ms var(--mp-spring), border-color 160ms ease, background-color 160ms ease;
+}
+
+.mp-choice-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.mp-choice-card:active {
+  transform: scale(0.97);
+}
+
+.mp-choice-card.is-selected {
+  border-color: var(--accent);
+  background: rgba(16, 185, 129, 0.14);
+}
+
+[data-theme="paper"] .mp-choice-card.is-selected,
+[data-theme="light"] .mp-choice-card.is-selected {
+  background: #E2EEE6;
+}
+
+.mp-choice-card strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.mp-choice-card span {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.mp-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mp-opt-chip {
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 140ms var(--mp-spring), border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.mp-opt-chip:active {
+  transform: scale(0.95);
+}
+
+.mp-opt-chip.is-selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.mp-brief-pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--input-bg);
+  color: var(--ink-2);
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.mp-drawer-foot {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.mp-send-row {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  .mp-send-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.mp-floating-book {
+  position: fixed;
+  left: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--bg-2);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+  transition: transform 180ms var(--mp-spring), background-color 180ms ease, color 180ms ease;
+}
+
+.mp-floating-book:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: translateY(-3px);
+}
+
+.mp-floating-book:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+  .mp-floating-book {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section .hero-title,
+  .hero-section .hero-lead,
+  .hero-section .hero-cta-group,
+  .hero-portrait-stage,
+  .hero-portrait-stage img,
+  .page-hero .page-hero-title,
+  .page-hero .page-hero-lead,
+  .mp-step-panel,
+  main > section.mp-reveal,
+  .mp-card-stagger {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
