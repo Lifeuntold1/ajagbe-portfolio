@@ -94,11 +94,17 @@ function renderModal() {
   if (title) title.textContent = item.title;
 
   const safeIdx = shots.length ? state.slideIdx % shots.length : 0;
-  if (img && shots[safeIdx]) {
-    img.src = shots[safeIdx];
-    img.alt = `${item.title} — ${GALLERY_LABELS[safeIdx] || "Preview"}`;
+  const activeSrc = shots[safeIdx] || "";
+  const viewLabel = activeSrc.includes("-mobile") || activeSrc.endsWith("/03.jpg")
+    ? "Mobile View"
+    : activeSrc.endsWith("/02.jpg")
+      ? "Inside View"
+      : "Desktop View";
+  if (img && activeSrc) {
+    img.src = activeSrc;
+    img.alt = `${item.title} — ${viewLabel}`;
   }
-  if (label) label.textContent = GALLERY_LABELS[safeIdx] || "Preview";
+  if (label) label.textContent = viewLabel;
 
   const showNav = shots.length > 1;
   $("pgPrev")?.toggleAttribute("hidden", !showNav);
