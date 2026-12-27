@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-27",
-  "total": 45,
+  "total": 46,
   "items": [
     {
       "id": "nexus",
@@ -33,15 +33,14 @@
       "statusLabel": "Live Production",
       "category": "EdTech & Physics",
       "featured": true,
-      "summary": "Offline-first WAEC & JAMB science preparation platform built for Nigerian students.",
-      "problem": "Students preparing for WAEC and JAMB science exams struggle with expensive data costs and scattered, low-quality study materials.",
-      "solution": "Designed and built an offline-first science exam preparation platform and Android release channel delivering structured practice cleanly on everyday phones.",
+      "summary": "Offline-first WAEC & JAMB science preparation platform with signed Android APK releases.",
+      "problem": "Nigerian students preparing for WAEC and JAMB science exams struggle with expensive data costs and scattered, low-quality study materials.",
+      "solution": "Built an offline-first science preparation platform at imologos.name.ng paired with public signed Android APK releases (zero source code exposed) for reliable phone study.",
       "role": "Product & Full-Stack Lead",
       "tools": [
-        "Web App",
         "Offline-First",
         "Android APK",
-        "EdTech"
+        "WAEC & JAMB"
       ],
       "liveUrl": "https://imologos.name.ng",
       "bookService": "web-apps",
@@ -55,15 +54,15 @@
       "statusLabel": "Live Production",
       "category": "Web Apps",
       "featured": true,
-      "summary": "Corporate engineering platform for turnkey power plants, substations, and industrial piping in Nigeria.",
-      "problem": "An industrial energy contractor needed a credible, structured web presence that clearly explains its engineering capabilities to corporate and government buyers.",
-      "solution": "Built a clean, fast production website showcasing power projects, safety standards, industrial services, and direct contract inquiry channels.",
+      "summary": "Official production web platform for turnkey power plants, substations, and industrial piping.",
+      "problem": "Lawrence Energy Services Limited needed a credible engineering platform that presents its power infrastructure work clearly and routes commercial inquiries directly.",
+      "solution": "Built a React 18, Vite 6, and Tailwind CSS production platform with project portfolios, technical specs, commercial inquiry/quote/consultation forms, and WhatsApp routing.",
       "role": "Web Engineer & Copywriter",
       "tools": [
-        "Modern Web",
-        "Responsive UI",
-        "SEO",
-        "Energy Sector"
+        "React 18",
+        "Vite 6",
+        "Tailwind CSS",
+        "Forms"
       ],
       "liveUrl": "https://lesl-energy-website.vercel.app",
       "bookService": "wordpress",
@@ -77,14 +76,15 @@
       "statusLabel": "Deployed Demo",
       "category": "Web Apps",
       "featured": true,
-      "summary": "Next.js App Router + TypeScript + Tailwind CSS 4 rebuild of trust infrastructure for African commerce.",
-      "problem": "Online buyers and sellers across Africa hesitate to transact without clear trust flows and crisp, high-speed product presentation.",
-      "solution": "Rebuilt the storefront and platform experience using Next.js App Router, TypeScript, and Tailwind CSS 4 with structured messaging and mobile-first layouts.",
+      "summary": "21-route Next.js 16 + TypeScript rebuild featuring interactive escrow flows and a Naira fee calculator.",
+      "problem": "Digital commerce buyers and sellers in Africa need clear trust workflows, transparent fees, and instant milestone visibility before releasing payments.",
+      "solution": "Engineered a 21-route Next.js 16 App Router, TypeScript, Tailwind CSS 4, Lenis, and Zod rebuild with a live protected escrow showcase, Naira fee calculator, milestone tracker, split allocator, and webhook verifier.",
       "role": "Frontend Engineer",
       "tools": [
-        "Next.js",
+        "Next.js 16",
         "TypeScript",
-        "Tailwind CSS 4"
+        "Tailwind CSS 4",
+        "Zod"
       ],
       "liveUrl": "https://dealeva-rebuild.vercel.app",
       "bookService": "web-apps",
@@ -141,18 +141,19 @@
     },
     {
       "id": "stephen-mercy",
-      "title": "Stephen Mercy Portfolio",
+      "title": "Stephen Mercy Damilola Portfolio",
       "status": "live",
       "statusLabel": "Live Client Site",
       "category": "Web Apps",
       "featured": false,
-      "summary": "Clean personal portfolio website deployed for a client with responsive layout and clear inquiry routes.",
-      "problem": "Needed a professional online home to present skills and work samples neatly across phones and laptops.",
-      "solution": "Designed, coded, and deployed a focused portfolio site with clean typography and direct contact actions.",
+      "summary": "Zero-framework Astro portfolio for a Social Media Manager & Personal Brand Strategist.",
+      "problem": "Needed an ultra-lightweight portfolio showcasing brand strategy work without heavy scripts slowing mobile visitors down.",
+      "solution": "Built a static Astro site with self-hosted subset WOFF2 fonts (52 KB total), WebP display images, on-demand lightbox masters, and just 5.5 KB gzipped CSS.",
       "role": "Web Developer",
       "tools": [
-        "Responsive Web",
-        "UI Design",
+        "Astro",
+        "WebP",
+        "Self-Hosted Fonts",
         "Vercel"
       ],
       "liveUrl": "https://stephen-mercy-portfolio.vercel.app",
@@ -167,16 +168,37 @@
       "statusLabel": "Live Client Site",
       "category": "Web Apps",
       "featured": false,
-      "summary": "Personal showcase website built for clear positioning, fast load speed, and mobile readability.",
-      "problem": "Needed a dedicated portfolio link to share cleanly with employers and collaborators.",
-      "solution": "Built and deployed a responsive personal brand site highlighting profile, background, and direct reach-out channels.",
+      "summary": "Editorial Next.js 14 portfolio built for a Content Strategist and Writer.",
+      "problem": "A content strategist needed a refined single-page portfolio that puts writing clarity and authority front and center.",
+      "solution": "Designed and built a high-contrast editorial Next.js 14 showcase using deep navy and gold typography with direct client inquiry routes.",
+      "role": "Web Developer",
+      "tools": [
+        "Next.js 14",
+        "Editorial UI",
+        "Responsive",
+        "Vercel"
+      ],
+      "liveUrl": "https://faith-njoku-portfolio.vercel.app",
+      "bookService": "wordpress",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "stephen-marvelous",
+      "title": "Stephen Marvelous Portfolio",
+      "status": "live",
+      "statusLabel": "Client Portfolio",
+      "category": "Web Apps",
+      "featured": false,
+      "summary": "Custom personal portfolio website built and maintained for a client (private repository).",
+      "problem": "Needed a clean, dedicated personal website to showcase work and connect directly with clients and collaborators.",
+      "solution": "Designed, developed, and deployed a focused client portfolio site maintained under private source control.",
       "role": "Web Developer",
       "tools": [
         "Responsive Web",
         "UI Design",
-        "Vercel"
+        "Client Build"
       ],
-      "liveUrl": "https://faith-njoku-portfolio.vercel.app",
       "bookService": "wordpress",
       "cover": "",
       "screenshots": []
@@ -1024,14 +1046,14 @@
       "statusLabel": "Private Build",
       "category": "Business OS",
       "featured": false,
-      "summary": "Security and recovery utility project maintained in private source control.",
-      "problem": "Account and device reset workflows require clean guardrails to avoid accidental loss.",
-      "solution": "Engineered a focused utility concept prioritizing clear confirmations and safe recovery steps.",
+      "summary": "Private application in active development focused on safe reset and recovery guardrails.",
+      "problem": "Users need structured safeguards and clear confirmation flows during sensitive reset and recovery actions.",
+      "solution": "Building ResetShield inside private source control with disciplined recovery flows and clear user state protection.",
       "role": "Developer",
       "tools": [
-        "Security",
-        "Utility",
-        "Private Repo"
+        "App Development",
+        "Security UX",
+        "Private Build"
       ],
       "bookService": "care-automation",
       "cover": "",
