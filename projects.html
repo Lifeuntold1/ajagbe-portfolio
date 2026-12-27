@@ -135,44 +135,36 @@
     <!-- Hero -->
     <section class="section page-hero">
       <div class="container">
-        <span class="page-hero-eyebrow" data-hero-stagger>
-          <span class="status-beacon" aria-hidden="true"></span> Portfolio &middot; 46 Real Projects
-        </span>
         <h1 class="page-hero-title" data-hero-stagger>
-          Work I have built.
+          Selected work.
         </h1>
         <p class="page-hero-lead" data-hero-stagger>
-          Live production sites, interactive browser demos, physics research, and private business systems. Every card carries a plain-English brief and real screenshots where publicly runnable.
+          Websites, web apps, and brand systems built for speed and clear results.
         </p>
 
-        <!-- Search & Category Toolbar -->
-        <div class="proj-toolbar">
-          <input type="search" id="projSearchInput" class="proj-input" placeholder="Search projects, stacks, or industries (e.g. Laravel, Physics, Real Estate)..." aria-label="Search projects">
-          <select id="projCategorySelect" class="proj-input" aria-label="Filter projects by category">
-            <option value="all">All Categories</option>
-          </select>
+        <!-- Clean Search -->
+        <div class="proj-toolbar" style="grid-template-columns: 1fr; max-width: 560px;">
+          <input type="search" id="projSearchInput" class="proj-input" placeholder="Search by industry or project..." aria-label="Search projects">
         </div>
 
-        <!-- Status Filter Tabs -->
-        <div class="projects-filter-bar" role="group" aria-label="Filter projects by status" style="margin-top: var(--space-4);">
-          <button type="button" class="filter-pill is-active" data-proj-status="all" data-label="All">All (46)</button>
-          <button type="button" class="filter-pill" data-proj-status="live" data-label="Live &amp; Deployed">Live &amp; Deployed</button>
-          <button type="button" class="filter-pill" data-proj-status="prototype" data-label="Interactive Demos">Interactive Demos</button>
-          <button type="button" class="filter-pill" data-proj-status="research" data-label="Research &amp; Physics">Research &amp; Physics</button>
-          <button type="button" class="filter-pill" data-proj-status="progress" data-label="In Progress / Private">In Progress / Private</button>
+        <!-- Clean Industry Filter Tabs (Zero Numbering) -->
+        <div class="projects-filter-bar" role="group" aria-label="Filter work by industry" style="margin-top: var(--space-4);">
+          <button type="button" class="filter-pill is-active" data-proj-cat="all">All</button>
+          <button type="button" class="filter-pill" data-proj-cat="Web Apps">Web Apps</button>
+          <button type="button" class="filter-pill" data-proj-cat="E-Commerce">E-Commerce</button>
+          <button type="button" class="filter-pill" data-proj-cat="Real Estate">Real Estate</button>
+          <button type="button" class="filter-pill" data-proj-cat="Education">Education</button>
+          <button type="button" class="filter-pill" data-proj-cat="Branding & Copy">Branding &amp; Copy</button>
         </div>
-        <p id="projects-filter-status" class="mono-sm" role="status" style="color: var(--muted); margin-top: var(--space-3);">
-          Loading 46 projects...
-        </p>
       </div>
     </section>
 
     <!-- Dynamic 3-Column Projects Grid -->
-    <section class="section hairline-t" aria-label="Project Case Studies">
+    <section class="section hairline-t" aria-label="Selected Projects">
       <div class="container">
         <div class="proj-grid" id="projDynamicGrid"></div>
         <div id="projLoadMoreWrap" style="text-align:center; margin-top: var(--space-8);" hidden>
-          <button type="button" class="btn btn-primary" id="projLoadMoreBtn" style="padding: 12px 28px;">Show All 46 Projects</button>
+          <button type="button" class="btn btn-primary" id="projLoadMoreBtn" style="padding: 12px 28px;">Load More Work</button>
         </div>
       </div>
     </section>

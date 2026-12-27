@@ -1,13 +1,12 @@
-// Projects Portfolio Engine — JSON-Driven Grid + Filters + Case Study & 3-View Screenshot Modal
-// Single source of truth: ./data/projects.json
-// ES2026 Module. CSP-clean. Zero inline handlers.
+// Client-Clean Projects Portfolio Engine — Single Source: ./data/projects.json
+// Zero internal jargon, zero numbering spam, real frontend screenshots only.
+// ES2026 Module. CSP-clean.
 
-const GALLERY_LABELS = ["Desktop Cover", "Inside View", "Mobile View (390px)"];
+const GALLERY_LABELS = ["Desktop View", "Inside View", "Mobile View"];
 
 const state = {
   items: [],
   filtered: [],
-  status: "all",
   category: "all",
   search: "",
   showAll: false,
@@ -26,12 +25,6 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-function badgeClass(status) {
-  if (status === "live") return "status-badge status-badge--live";
-  if (status === "prototype") return "status-badge status-badge--prototype";
-  return "status-badge status-badge--progress";
-}
-
 function buildModalDOM() {
   if ($("projGalleryModal")) return;
   const el = document.createElement("div");
@@ -39,20 +32,19 @@ function buildModalDOM() {
   el.className = "proj-gallery-modal";
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-modal", "true");
-  el.setAttribute("aria-label", "Project case study and screenshot gallery");
+  el.setAttribute("aria-label", "Project preview and details");
   el.innerHTML = `
     <div class="proj-gallery-top">
       <div>
         <strong id="pgTitle" style="font-family:var(--font-display); font-size:1.15rem;">Project</strong>
-        <span id="pgCounter" class="mono-sm" style="color:#94A3B8; margin-left:10px;"></span>
       </div>
       <button type="button" id="pgClose" class="btn btn-secondary" style="padding:8px 14px; font-size:0.85rem;">Close</button>
     </div>
     <div class="proj-modal-scroll">
       <div class="proj-gallery-stage" id="pgStage">
-        <button type="button" id="pgPrev" class="proj-gallery-nav proj-gallery-prev" aria-label="Previous screenshot">&lsaquo;</button>
+        <button type="button" id="pgPrev" class="proj-gallery-nav proj-gallery-prev" aria-label="Previous view">&lsaquo;</button>
         <img id="pgImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='800'/%3E" width="1280" height="800" alt="Project screenshot">
-        <button type="button" id="pgNext" class="proj-gallery-nav proj-gallery-next" aria-label="Next screenshot">&rsaquo;</button>
+        <button type="button" id="pgNext" class="proj-gallery-nav proj-gallery-next" aria-label="Next view">&rsaquo;</button>
       </div>
       <div class="proj-gallery-foot" style="max-width:960px; width:100%; margin:0 auto;">
         <span id="pgLabel" class="mono-sm" style="color:#CBD5E1;"></span>
@@ -92,70 +84,58 @@ function renderModal() {
   const item = state.modalItem;
   if (!modal || !item) return;
 
-  const shots = item.screenshots || [];
-  const hasShots = shots.length > 0;
-  const stage = $("pgStage");
+  const shots = item.screenshots?.length ? item.screenshots : (item.cover ? [item.cover] : []);
   const img = $("pgImg");
   const title = $("pgTitle");
-  const counter = $("pgCounter");
   const label = $("pgLabel");
   const dots = $("pgDots");
   const brief = $("pgBrief");
 
   if (title) title.textContent = item.title;
 
-  if (hasShots) {
-    stage?.removeAttribute("hidden");
-    const safeIdx = state.slideIdx % shots.length;
-    if (img) {
-      img.src = shots[safeIdx];
-      img.alt = `${item.title} — ${GALLERY_LABELS[safeIdx] || `View ${safeIdx + 1}`}`;
-    }
-    if (counter) counter.textContent = `${safeIdx + 1} / ${shots.length}`;
-    if (label) label.textContent = GALLERY_LABELS[safeIdx] || `Screenshot ${safeIdx + 1}`;
-    if (dots) {
-      dots.innerHTML = shots.map((_, i) =>
-        `<button type="button" class="proj-gallery-dot${i === safeIdx ? " is-active" : ""}" data-pg-dot="${i}" aria-label="View screenshot ${i + 1}"></button>`
-      ).join("");
-      dots.querySelectorAll("[data-pg-dot]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.slideIdx = Number(btn.dataset.pgDot);
-          renderModal();
-        });
+  const safeIdx = shots.length ? state.slideIdx % shots.length : 0;
+  if (img && shots[safeIdx]) {
+    img.src = shots[safeIdx];
+    img.alt = `${item.title} — ${GALLERY_LABELS[safeIdx] || "Preview"}`;
+  }
+  if (label) label.textContent = GALLERY_LABELS[safeIdx] || "Preview";
+
+  const showNav = shots.length > 1;
+  $("pgPrev")?.toggleAttribute("hidden", !showNav);
+  $("pgNext")?.toggleAttribute("hidden", !showNav);
+
+  if (dots) {
+    dots.innerHTML = showNav
+      ? shots.map((_, i) =>
+          `<button type="button" class="proj-gallery-dot${i === safeIdx ? " is-active" : ""}" data-pg-dot="${i}" aria-label="${GALLERY_LABELS[i] || "View"}"></button>`
+        ).join("")
+      : "";
+    dots.querySelectorAll("[data-pg-dot]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.slideIdx = Number(btn.dataset.pgDot);
+        renderModal();
       });
-    }
-  } else {
-    stage?.setAttribute("hidden", "");
-    if (counter) counter.textContent = "Private repo / Case study";
-    if (label) label.textContent = "";
-    if (dots) dots.innerHTML = "";
+    });
   }
 
   if (brief) {
     const extBtn = item.liveUrl
       ? `<a href="${escapeHtml(item.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:10px 18px; font-size:0.875rem;">Visit Live Site &rarr;</a>`
       : item.demoUrl
-        ? `<a href="${escapeHtml(item.demoUrl)}" class="btn btn-secondary" style="padding:10px 18px; font-size:0.875rem;">Open Live Demo &rarr;</a>`
+        ? `<a href="${escapeHtml(item.demoUrl)}" class="btn btn-secondary" style="padding:10px 18px; font-size:0.875rem;">Open Live Preview &rarr;</a>`
         : "";
     brief.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-        <span class="${badgeClass(item.status)}">${escapeHtml(item.statusLabel)}</span>
-        <span class="mono-sm" style="color:#94A3B8;">${escapeHtml(item.category)} &middot; Role: ${escapeHtml(item.role || "Developer")}</span>
-      </div>
       <div class="proj-brief-grid">
         <div>
-          <strong class="mono-sm" style="color:var(--accent); display:block; margin-bottom:4px;">Problem</strong>
+          <strong class="mono-sm" style="color:var(--accent); display:block; margin-bottom:4px;">The Challenge</strong>
           <p style="margin:0; color:#CBD5E1; font-size:0.95rem; line-height:1.6;">${escapeHtml(item.problem)}</p>
         </div>
         <div>
-          <strong class="mono-sm" style="color:var(--accent); display:block; margin-bottom:4px;">What I Built</strong>
+          <strong class="mono-sm" style="color:var(--accent); display:block; margin-bottom:4px;">What Was Delivered</strong>
           <p style="margin:0; color:#CBD5E1; font-size:0.95rem; line-height:1.6;">${escapeHtml(item.solution)}</p>
         </div>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin:16px 0;">
-        ${(item.tools || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; padding-top:12px; border-top:1px solid rgba(255,255,255,0.12);">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.12);">
         <button type="button" class="btn btn-primary" data-book-service="${escapeHtml(item.bookService || "web-apps")}" id="pgBookBtn" style="padding:10px 18px; font-size:0.875rem;">Book Similar Build</button>
         ${extBtn}
       </div>
@@ -182,7 +162,7 @@ function closeModal() {
 
 function stepSlide(delta) {
   const len = state.modalItem?.screenshots?.length || 0;
-  if (!len) return;
+  if (len <= 1) return;
   state.slideIdx = (state.slideIdx + delta + len) % len;
   renderModal();
 }
@@ -190,65 +170,47 @@ function stepSlide(delta) {
 function applyFilters() {
   const q = state.search.trim().toLowerCase();
   state.filtered = state.items.filter((it) => {
-    const matchStatus = state.status === "all" || it.status === state.status;
     const matchCat = state.category === "all" || it.category === state.category;
     const matchQ = !q
       || it.title.toLowerCase().includes(q)
       || it.summary.toLowerCase().includes(q)
-      || it.category.toLowerCase().includes(q)
-      || (it.tools || []).some((t) => t.toLowerCase().includes(q));
-    return matchStatus && matchCat && matchQ;
+      || it.category.toLowerCase().includes(q);
+    return matchCat && matchQ;
   });
   renderGrid();
 }
 
 function renderGrid() {
   const grid = $("projDynamicGrid");
-  const statusEl = $("projects-filter-status");
   const moreWrap = $("projLoadMoreWrap");
   if (!grid) return;
 
   const visible = state.showAll ? state.filtered : state.filtered.slice(0, 12);
-  if (statusEl) {
-    statusEl.textContent = `Showing ${visible.length} of ${state.filtered.length} projects.`;
+
+  if (visible.length === 0) {
+    grid.innerHTML = `<p style="color:var(--muted); grid-column:1 / -1;">No matching projects found. Clear your search to see all work.</p>`;
+    moreWrap?.setAttribute("hidden", "");
+    return;
   }
 
   grid.innerHTML = visible.map((it) => {
-    const hasShot = Boolean(it.cover);
-    const shotCount = it.screenshots?.length || 0;
-    const mediaHtml = hasShot
-      ? `<div class="proj-card-media" data-open-id="${escapeHtml(it.id)}" role="button" tabindex="0" aria-label="Open ${escapeHtml(it.title)} case study">
-          <img src="${escapeHtml(it.cover)}" alt="Real screenshot of ${escapeHtml(it.title)}" width="1280" height="800" loading="lazy" decoding="async">
-        </div>`
-      : `<div class="proj-card-media proj-card-media--text" data-open-id="${escapeHtml(it.id)}" role="button" tabindex="0" aria-label="Open ${escapeHtml(it.title)} case study">
-          <span class="mono-sm" style="color:var(--accent); text-transform:uppercase;">${escapeHtml(it.category)}</span>
-          <strong style="font-family:var(--font-display); font-size:1.25rem; color:var(--ink);">${escapeHtml(it.title)}</strong>
-          <span class="mono-sm" style="color:var(--muted);">Private codebase &middot; Click for brief</span>
-        </div>`;
-
     const actionLink = it.liveUrl
-      ? `<a href="${escapeHtml(it.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:8px 14px; font-size:0.82rem;">Live &rarr;</a>`
+      ? `<a href="${escapeHtml(it.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:8px 14px; font-size:0.82rem;">Live Site &rarr;</a>`
       : it.demoUrl
-        ? `<a href="${escapeHtml(it.demoUrl)}" class="btn btn-secondary" style="padding:8px 14px; font-size:0.82rem;">Demo &rarr;</a>`
+        ? `<a href="${escapeHtml(it.demoUrl)}" class="btn btn-secondary" style="padding:8px 14px; font-size:0.82rem;">Open Preview &rarr;</a>`
         : "";
 
     return `
       <article class="proj-grid-card" id="${escapeHtml(it.id)}">
-        ${mediaHtml}
+        <div class="proj-card-media" data-open-id="${escapeHtml(it.id)}" role="button" tabindex="0" aria-label="View ${escapeHtml(it.title)}">
+          <img src="${escapeHtml(it.cover)}" alt="${escapeHtml(it.title)} interface preview" width="1280" height="800" loading="lazy" decoding="async">
+        </div>
         <div class="proj-card-body">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="${badgeClass(it.status)}">${escapeHtml(it.statusLabel)}</span>
-            <span class="mono-sm" style="color:var(--muted);">${escapeHtml(it.category)}</span>
-          </div>
+          <span class="mono-sm" style="color:var(--accent);">${escapeHtml(it.category)}</span>
           <h2 class="proj-card-title">${escapeHtml(it.title)}</h2>
           <p class="proj-card-summary">${escapeHtml(it.summary)}</p>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
-            ${(it.tools || []).slice(0, 3).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
-          </div>
           <div class="proj-card-actions">
-            <button type="button" class="btn btn-primary" data-open-id="${escapeHtml(it.id)}" style="padding:8px 14px; font-size:0.82rem;">
-              ${shotCount ? `Case Study (${shotCount})` : "Read Brief"}
-            </button>
+            <button type="button" class="btn btn-primary" data-open-id="${escapeHtml(it.id)}" style="padding:8px 14px; font-size:0.82rem;">View Project</button>
             ${actionLink}
           </div>
         </div>
@@ -259,8 +221,6 @@ function renderGrid() {
   if (moreWrap) {
     if (state.filtered.length > 12 && !state.showAll) {
       moreWrap.removeAttribute("hidden");
-      const btn = $("projLoadMoreBtn");
-      if (btn) btn.textContent = `Show All ${state.filtered.length} Projects`;
     } else {
       moreWrap.setAttribute("hidden", "");
     }
@@ -283,26 +243,12 @@ function renderGrid() {
   });
 }
 
-function updateTabCounts() {
-  const counts = { all: state.items.length, live: 0, prototype: 0, research: 0, progress: 0 };
-  for (const it of state.items) {
-    if (counts[it.status] !== undefined) counts[it.status]++;
-  }
-  document.querySelectorAll("[data-proj-status]").forEach((btn) => {
-    const s = btn.dataset.projStatus;
-    if (counts[s] !== undefined) {
-      const label = btn.dataset.label || btn.textContent.replace(/\s*\(\d+\)/, "");
-      btn.textContent = `${label} (${counts[s]})`;
-    }
-  });
-}
-
 async function initProjectsPage() {
   const grid = $("projDynamicGrid");
   if (!grid) return;
 
   try {
-    const res = await fetch("data/projects.json?v=20261227");
+    const res = await fetch("data/projects.json?v=20261227b");
     const data = await res.json();
     state.items = data.items || [];
   } catch (err) {
@@ -310,23 +256,10 @@ async function initProjectsPage() {
     return;
   }
 
-  updateTabCounts();
-
-  // Populate category select
-  const catSel = $("projCategorySelect");
-  if (catSel) {
-    const cats = [...new Set(state.items.map((x) => x.category))];
-    catSel.innerHTML = `<option value="all">All Categories</option>` + cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-    catSel.addEventListener("change", (e) => {
-      state.category = e.target.value;
-      applyFilters();
-    });
-  }
-
-  document.querySelectorAll("[data-proj-status]").forEach((btn) => {
+  document.querySelectorAll("[data-proj-cat]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.status = btn.dataset.projStatus;
-      document.querySelectorAll("[data-proj-status]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      state.category = btn.dataset.projCat;
+      document.querySelectorAll("[data-proj-cat]").forEach((b) => b.classList.toggle("is-active", b === btn));
       applyFilters();
     });
   });
@@ -341,9 +274,7 @@ async function initProjectsPage() {
     renderGrid();
   });
 
-  // Check hash deep link (e.g. projects.html#physlab)
-  const hash = window.location.hash.replace("#", "");
-  if (hash) {
+  if (window.location.hash) {
     state.showAll = true;
   }
   applyFilters();
