@@ -21,11 +21,9 @@
       ],
       "liveUrl": "https://nexusmkt.com.ng",
       "bookService": "web-apps",
-      "cover": "assets/images/projects/real/nexus/01.jpg",
+      "cover": "assets/images/projects/nexus-market.png",
       "screenshots": [
-        "assets/images/projects/real/nexus/01.jpg",
-        "assets/images/projects/real/nexus/02.jpg",
-        "assets/images/projects/real/nexus/03.jpg"
+        "assets/images/projects/nexus-market.png"
       ]
     },
     {
@@ -136,10 +134,9 @@
       ],
       "liveUrl": "https://lifeuntold-website.vercel.app",
       "bookService": "copy-seo",
-      "cover": "assets/images/projects/real/life-untold/01.jpg",
+      "cover": "assets/images/projects/lifeuntold-brand.svg",
       "screenshots": [
-        "assets/images/projects/real/life-untold/01.jpg",
-        "assets/images/projects/real/life-untold/02.jpg"
+        "assets/images/projects/lifeuntold-brand.svg"
       ]
     },
     {
