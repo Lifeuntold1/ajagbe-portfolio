@@ -522,3 +522,97 @@ main > section.mp-reveal.mp-inview {
     clip-path: none !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   4. REAL MULTI-SCREENSHOT PROJECT GALLERY MODAL
+   -------------------------------------------------------------------------- */
+.proj-gallery-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  background: rgba(6, 9, 16, 0.96);
+  color: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 240ms ease, visibility 240ms ease;
+}
+
+.proj-gallery-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.proj-gallery-top,
+.proj-gallery-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.proj-gallery-stage {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 16px 0;
+}
+
+.proj-gallery-stage img {
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  object-fit: contain;
+}
+
+.proj-gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.85);
+  color: #F8FAFC;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.proj-gallery-prev { left: 10px; }
+.proj-gallery-next { right: 10px; }
+
+.proj-gallery-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.proj-gallery-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+}
+
+.proj-gallery-dot.is-active {
+  width: 26px;
+  background: var(--accent);
+}
+
+.project-media-box[data-gallery-slug] {
+  cursor: zoom-in;
+}
