@@ -1,0 +1,1044 @@
+{
+  "updated": "2026-12-27",
+  "total": 45,
+  "items": [
+    {
+      "id": "nexus",
+      "title": "Nexus Market",
+      "status": "live",
+      "statusLabel": "Live Production",
+      "category": "E-Commerce",
+      "featured": true,
+      "summary": "Multi-vendor online marketplace with vendor dashboards, referral tracking, and Paystack checkout.",
+      "problem": "Independent sellers needed one reliable online store to list products, track orders, and accept instant card/bank payments without managing everything by hand.",
+      "solution": "Built a full Laravel and MySQL multi-vendor marketplace with seller dashboards, inventory controls, affiliate/referral tracking, and automated Paystack checkout.",
+      "role": "Full-Stack Engineer",
+      "tools": [
+        "Laravel",
+        "MySQL",
+        "Paystack",
+        "Multi-Vendor"
+      ],
+      "liveUrl": "https://nexusmkt.com.ng",
+      "bookService": "web-apps",
+      "cover": "assets/images/projects/real/nexus/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/nexus/01.jpg",
+        "assets/images/projects/real/nexus/02.jpg",
+        "assets/images/projects/real/nexus/03.jpg"
+      ]
+    },
+    {
+      "id": "imologos",
+      "title": "Imologos by Life Untold",
+      "status": "live",
+      "statusLabel": "Live Production",
+      "category": "EdTech & Physics",
+      "featured": true,
+      "summary": "Offline-first WAEC & JAMB science preparation platform built for Nigerian students.",
+      "problem": "Students preparing for WAEC and JAMB science exams struggle with expensive data costs and scattered, low-quality study materials.",
+      "solution": "Designed and built an offline-first science exam preparation platform and Android release channel delivering structured practice cleanly on everyday phones.",
+      "role": "Product & Full-Stack Lead",
+      "tools": [
+        "Web App",
+        "Offline-First",
+        "Android APK",
+        "EdTech"
+      ],
+      "liveUrl": "https://imologos.name.ng",
+      "bookService": "web-apps",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "lesl",
+      "title": "Lawrence Energy Services (LESL)",
+      "status": "live",
+      "statusLabel": "Live Production",
+      "category": "Web Apps",
+      "featured": true,
+      "summary": "Corporate engineering platform for turnkey power plants, substations, and industrial piping in Nigeria.",
+      "problem": "An industrial energy contractor needed a credible, structured web presence that clearly explains its engineering capabilities to corporate and government buyers.",
+      "solution": "Built a clean, fast production website showcasing power projects, safety standards, industrial services, and direct contract inquiry channels.",
+      "role": "Web Engineer & Copywriter",
+      "tools": [
+        "Modern Web",
+        "Responsive UI",
+        "SEO",
+        "Energy Sector"
+      ],
+      "liveUrl": "https://lesl-energy-website.vercel.app",
+      "bookService": "wordpress",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "dealeva",
+      "title": "Dealeva Rebuild",
+      "status": "live",
+      "statusLabel": "Deployed Demo",
+      "category": "Web Apps",
+      "featured": true,
+      "summary": "Next.js App Router + TypeScript + Tailwind CSS 4 rebuild of trust infrastructure for African commerce.",
+      "problem": "Online buyers and sellers across Africa hesitate to transact without clear trust flows and crisp, high-speed product presentation.",
+      "solution": "Rebuilt the storefront and platform experience using Next.js App Router, TypeScript, and Tailwind CSS 4 with structured messaging and mobile-first layouts.",
+      "role": "Frontend Engineer",
+      "tools": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS 4"
+      ],
+      "liveUrl": "https://dealeva-rebuild.vercel.app",
+      "bookService": "web-apps",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "branding-and-design",
+      "title": "Branding & Design Storefront",
+      "status": "live",
+      "statusLabel": "Live Storefront",
+      "category": "Branding & Copy",
+      "featured": true,
+      "summary": "45-item custom event souvenir and print catalogue with 453 studio mockups and instant WhatsApp/Email orders.",
+      "problem": "Clients ordering shirts, jotters, banners, and event souvenirs wasted hours asking 'how much?' and browsing blurry flyers in WhatsApp.",
+      "solution": "Built a fast 3-section e-commerce catalogue covering 45 items, realistic MOQs, single/double-side DTF & size variants, swipeable galleries, and one-tap WhatsApp/Email order summaries.",
+      "role": "Designer & Full-Stack Builder",
+      "tools": [
+        "E-Commerce UI",
+        "JSON Catalogue",
+        "Print Design"
+      ],
+      "demoUrl": "services/branding-and-design/",
+      "bookService": "branding-design",
+      "cover": "assets/images/projects/real/branding-and-design/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/branding-and-design/01.jpg",
+        "assets/images/projects/real/branding-and-design/02.jpg",
+        "assets/images/projects/real/branding-and-design/03.jpg"
+      ]
+    },
+    {
+      "id": "life-untold",
+      "title": "Life Untold",
+      "status": "live",
+      "statusLabel": "Live Production",
+      "category": "Branding & Copy",
+      "featured": true,
+      "summary": "Independent media, storytelling, and editorial brand platform founded in Jos, Nigeria.",
+      "problem": "Needed a cohesive home for long-form essays, brand writing, and multimedia storytelling series under one recognizable identity.",
+      "solution": "Built the Life Untold web platform with structured SEO, editorial guidelines, and clear storytelling architecture.",
+      "role": "Founder & Editorial Lead",
+      "tools": [
+        "Brand Strategy",
+        "Copywriting",
+        "Technical SEO"
+      ],
+      "liveUrl": "https://lifeuntold-website.vercel.app",
+      "bookService": "copy-seo",
+      "cover": "assets/images/projects/real/life-untold/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/life-untold/01.jpg",
+        "assets/images/projects/real/life-untold/02.jpg"
+      ]
+    },
+    {
+      "id": "stephen-mercy",
+      "title": "Stephen Mercy Portfolio",
+      "status": "live",
+      "statusLabel": "Live Client Site",
+      "category": "Web Apps",
+      "featured": false,
+      "summary": "Clean personal portfolio website deployed for a client with responsive layout and clear inquiry routes.",
+      "problem": "Needed a professional online home to present skills and work samples neatly across phones and laptops.",
+      "solution": "Designed, coded, and deployed a focused portfolio site with clean typography and direct contact actions.",
+      "role": "Web Developer",
+      "tools": [
+        "Responsive Web",
+        "UI Design",
+        "Vercel"
+      ],
+      "liveUrl": "https://stephen-mercy-portfolio.vercel.app",
+      "bookService": "wordpress",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "faith-njoku",
+      "title": "Faith Njoku Portfolio",
+      "status": "live",
+      "statusLabel": "Live Client Site",
+      "category": "Web Apps",
+      "featured": false,
+      "summary": "Personal showcase website built for clear positioning, fast load speed, and mobile readability.",
+      "problem": "Needed a dedicated portfolio link to share cleanly with employers and collaborators.",
+      "solution": "Built and deployed a responsive personal brand site highlighting profile, background, and direct reach-out channels.",
+      "role": "Web Developer",
+      "tools": [
+        "Responsive Web",
+        "UI Design",
+        "Vercel"
+      ],
+      "liveUrl": "https://faith-njoku-portfolio.vercel.app",
+      "bookService": "wordpress",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "jaoos",
+      "title": "Jaoos Luxury Estates",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "Real Estate",
+      "featured": false,
+      "summary": "Property listing showcase with live budget filter, Naira mortgage calculator, and consultation form.",
+      "problem": "House buyers leave agency sites quickly when they cannot filter homes by budget or estimate monthly payments.",
+      "solution": "Built an interactive estate portal where buyers filter listings by location, type, and budget, run live mortgage estimates in Naira, and book a viewing.",
+      "role": "UI & Frontend Engineer",
+      "tools": [
+        "ES2026 JS",
+        "CSS Grid",
+        "Mortgage Calculator"
+      ],
+      "demoUrl": "projects/jaoos/index.html",
+      "bookService": "wordpress",
+      "cover": "assets/images/projects/real/jaoos/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/jaoos/01.jpg",
+        "assets/images/projects/real/jaoos/02.jpg",
+        "assets/images/projects/real/jaoos/03.jpg"
+      ]
+    },
+    {
+      "id": "physlab",
+      "title": "PhysLab Data Visualizer",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "EdTech & Physics",
+      "featured": true,
+      "summary": "Physics lab graph plotter with Ohm's Law, Hooke's Law & Pendulum presets, regression slope, R² fit, and PNG export.",
+      "problem": "Science students spend hours plotting lab readings on graph paper and computing slopes by hand.",
+      "solution": "Built an ES2026 browser lab plotter that instantly graphs X-Y readings, computes slope, intercept, R² fit, and recommended graph scale, and exports a clean PNG.",
+      "role": "Physics Student & Developer",
+      "tools": [
+        "ES2026 JS",
+        "Chart.js",
+        "Linear Regression"
+      ],
+      "demoUrl": "projects/physlab/index.html",
+      "bookService": "web-apps",
+      "cover": "assets/images/projects/real/physlab/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/physlab/01.jpg",
+        "assets/images/projects/real/physlab/02.jpg",
+        "assets/images/projects/real/physlab/03.jpg"
+      ]
+    },
+    {
+      "id": "careconnect",
+      "title": "CareConnect",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "Web Apps",
+      "featured": false,
+      "summary": "3-step clinic booking flow with department picker, dynamic upcoming dates, and instant summary.",
+      "problem": "Patients struggle with slow, cluttered hospital appointment forms on mobile phones.",
+      "solution": "Created a lightweight 3-step booking interface where patients choose a clinic department, real upcoming date, and time slot in seconds.",
+      "role": "Frontend Engineer",
+      "tools": [
+        "ES2026 JS",
+        "Intl API",
+        "Accessible UI"
+      ],
+      "demoUrl": "projects/careconnect/index.html",
+      "bookService": "web-apps",
+      "cover": "assets/images/projects/real/careconnect/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/careconnect/01.jpg",
+        "assets/images/projects/real/careconnect/02.jpg",
+        "assets/images/projects/real/careconnect/03.jpg"
+      ]
+    },
+    {
+      "id": "taskflow",
+      "title": "TaskFlow",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "Business OS",
+      "featured": false,
+      "summary": "Clean team workspace and project tracking SaaS interface prototype.",
+      "problem": "Small teams lose deadlines across scattered group chats and disconnected spreadsheets.",
+      "solution": "Designed a focused project workspace showcasing task priorities, team accountability, and clear conversion copy.",
+      "role": "Product Designer & Frontend",
+      "tools": [
+        "SaaS UI",
+        "JavaScript",
+        "Conversion Copy"
+      ],
+      "demoUrl": "projects/taskflow/index.html",
+      "bookService": "web-apps",
+      "cover": "assets/images/projects/real/taskflow/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/taskflow/01.jpg",
+        "assets/images/projects/real/taskflow/02.jpg",
+        "assets/images/projects/real/taskflow/03.jpg"
+      ]
+    },
+    {
+      "id": "edumetric",
+      "title": "EduMetric EIMS",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "EdTech & Physics",
+      "featured": false,
+      "summary": "Primary & secondary school result portal computing CA/exam totals, grades, class rank, and digital report cards.",
+      "problem": "Schools spend days manually totaling test scores, ranking students, and printing report cards.",
+      "solution": "Built a working result checker portal that computes totals, grades, and positions automatically with formatted report cards parents can inspect.",
+      "role": "Full-Stack Developer",
+      "tools": [
+        "School Portal",
+        "JavaScript",
+        "Report Engine"
+      ],
+      "demoUrl": "projects/edumetric/index.html",
+      "bookService": "web-apps",
+      "cover": "assets/images/projects/real/edumetric/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/edumetric/01.jpg",
+        "assets/images/projects/real/edumetric/02.jpg",
+        "assets/images/projects/real/edumetric/03.jpg"
+      ]
+    },
+    {
+      "id": "logitrack",
+      "title": "Parcelify Logistics",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "Business OS",
+      "featured": false,
+      "summary": "Courier waybill tracking and fleet dispatch portal demo.",
+      "problem": "Customers constantly call dispatch teams asking where their delivery package is.",
+      "solution": "Built a logistics tracking portal letting senders check waybill milestones and delivery status clearly.",
+      "role": "Full-Stack Engineer",
+      "tools": [
+        "Laravel Architecture",
+        "Waybill UI",
+        "Tracking"
+      ],
+      "demoUrl": "projects/logitrack/index.html",
+      "bookService": "web-apps",
+      "cover": "assets/images/projects/real/logitrack/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/logitrack/01.jpg",
+        "assets/images/projects/real/logitrack/02.jpg",
+        "assets/images/projects/real/logitrack/03.jpg"
+      ]
+    },
+    {
+      "id": "skyfort",
+      "title": "SkyFort Residences",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "Real Estate",
+      "featured": false,
+      "summary": "Luxury Wuse II residential landing page guiding property buyers to direct inquiries.",
+      "problem": "Property developers need a sharp landing page highlighting location, amenities, and direct viewing requests.",
+      "solution": "Built a focused real estate showcase with crisp typography, gallery framing, and mobile-first inquiry paths.",
+      "role": "Frontend Developer",
+      "tools": [
+        "HTML5",
+        "CSS3",
+        "Responsive UI"
+      ],
+      "demoUrl": "projects/skyfort/index.html",
+      "bookService": "wordpress",
+      "cover": "assets/images/projects/real/skyfort/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/skyfort/01.jpg",
+        "assets/images/projects/real/skyfort/02.jpg",
+        "assets/images/projects/real/skyfort/03.jpg"
+      ]
+    },
+    {
+      "id": "scholarhub",
+      "title": "The Scholar's Hub",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "EdTech & Physics",
+      "featured": false,
+      "summary": "Academic resource center grouping study methodology, tools, and research guides.",
+      "problem": "Students waste hours hunting across scattered sites for structured study guides and academic tools.",
+      "solution": "Organized multi-page resource hub covering methodology, tools, resources, and community learning.",
+      "role": "Developer & Writer",
+      "tools": [
+        "Multi-Page HTML",
+        "Academic UI",
+        "Mobile First"
+      ],
+      "demoUrl": "projects/scholarhub/index.html",
+      "bookService": "copy-seo",
+      "cover": "assets/images/projects/real/scholarhub/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/scholarhub/01.jpg",
+        "assets/images/projects/real/scholarhub/02.jpg",
+        "assets/images/projects/real/scholarhub/03.jpg"
+      ]
+    },
+    {
+      "id": "p4p",
+      "title": "Python 4 Physics",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "EdTech & Physics",
+      "featured": false,
+      "summary": "Computational physics curriculum bridging classroom equations with Python code.",
+      "problem": "Physics students learn theory on paper without practical coding exercises to test models.",
+      "solution": "Designed a curriculum website walking undergraduates through Python scripts tailored to real physics courses.",
+      "role": "Author & Developer",
+      "tools": [
+        "Python",
+        "Curriculum Design",
+        "HTML/CSS"
+      ],
+      "demoUrl": "projects/p4p/index.html",
+      "bookService": "copy-seo",
+      "cover": "assets/images/projects/real/p4p/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/p4p/01.jpg",
+        "assets/images/projects/real/p4p/02.jpg",
+        "assets/images/projects/real/p4p/03.jpg"
+      ]
+    },
+    {
+      "id": "quantum",
+      "title": "Quantum Plators Registry",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "EdTech & Physics",
+      "featured": false,
+      "summary": "Digital registry built for the University of Jos Physics Class of 2024.",
+      "problem": "Graduating classes scatter quickly and lose an organized record of classmates and memories.",
+      "solution": "Created a dedicated digital class registry with structured profiles and clean browsing.",
+      "role": "Creator & Engineer",
+      "tools": [
+        "Frontend UI",
+        "Directory",
+        "Responsive"
+      ],
+      "demoUrl": "projects/quantum/index.html",
+      "bookService": "wordpress",
+      "cover": "assets/images/projects/real/quantum/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/quantum/01.jpg",
+        "assets/images/projects/real/quantum/02.jpg",
+        "assets/images/projects/real/quantum/03.jpg"
+      ]
+    },
+    {
+      "id": "eventbroker",
+      "title": "EventBroker",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "E-Commerce",
+      "featured": false,
+      "summary": "MySQL-only event & tour investment script designed for simple cPanel shared hosting.",
+      "problem": "Non-technical buyers struggle to deploy investment scripts that require complex cloud databases.",
+      "solution": "Built a clean, self-contained event investment platform showcase structured for zero-API shared hosting.",
+      "role": "Full-Stack Developer",
+      "tools": [
+        "PHP/MySQL",
+        "Product UI",
+        "cPanel Ready"
+      ],
+      "demoUrl": "projects/eventbroker/index.html",
+      "bookService": "web-apps",
+      "cover": "assets/images/projects/real/eventbroker/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/eventbroker/01.jpg",
+        "assets/images/projects/real/eventbroker/02.jpg",
+        "assets/images/projects/real/eventbroker/03.jpg"
+      ]
+    },
+    {
+      "id": "kineticopy",
+      "title": "Kineticopy",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "Branding & Copy",
+      "featured": false,
+      "summary": "Conversion copywriting service showcase and editorial portfolio prototype.",
+      "problem": "Businesses need clear examples of how plain messaging beats vague marketing slogans.",
+      "solution": "Built a bold typography-led copywriting showcase highlighting offers, structure, and sample headlines.",
+      "role": "Copywriter & Designer",
+      "tools": [
+        "Copywriting",
+        "Editorial UI",
+        "Typography"
+      ],
+      "demoUrl": "projects/kineticopy/index.html",
+      "bookService": "copy-seo",
+      "cover": "assets/images/projects/real/kineticopy/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/kineticopy/01.jpg",
+        "assets/images/projects/real/kineticopy/02.jpg",
+        "assets/images/projects/real/kineticopy/03.jpg"
+      ]
+    },
+    {
+      "id": "omnivault",
+      "title": "OmniVault (The IP Vault)",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "Business OS",
+      "featured": false,
+      "summary": "Digital asset and intellectual property protection workspace concept.",
+      "problem": "Creators and founders lack a simple system to track drafts, proofs, and ownership dates.",
+      "solution": "Built a clean vault dashboard concept organizing registered assets, timestamps, and verification status.",
+      "role": "Product & UI Engineer",
+      "tools": [
+        "Dashboard UI",
+        "Security UX",
+        "JavaScript"
+      ],
+      "demoUrl": "projects/omnivault/index.html",
+      "bookService": "web-apps",
+      "cover": "assets/images/projects/real/omnivault/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/omnivault/01.jpg",
+        "assets/images/projects/real/omnivault/02.jpg",
+        "assets/images/projects/real/omnivault/03.jpg"
+      ]
+    },
+    {
+      "id": "quantumwave",
+      "title": "QuantumWave",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "EdTech & Physics",
+      "featured": false,
+      "summary": "Interactive browser wave visualization built with Canvas and physics equations.",
+      "problem": "Static diagrams hide how wave properties shift dynamically over time.",
+      "solution": "Implemented a lightweight real-time wave visualization that runs smoothly in any modern browser.",
+      "role": "Physics Developer",
+      "tools": [
+        "HTML5 Canvas",
+        "Physics",
+        "JavaScript"
+      ],
+      "demoUrl": "projects/quantumwave/index.html",
+      "bookService": "web-apps",
+      "cover": "assets/images/projects/real/quantumwave/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/quantumwave/01.jpg",
+        "assets/images/projects/real/quantumwave/02.jpg",
+        "assets/images/projects/real/quantumwave/03.jpg"
+      ]
+    },
+    {
+      "id": "sentira",
+      "title": "Sentira",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "Business OS",
+      "featured": false,
+      "summary": "Sentiment and customer feedback analysis dashboard interface prototype.",
+      "problem": "Teams miss recurring customer complaints buried in hundreds of raw messages.",
+      "solution": "Designed a clean analytics interface summarizing tone, topic clusters, and actionable alerts.",
+      "role": "UI Engineer",
+      "tools": [
+        "Analytics UI",
+        "Data Views",
+        "JavaScript"
+      ],
+      "demoUrl": "projects/sentira/index.html",
+      "bookService": "web-apps",
+      "cover": "assets/images/projects/real/sentira/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/sentira/01.jpg",
+        "assets/images/projects/real/sentira/02.jpg",
+        "assets/images/projects/real/sentira/03.jpg"
+      ]
+    },
+    {
+      "id": "trendanalyzer",
+      "title": "TrendAnalyzer",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "Business OS",
+      "featured": false,
+      "summary": "Interactive trend tracking and data comparison dashboard prototype.",
+      "problem": "Non-technical owners struggle to spot upward or downward shifts in raw tables.",
+      "solution": "Built a visual trend dashboard presenting clean charts, highlights, and quick filtering.",
+      "role": "Data & Frontend Dev",
+      "tools": [
+        "Charts",
+        "Data UI",
+        "JavaScript"
+      ],
+      "demoUrl": "projects/trendanalyzer/index.html",
+      "bookService": "web-apps",
+      "cover": "assets/images/projects/real/trendanalyzer/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/trendanalyzer/01.jpg",
+        "assets/images/projects/real/trendanalyzer/02.jpg",
+        "assets/images/projects/real/trendanalyzer/03.jpg"
+      ]
+    },
+    {
+      "id": "wedding",
+      "title": "Event & Wedding Microsite",
+      "status": "prototype",
+      "statusLabel": "Interactive Prototype",
+      "category": "Branding & Copy",
+      "featured": false,
+      "summary": "Digital wedding invitation, schedule, and RSVP microsite template.",
+      "problem": "Paper invitations get lost and do not help guests check venue directions or RSVP quickly.",
+      "solution": "Created a refined responsive wedding site with schedule highlights, gallery, and clean guest flow.",
+      "role": "Designer & Developer",
+      "tools": [
+        "Event Microsite",
+        "Typography",
+        "Mobile UI"
+      ],
+      "demoUrl": "projects/wedding/index.html",
+      "bookService": "branding-design",
+      "cover": "assets/images/projects/real/wedding/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/wedding/01.jpg",
+        "assets/images/projects/real/wedding/02.jpg",
+        "assets/images/projects/real/wedding/03.jpg"
+      ]
+    },
+    {
+      "id": "unijos-cdp",
+      "title": "UniJos Central Data Platform",
+      "status": "progress",
+      "statusLabel": "In Progress",
+      "category": "EdTech & Physics",
+      "featured": false,
+      "summary": "Academic research and thesis dataset organization platform for university teams.",
+      "problem": "Research datasets and thesis tables are difficult to share or inspect cleanly across supervisors and students.",
+      "solution": "Building a structured data platform interface to organize, validate, and browse academic datasets.",
+      "role": "Lead Developer",
+      "tools": [
+        "Data Platform",
+        "Academic",
+        "Web App"
+      ],
+      "demoUrl": "projects/unijos-cdp/index.html",
+      "bookService": "web-apps",
+      "cover": "assets/images/projects/real/unijos-cdp/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/unijos-cdp/01.jpg",
+        "assets/images/projects/real/unijos-cdp/02.jpg",
+        "assets/images/projects/real/unijos-cdp/03.jpg"
+      ]
+    },
+    {
+      "id": "apexbank",
+      "title": "Untold Bank Core",
+      "status": "progress",
+      "statusLabel": "In Progress",
+      "category": "Business OS",
+      "featured": false,
+      "summary": "White-label online banking and ledger system architecture preview (Laravel 11 / Livewire 3).",
+      "problem": "Fintech prototypes often hide how account permissions, deposits, and transaction ledgers stay accurate.",
+      "solution": "Designing a structured banking core schema and interface preview showing secure wallet and transfer flows.",
+      "role": "Backend Architect",
+      "tools": [
+        "Laravel 11",
+        "Livewire 3",
+        "Ledger UX"
+      ],
+      "demoUrl": "projects/in-build/apexbank.html",
+      "bookService": "web-apps",
+      "cover": "assets/images/projects/real/apexbank/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/apexbank/01.jpg",
+        "assets/images/projects/real/apexbank/02.jpg",
+        "assets/images/projects/real/apexbank/03.jpg"
+      ]
+    },
+    {
+      "id": "whiteboard-studio",
+      "title": "Life Untold Whiteboard Studio",
+      "status": "progress",
+      "statusLabel": "In Progress",
+      "category": "Branding & Copy",
+      "featured": false,
+      "summary": "Browser-based storyboard and explainer script builder for short educational videos.",
+      "problem": "Creating clear visual explainer videos typically takes expensive animation tools and long turnaround times.",
+      "solution": "Building a streamlined whiteboard storyboard engine for educational and brand content teams.",
+      "role": "Creator & Engineer",
+      "tools": [
+        "Canvas / SVG",
+        "Storyboarding",
+        "Explainers"
+      ],
+      "demoUrl": "projects/in-build/whiteboard-studio.html",
+      "bookService": "copy-seo",
+      "cover": "assets/images/projects/real/whiteboard-studio/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/whiteboard-studio/01.jpg",
+        "assets/images/projects/real/whiteboard-studio/02.jpg",
+        "assets/images/projects/real/whiteboard-studio/03.jpg"
+      ]
+    },
+    {
+      "id": "arbitrage-pulse",
+      "title": "Arbitrage Pulse",
+      "status": "progress",
+      "statusLabel": "In Progress",
+      "category": "Business OS",
+      "featured": false,
+      "summary": "Market spread monitoring and signal alert dashboard schema preview.",
+      "problem": "Manual price comparisons across venues are too slow to catch short-lived gaps.",
+      "solution": "Prototyping a structured alert dashboard highlighting spread thresholds and clear audit logs.",
+      "role": "System Architect",
+      "tools": [
+        "Monitoring UI",
+        "Signals",
+        "Web App"
+      ],
+      "demoUrl": "projects/in-build/arbitrage-pulse.html",
+      "bookService": "care-automation",
+      "cover": "assets/images/projects/real/arbitrage-pulse/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/arbitrage-pulse/01.jpg",
+        "assets/images/projects/real/arbitrage-pulse/02.jpg",
+        "assets/images/projects/real/arbitrage-pulse/03.jpg"
+      ]
+    },
+    {
+      "id": "hyperdispatch",
+      "title": "HyperDispatch",
+      "status": "progress",
+      "statusLabel": "In Progress",
+      "category": "Business OS",
+      "featured": false,
+      "summary": "Last-mile delivery routing and rider dispatch architecture preview.",
+      "problem": "Local delivery fleets waste fuel and miss SLAs when orders are assigned manually.",
+      "solution": "Structuring a dispatch board connecting incoming orders, assigned riders, and status checkpoints.",
+      "role": "System Architect",
+      "tools": [
+        "Logistics",
+        "Dispatch UI",
+        "Workflow"
+      ],
+      "demoUrl": "projects/in-build/hyperdispatch.html",
+      "bookService": "web-apps",
+      "cover": "assets/images/projects/real/hyperdispatch/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/hyperdispatch/01.jpg",
+        "assets/images/projects/real/hyperdispatch/02.jpg",
+        "assets/images/projects/real/hyperdispatch/03.jpg"
+      ]
+    },
+    {
+      "id": "secure-escrow",
+      "title": "Secure Escrow Flow",
+      "status": "progress",
+      "statusLabel": "In Progress",
+      "category": "E-Commerce",
+      "featured": false,
+      "summary": "Milestone-based escrow checkout and release state machine preview.",
+      "problem": "Online buyers and sellers often distrust direct upfront transfers without delivery guarantees.",
+      "solution": "Documenting a clean state-driven escrow workflow covering funding, confirmation, dispute, and payout.",
+      "role": "Backend Architect",
+      "tools": [
+        "Escrow Flow",
+        "Payments",
+        "State Machine"
+      ],
+      "demoUrl": "projects/in-build/secure-escrow.html",
+      "bookService": "web-apps",
+      "cover": "assets/images/projects/real/secure-escrow/01.jpg",
+      "screenshots": [
+        "assets/images/projects/real/secure-escrow/01.jpg",
+        "assets/images/projects/real/secure-escrow/02.jpg",
+        "assets/images/projects/real/secure-escrow/03.jpg"
+      ]
+    },
+    {
+      "id": "barite-kaolin",
+      "title": "Barite-Kaolin X-Ray Shielding",
+      "status": "research",
+      "statusLabel": "Research & Physics",
+      "category": "EdTech & Physics",
+      "featured": false,
+      "summary": "Monte Carlo radiation attenuation modeling of Nigerian barite-kaolin X-ray shielding composites.",
+      "problem": "Imported lead X-ray shielding is costly; researchers need rigorous simulation data on locally sourced Nigerian composites.",
+      "solution": "Built a broad-beam Monte Carlo simulation incorporating Ba K-fluorescence, tungsten spectra, and MCDA screening to evaluate diagnostic shielding performance.",
+      "role": "Physics Researcher",
+      "tools": [
+        "Python",
+        "Monte Carlo",
+        "Radiation Physics"
+      ],
+      "bookService": "care-automation",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "terracommons",
+      "title": "TerraCommons Plateau EIMS",
+      "status": "research",
+      "statusLabel": "Research & Physics",
+      "category": "EdTech & Physics",
+      "featured": false,
+      "summary": "Open-source, offline-first environmental sensing mesh and community data trust for Jos North.",
+      "problem": "Local environmental readings in Plateau State lack a reliable, community-owned logging system that works offline.",
+      "solution": "Architected an open environmental sensing and data-trust concept tailored for low-connectivity communities in Jos North.",
+      "role": "Systems Designer",
+      "tools": [
+        "Offline-First",
+        "Open Data",
+        "Environmental"
+      ],
+      "bookService": "web-apps",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "data-analysis-training",
+      "title": "Data Analysis Master Curriculum",
+      "status": "research",
+      "statusLabel": "Research & Physics",
+      "category": "EdTech & Physics",
+      "featured": false,
+      "summary": "10-lesson hands-on data analysis curriculum covering Excel, SQL, Tableau, and Power BI.",
+      "problem": "Beginners drown in scattered tutorials without a structured path from spreadsheets to SQL and BI dashboards.",
+      "solution": "Authored a complete 10-lesson Life Untold training curriculum with clear real-world exercises.",
+      "role": "Instructor & Writer",
+      "tools": [
+        "Excel",
+        "SQL",
+        "Tableau",
+        "Power BI"
+      ],
+      "bookService": "copy-seo",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "gold-ea-suite",
+      "title": "MQL5 Gold Trading EA Suite",
+      "status": "progress",
+      "statusLabel": "Private Build",
+      "category": "Business OS",
+      "featured": false,
+      "summary": "Structured MQL5 automated execution suite built for risk-controlled prop, cent, and standard accounts.",
+      "problem": "Discretionary gold trading breaks down under emotional entries and inconsistent position sizing.",
+      "solution": "Engineered a disciplined anti-fakeout MQL5 expert advisor suite with configurable account-tier risk rules.",
+      "role": "Quantitative Developer",
+      "tools": [
+        "MQL5",
+        "Risk Logic",
+        "Automation"
+      ],
+      "bookService": "care-automation",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "whatsstore",
+      "title": "WhatsStore Social Commerce OS",
+      "status": "progress",
+      "statusLabel": "Private Build",
+      "category": "E-Commerce",
+      "featured": false,
+      "summary": "Lightweight catalogue-to-WhatsApp commerce system for everyday African vendors.",
+      "problem": "WhatsApp vendors lose sales manually replying to repeated price and stock questions.",
+      "solution": "Designed a structured storefront OS turning mobile links into clean, formatted WhatsApp orders.",
+      "role": "Product Architect",
+      "tools": [
+        "Social Commerce",
+        "WhatsApp Flow",
+        "SaaS"
+      ],
+      "bookService": "web-apps",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "estateguard",
+      "title": "EstateGuard Visitor Pass OS",
+      "status": "progress",
+      "statusLabel": "Private Build",
+      "category": "Real Estate",
+      "featured": false,
+      "summary": "Digital gate pass and resident visitor check-in system concept for gated estates.",
+      "problem": "Paper logbooks at estate gates slow entry and make visitor auditing unreliable.",
+      "solution": "Designed a clean visitor-pass workflow giving residents quick invite codes and guards fast verification.",
+      "role": "Full-Stack Architect",
+      "tools": [
+        "Security UX",
+        "Estate Ops",
+        "Web App"
+      ],
+      "bookService": "web-apps",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "pharmashield",
+      "title": "PharmaShield Pharmacy OS",
+      "status": "progress",
+      "statusLabel": "Private Build",
+      "category": "Business OS",
+      "featured": false,
+      "summary": "Expiry tracking, stock control, and dispensing workflow system for community pharmacies.",
+      "problem": "Independent pharmacies lose margin to expired stock and manual inventory counts.",
+      "solution": "Architected an inventory and batch-expiry tracking OS focused on quick counter workflows.",
+      "role": "Full-Stack Architect",
+      "tools": [
+        "Inventory OS",
+        "Healthcare",
+        "Database"
+      ],
+      "bookService": "web-apps",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "sheet2app",
+      "title": "Sheet2App Business OS",
+      "status": "progress",
+      "statusLabel": "Private Build",
+      "category": "Business OS",
+      "featured": false,
+      "summary": "Turns everyday business spreadsheets into clean mobile-ready operational views.",
+      "problem": "Teams keep running core operations inside fragile spreadsheets nobody wants to open on mobile.",
+      "solution": "Designed a structured workflow layer mapping spreadsheet tables into clean, permissioned interfaces.",
+      "role": "Product Architect",
+      "tools": [
+        "Automation",
+        "Workflows",
+        "Web App"
+      ],
+      "bookService": "care-automation",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "plateauchef",
+      "title": "PlateauChef EcoKitchen",
+      "status": "progress",
+      "statusLabel": "Private Build",
+      "category": "E-Commerce",
+      "featured": false,
+      "summary": "Food ordering and sustainable kitchen operations concept tailored for Jos.",
+      "problem": "Local food vendors juggle DM orders, delivery riders, and prep timing manually.",
+      "solution": "Structured an ordering and kitchen coordination concept built around simple mobile menus.",
+      "role": "Product Designer",
+      "tools": [
+        "Food Tech",
+        "Ordering Flow",
+        "Mobile UI"
+      ],
+      "bookService": "wordpress",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "greencampus",
+      "title": "GreenCampus Jos Suite",
+      "status": "progress",
+      "statusLabel": "Private Build",
+      "category": "EdTech & Physics",
+      "featured": false,
+      "summary": "Campus sustainability and student utility coordination suite concept.",
+      "problem": "Campus initiatives lack simple tracking tools to keep students engaged and informed.",
+      "solution": "Outlined a multi-module web suite focused on practical campus services and reporting.",
+      "role": "Systems Designer",
+      "tools": [
+        "Campus App",
+        "Civic Tech",
+        "Web App"
+      ],
+      "bookService": "web-apps",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "plateaueco",
+      "title": "PlateauEco Retail Guardian",
+      "status": "progress",
+      "statusLabel": "Private Build",
+      "category": "Business OS",
+      "featured": false,
+      "summary": "Retail tracking and smart restocking assistant concept for local shops.",
+      "problem": "Small shop owners only notice missing fast-movers after a customer walks away.",
+      "solution": "Designed a retail monitoring concept highlighting stock thresholds and simple daily summaries.",
+      "role": "Product Architect",
+      "tools": [
+        "Retail Ops",
+        "Alerts",
+        "Web App"
+      ],
+      "bookService": "web-apps",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "irabor-app",
+      "title": "Irabor Company Ltd App",
+      "status": "progress",
+      "statusLabel": "Private Build",
+      "category": "Business OS",
+      "featured": false,
+      "summary": "Official website and internal dashboard built for Irabor Company Ltd.",
+      "problem": "Needed a unified public presence paired with an internal dashboard for team operations.",
+      "solution": "Built a private corporate web application and management dashboard tailored to company workflows.",
+      "role": "Full-Stack Developer",
+      "tools": [
+        "Dashboard",
+        "Corporate Web",
+        "Backend"
+      ],
+      "bookService": "web-apps",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "verde-talent",
+      "title": "Verde Talent Job Portal",
+      "status": "progress",
+      "statusLabel": "Private Build",
+      "category": "Business OS",
+      "featured": false,
+      "summary": "Job board and candidate application portal connecting employers and applicants.",
+      "problem": "Hiring teams drown in unstructured email attachments instead of searchable applicant profiles.",
+      "solution": "Structured a dedicated job portal with role listings and organized candidate submission flows.",
+      "role": "Full-Stack Developer",
+      "tools": [
+        "Job Portal",
+        "Forms",
+        "Web App"
+      ],
+      "bookService": "web-apps",
+      "cover": "",
+      "screenshots": []
+    },
+    {
+      "id": "resetshield",
+      "title": "ResetShield",
+      "status": "progress",
+      "statusLabel": "Private Build",
+      "category": "Business OS",
+      "featured": false,
+      "summary": "Security and recovery utility project maintained in private source control.",
+      "problem": "Account and device reset workflows require clean guardrails to avoid accidental loss.",
+      "solution": "Engineered a focused utility concept prioritizing clear confirmations and safe recovery steps.",
+      "role": "Developer",
+      "tools": [
+        "Security",
+        "Utility",
+        "Private Repo"
+      ],
+      "bookService": "care-automation",
+      "cover": "",
+      "screenshots": []
+    }
+  ]
+}

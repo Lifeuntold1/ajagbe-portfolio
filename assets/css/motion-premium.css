@@ -616,3 +616,156 @@ main > section.mp-reveal.mp-inview {
 .project-media-box[data-gallery-slug] {
   cursor: zoom-in;
 }
+
+/* --------------------------------------------------------------------------
+   5. JSON-DRIVEN 3-COLUMN PROJECTS SHOWCASE GRID & CASE STUDY MODAL
+   -------------------------------------------------------------------------- */
+.proj-toolbar {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+  margin-top: var(--space-5);
+}
+
+@media (min-width: 720px) {
+  .proj-toolbar {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
+
+.proj-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.proj-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 680px) {
+  .proj-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1060px) {
+  .proj-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.proj-grid-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  overflow: hidden;
+  transition: transform 260ms var(--mp-ease), border-color 180ms ease;
+}
+
+.proj-grid-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.proj-card-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.proj-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 420ms var(--mp-ease);
+}
+
+.proj-grid-card:hover .proj-card-media img {
+  transform: scale(1.04);
+}
+
+.proj-card-media--text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  gap: 6px;
+}
+
+.proj-card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.proj-card-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--ink);
+}
+
+.proj-card-summary {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.proj-card-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.proj-modal-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.proj-modal-brief {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #111827;
+}
+
+.proj-brief-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 680px) {
+  .proj-brief-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
